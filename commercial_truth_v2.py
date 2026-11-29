@@ -343,8 +343,6 @@ def product_main(product: dict, bn: bool) -> str:
         # Only true when no shared plan is listed on this page; a page that
         # also lists disclosed shared plans must not claim the opposite.
         caveat = "<div class=\"notice mt2\">This listing is not a credential-sharing offer. Confirm the exact customer-specific activation method before payment.</div>"
-    elif pid == "chatgpt-pro":
-        caveat = "<div class=\"notice mt2\">Fixed-price sale is paused on this page until the currently available provider tier and checkout amount are reconfirmed.</div>"
 
     held = product.get("held_plans") or []
     if held:
