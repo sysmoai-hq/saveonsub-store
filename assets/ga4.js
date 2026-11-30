@@ -60,7 +60,11 @@
   }
 
   function cartItems(){
-    try { return JSON.parse(localStorage.getItem('sos_cart') || '[]') || []; } catch(e){ return []; }
+    // The same validated cart checkout shows, so dropped or stale items are not counted.
+    try {
+      if(typeof window.cartGet === 'function') return window.cartGet();
+      return JSON.parse(localStorage.getItem('sos_cart') || '[]') || [];
+    } catch(e){ return []; }
   }
   function cartValue(items){
     return items.reduce(function(s, i){ return s + (Number(i.bdt) || 0) * (Number(i.qty) || 1); }, 0);
@@ -76,8 +80,11 @@
         if(d && d['@type'] === 'Product'){
           out.name = String(d.name || '');
           out.category = String(d.category || '');
-          const o = d.offers || {};
-          out.value = Number(o.lowPrice || o.price) || 0;
+          // offers is one object or an array (product_rich_results.py: one per plan).
+          const prices = [].concat(d.offers || [])
+            .map(function(o){ return Number(o && (o.lowPrice || o.price)) || 0; })
+            .filter(function(n){ return n > 0; });
+          out.value = prices.length ? Math.min.apply(null, prices) : 0;
         }
       } catch(e){}
     });

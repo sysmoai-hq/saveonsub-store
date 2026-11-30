@@ -135,7 +135,7 @@
         {
           "plan_id": "team-seat-personal-1-month",
           "label": "Team Seat — Personal",
-          "bdt": 3990,
+          "bdt": 4290,
           "duration": "1 month",
           "access_type": "personal"
         }
@@ -149,15 +149,15 @@
       "plans": [
         {
           "plan_id": "max-5x-personal-1-month",
-          "label": "Max 5x Personal",
-          "bdt": 14950,
+          "label": "Max Personal",
+          "bdt": 16950,
           "duration": "1 month",
           "access_type": "personal"
         },
         {
           "plan_id": "max-20x-personal-1-month",
-          "label": "Max 20x Personal",
-          "bdt": 29900,
+          "label": "Ultra Personal",
+          "bdt": 33900,
           "duration": "1 month",
           "access_type": "personal"
         }
@@ -405,14 +405,14 @@
         {
           "plan_id": "creator-personal-100k-chars-1-month",
           "label": "Creator Personal (100K chars)",
-          "bdt": 3289,
+          "bdt": 3790,
           "duration": "1 month",
           "access_type": "personal"
         },
         {
           "plan_id": "pro-personal-500k-chars-1-month",
           "label": "Pro Personal (500K chars)",
-          "bdt": 14802,
+          "bdt": 16800,
           "duration": "1 month",
           "access_type": "personal"
         }
@@ -475,7 +475,7 @@
         {
           "plan_id": "pro-personal-1500-reqs-1-month",
           "label": "Pro+ Personal (1500 reqs)",
-          "bdt": 5831,
+          "bdt": 6690,
           "duration": "1 month",
           "access_type": "personal"
         }
@@ -487,7 +487,7 @@
       "mode": "fixed",
       "plans": [
         {
-          "plan_id": "pro-personal-1-month",
+          "plan_id": "cursor-pro-personal-1-month",
           "label": "Pro Personal",
           "bdt": 590,
           "duration": "1 month",
@@ -517,21 +517,21 @@
         {
           "plan_id": "business-monthly-official-notion-ai-incl-1-month",
           "label": "Business Monthly (official, Notion AI incl.)",
-          "bdt": 800,
+          "bdt": 4090,
           "duration": "1 month",
           "access_type": "personal"
         },
         {
           "plan_id": "business-6-month-one-time-4-800-6-months",
-          "label": "Business 6-Month (one-time ৳4,800)",
-          "bdt": 4800,
+          "label": "Business 6-Month (6 monthly renewals, paid once)",
+          "bdt": 24450,
           "duration": "6 months",
           "access_type": "personal"
         }
       ],
       "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02",
-      "official_usd": 20
+      "approved_on": "2026-11-25",
+      "official_usd": 24
     },
     "grammarly": {
       "mode": "fixed",

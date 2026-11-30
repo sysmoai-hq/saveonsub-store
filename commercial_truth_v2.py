@@ -12,7 +12,7 @@ import html
 import json
 import re
 from pathlib import Path
-from urllib.parse import quote as urlquote
+from urllib.parse import quote as urlquote, unquote as urlunquote
 from pricebook import load_policy
 
 ROOT = Path(__file__).resolve().parent
@@ -189,7 +189,9 @@ def sanitize_common(text: str) -> str:
     # rewrite_product_page() afterwards; this just makes every other instance
     # (checkout, non-AI product pages, blog posts, etc.) safe in the meantime.
     def _fab_to_anchor(m: "re.Match") -> str:
-        raw_message = html.unescape(m.group(1))
+        # The onclick URL is already percent-encoded ("Hi!%20I%20want…"); decode it
+        # first so quoting below yields "%20", not the customer-visible "%2520".
+        raw_message = urlunquote(html.unescape(m.group(1)))
         href = f"https://wa.me/8801305869242?text={urlquote(raw_message, safe='')}"
         return f'<a class="fab fab-wa" href="{esc(href)}" target="_blank" rel="noopener" aria-label="WhatsApp">💬 WhatsApp</a>'
 
@@ -255,7 +257,9 @@ def product_main(product: dict, bn: bool) -> str:
     plans = product.get("plans") or []
     request_price = bool(product.get("request_price")) or not plans
     official_url = product.get("official_url") or product.get("url") or ""
-    official_usd = product.get("official_usd")
+    # Fail closed for provider USD figures the fact files could not confirm.
+    from conversion_upgrade import UNVERIFIED_PROVIDER_USD
+    official_usd = None if product.get("id") in UNVERIFIED_PROVIDER_USD else product.get("official_usd")
     prefix = "../.." if bn else ".."
     home = f"{prefix}/bn.html" if bn else f"{prefix}/index.html"
     all_link = f"{prefix}/all.html"
@@ -289,7 +293,8 @@ def product_main(product: dict, bn: bool) -> str:
                                      ["No payment until SaveOnSub confirms the price and access method in writing"])
 
     provider_ref = ""
-    if official_url:
+    # Bundles carry our own address as "official_url": that is not a provider reference.
+    if official_url and "saveonsub.com" not in official_url:
         ref = f"{provider_text} ↗"
         usd = (f" · প্রোভাইডারের তালিকা মূল্য: ${official_usd:g}" if bn else f" · provider list reference: ${official_usd:g}") if isinstance(official_usd, (int, float)) else ""
         provider_ref = f'<a href="{esc(official_url)}" target="_blank" rel="noopener nofollow" style="font-size:13px;color:var(--muted);text-decoration:underline;display:inline-block;padding:6px 0">{esc(ref)}</a>{esc(usd)}'
@@ -338,14 +343,12 @@ def product_main(product: dict, bn: bool) -> str:
         # Only true when no shared plan is listed on this page; a page that
         # also lists disclosed shared plans must not claim the opposite.
         caveat = "<div class=\"notice mt2\">This listing is not a credential-sharing offer. Confirm the exact customer-specific activation method before payment.</div>"
-    elif pid == "chatgpt-pro":
-        caveat = "<div class=\"notice mt2\">Fixed-price sale is paused on this page until the currently available provider tier and checkout amount are reconfirmed.</div>"
 
     held = product.get("held_plans") or []
     if held:
         # No plan label or price here: the notice must not re-advertise what is on hold.
-        caveat += ('<div class="notice mt2" data-held-plans="1">এই পণ্যের আগের শেয়ার্ড প্ল্যানগুলো এখন নতুন অর্ডার নিচ্ছে না। এখন কী পাওয়া যায় তা WhatsApp-এ জিজ্ঞেস করুন।</div>' if bn else
-                   '<div class="notice mt2" data-held-plans="1">The earlier shared plans for this product are not taking new orders right now. Ask on WhatsApp what is available.</div>')
+        caveat += ('<div class="notice mt2" data-held-plans="1">এই পণ্যের কিছু প্ল্যান এখন নতুন অর্ডার নিচ্ছে না। এখন কী পাওয়া যায় তা WhatsApp-এ জিজ্ঞেস করুন।</div>' if bn else
+                   '<div class="notice mt2" data-held-plans="1">Some plans for this product are not taking new orders right now. Ask on WhatsApp what is available.</div>')
 
     items = "".join(f"<li>{esc(x)}</li>" for x in how_items)
     # Price-on-request (HOLD) pages carry no checkout path at all.
@@ -503,7 +506,8 @@ def hold_projection(text: str, bn: bool) -> str:
 
 
 def home_body(governed: dict, bn: bool) -> str:
-    picks = ["chatgpt-plus", "claude-pro", "google-ai-pro", "midjourney", "runway", "github-copilot"]
+    # Featured cards should be orderable; Runway is on HOLD, so Canva Pro takes its slot.
+    picks = ["chatgpt-plus", "claude-pro", "google-ai-pro", "midjourney", "canva-pro", "github-copilot"]
     cards = []
     for pid in picks:
         product = governed.get(pid)

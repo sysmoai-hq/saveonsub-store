@@ -78,17 +78,17 @@
 <main id="main"><div class="wrap">
   <div class="crumbs"><a href="index.html">Home</a> › All Subscriptions</div>
   <h1 style="font-size:clamp(26px,4vw,40px)">All Subscriptions. <span class="grad-text">Honest label on each.</span></h1>
-  <p class="sub">Prices show our cheapest plan vs the official price. <span class="tos official">official</span> <span class="tos personal">personal</span> <span class="tos shared-low">shared·low-risk</span> <span class="tos shared-med">shared·warranty-covered</span></p>
-
-  <div style="margin:14px 0 6px"><b style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Browse by category</b></div>
-  <div style="display:flex;flex-wrap:wrap;gap:2px;margin-bottom:8px"><a href="c/ai-assistants.html" class="btn btn-ghost btn-sm" style="margin:3px">🤖 AI Assistants (13)</a><a href="c/ai-image-design.html" class="btn btn-ghost btn-sm" style="margin:3px">🎨 AI Image & Design (7)</a><a href="c/ai-video.html" class="btn btn-ghost btn-sm" style="margin:3px">🎬 AI Video (9)</a><a href="c/ai-voice-music.html" class="btn btn-ghost btn-sm" style="margin:3px">🎙️ AI Voice & Music (5)</a><a href="c/ai-code-dev.html" class="btn btn-ghost btn-sm" style="margin:3px">💻 AI Code & Dev (5)</a><a href="c/ai-writing.html" class="btn btn-ghost btn-sm" style="margin:3px">✍️ AI Writing (4)</a><a href="c/workspace-productivity.html" class="btn btn-ghost btn-sm" style="margin:3px">🗂️ Workspace & Productivity (2)</a><a href="c/entertainment.html" class="btn btn-ghost btn-sm" style="margin:3px">🍿 Entertainment (5)</a><a href="c/education-career.html" class="btn btn-ghost btn-sm" style="margin:3px">🎓 Education & Career (2)</a><a href="c/vpn-security.html" class="btn btn-ghost btn-sm" style="margin:3px">🔒 VPN & Security (2)</a><a href="c/bundles.html" class="btn btn-ghost btn-sm" style="margin:3px">🎁 Bundles (10)</a></div>
+  <p class="sub">Prices show our cheapest plan vs the official price. <span class="tos official">official</span> <span class="tos personal">personal</span></p>
 
   <div class="toolbar">
-    <input type="search" id="q" placeholder="🔍 Search products…" oninput="draw()" aria-label="Search products">
+    <input type="search" id="q" placeholder="🔍 Search products…" aria-label="Search products">
   </div>
   <div class="chips" id="chips" role="tablist"></div>
   <div class="count" id="count" aria-live="polite"></div>
   <div class="grid g4" id="grid"></div>
+
+  <div id="categories" style="margin:28px 0 6px;scroll-margin-top:80px"><b style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Browse by category</b></div>
+  <div style="display:flex;flex-wrap:wrap;gap:2px;margin-bottom:8px"><a href="c/ai-assistants.html" class="btn btn-ghost btn-sm" style="margin:3px">🤖 AI Assistants (13)</a><a href="c/ai-image-design.html" class="btn btn-ghost btn-sm" style="margin:3px">🎨 AI Image & Design (7)</a><a href="c/ai-video.html" class="btn btn-ghost btn-sm" style="margin:3px">🎬 AI Video (9)</a><a href="c/ai-voice-music.html" class="btn btn-ghost btn-sm" style="margin:3px">🎙️ AI Voice & Music (5)</a><a href="c/ai-code-dev.html" class="btn btn-ghost btn-sm" style="margin:3px">💻 AI Code & Dev (5)</a><a href="c/ai-writing.html" class="btn btn-ghost btn-sm" style="margin:3px">✍️ AI Writing (4)</a><a href="c/workspace-productivity.html" class="btn btn-ghost btn-sm" style="margin:3px">🗂️ Workspace & Productivity (2)</a><a href="c/entertainment.html" class="btn btn-ghost btn-sm" style="margin:3px">🍿 Entertainment (5)</a><a href="c/education-career.html" class="btn btn-ghost btn-sm" style="margin:3px">🎓 Education & Career (2)</a><a href="c/vpn-security.html" class="btn btn-ghost btn-sm" style="margin:3px">🔒 VPN & Security (2)</a><a href="c/bundles.html" class="btn btn-ghost btn-sm" style="margin:3px">🎁 Bundles (10)</a></div>
 
   <section id="bundles" style="padding:56px 0 20px">
     <span class="pill">🎁 BUNDLES</span>
@@ -144,55 +144,10 @@
 
 <script src="assets/catalog.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/search.js"></script>
 <script>
-let cat0 = "All";
-const CATS = ["All", ...CATALOG.categories.filter(c=>c!=="Bundles")];
-const P = CATALOG.products;
-
-function params(){ const u=new URLSearchParams(location.search);
-  if(u.get('cat') && CATS.includes(u.get('cat'))) cat0=u.get('cat');
-  if(u.get('q')) document.getElementById('q').value=u.get('q'); }
-
-function chips(){
-  document.getElementById('chips').innerHTML = CATS.map(c=>
-    `<button class="chip${c===cat0?' on':''}" role="tab" onclick="cat0='${c}';chips();draw()">${c}${c==='All'?` (${P.filter(p=>p.category!=='Bundles').length})`:''}</button>`).join('');
-}
-
-function card(p){
-  // EXEC-010 HOLD: listing cards show no price, rank, order count, savings or cart.
-  return `<div class="pcard">
-    <span class="icon">${p.icon}</span>
-    <h3>${p.name}</h3>
-    <span class="cat">${p.category}</span>
-    <div class="price">Price on request</div>
-    <div class="ctas">
-      <a class="btn btn-ghost btn-sm" href="p/${p.id}.html">Details</a>
-    </div></div>`;
-}
-
-function draw(){
-  const q=(document.getElementById('q').value||'').toLowerCase();
-  let list=P.filter(p=>p.category!=="Bundles");
-  if(cat0!=="All") list=list.filter(p=>p.category===cat0);
-  if(q) list=list.filter(p=>(p.name+' '+p.category+' '+(p.keywords||[]).join(' ')).toLowerCase().includes(q));
-  list.sort((a,b)=>a.name.localeCompare(b.name));
-  document.getElementById('grid').innerHTML=list.map(card).join('')||'<p style="color:var(--muted)">No products match. <a href="https://wa.me/8801305869242?text=Do%20you%20have%20this%20product:%20" style="color:var(--green2)">Ask us on WhatsApp</a>.</p>';
-  var qVal = document.getElementById('q').value||'';
-  var safeQ = qVal.replace(/[<>&\"']/g, '').substring(0,80);
-  var nb=P.filter(function(p){return p.category==="Bundles"}).length;
-  document.getElementById('count').textContent=list.length+' product'+(list.length===1?'':'s')+(cat0!=='All'?' in '+cat0:'')+(qVal?(' matching "'+safeQ+'"'):'')+(cat0==='All'&&!qVal&&nb?(' + '+nb+' bundle'+(nb===1?'':'s')+' below'):'');
-}
-
-function bundles(){
-  // EXEC-010 HOLD: bundles are price on request; no price, savings or cart.
-  document.getElementById('bgrid').innerHTML=P.filter(function(p){return p.category==="Bundles"}).map(function(p){
-    return '<div class="bcard"><h3>'+p.name+'</h3>'+
-      '<div style="font-size:18px;font-weight:800;color:var(--green2)">Price on request</div>'+
-      '<div class="ctas"><a class="btn btn-ghost btn-sm" href="p/'+p.id+'.html">Details</a></div></div>';
-  }).join('');
-}
-
-params(); chips(); draw(); bundles();
+let cat0 = "All"; // tools_explorer.py strips this block from /tools
+SOSSearch.mount({ lang: "en", category: cat0 });
 </script>
 </body>
 </html>
