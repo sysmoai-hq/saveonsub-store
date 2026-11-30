@@ -1510,3 +1510,8 @@ section > .wrap > .pill { border-color: rgba(46, 240, 210, .35); color: var(--gr
   .navin .logo img[data-brand-symbol] { width: 26px !important; height: 26px !important; margin-right: 5px !important; }
   .navright { gap: 6px; }
 }
+
+/* /all product grid is filled by script after first paint. Reserve one screen
+   while it is still empty so the category links and A–Z index below it do not
+   jump (mobile CLS on /all measured 0.61 without this, 0.001 with it). */
+#grid:empty { min-height: 100vh; }
