@@ -96,6 +96,7 @@ def sanitize_common(text: str) -> str:
         "Bangladesh's honest subscription store": "Bangladesh subscription store",
         "BANGLADESH'S HONEST SUBSCRIPTION STORE": "BANGLADESH SUBSCRIPTION STORE",
         "বাজারের সবচেয়ে সস্তা": "বর্তমান মূল্য অর্ডারের আগে নিশ্চিত করুন",
+        "what&#x27;s the cheapest way to get AI tools?": "what&#x27;s a low-cost way to get AI tools?",
         "ওয়ারেন্টি": "সাপোর্ট শর্ত",
         "ওয়ারেন্টি": "সাপোর্ট শর্ত",
         "warranty": "support terms",

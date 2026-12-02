@@ -81,7 +81,7 @@ def qa(pid: str, p: dict, bn: bool) -> list[tuple[str, str]]:
         pick = "Every plan listed here is customer-specific and not shared with anyone else. Pick the one that matches how much you use it."
     return [
         (f"Which {name} plan should I choose in Bangladesh?", pick),
-        (f"What is the cheapest {name} subscription in BD?",
+        (f"Which {name} plan has the lowest price on this page?",
          f"At SaveOnSub the lowest price is {line(low)}. All plans: " + "; ".join(line(pl) for pl in plans)
          + ". Pay in taka by bKash, Nagad or Rocket."),
         ("Do I pay before the order is confirmed?",
