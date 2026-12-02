@@ -119,6 +119,16 @@ def sanitize_common(text: str) -> str:
         "A trust feature pioneered for first orders: the reseller sends access before you pay, you verify it works, then pay within an hour. SAVEONSUB offers it on most instant products.":
             "Payment is made only after support confirms the price, access method and timing in writing; use the standard checkout flow.",
         "5) Ideally: <b>pay-after-testing</b> for first orders.": "5) Get the price, access method and terms confirmed in writing before paying.",
+        # /terms and /bn/terms section 1 and the Bangla section 3 (keys are the text
+        # after the entries above have run): status wording as on the home page
+        # and in llms.txt; no blanket statement about providers' terms.
+        "SAVEONSUB is a subscription reseller and activation service an independently operated service, Dhaka, Bangladesh.":
+            "SAVEONSUB is an independent online store and activation service based in Dhaka, Bangladesh.",
+        "any provider whose products we resell/activate.": "any provider whose products are listed here.",
+        "SAVEONSUB একটি সাবস্ক্রিপশন রিসেলার ও অ্যাক্টিভেশন সেবা, স্বাধীনভাবে পরিচালিত, ঢাকা, বাংলাদেশ।":
+            "SAVEONSUB ঢাকা, বাংলাদেশ-ভিত্তিক একটি স্বাধীন অনলাইন স্টোর ও অ্যাক্টিভেশন সেবা।",
+        "শেয়ার্ড সিট বেশিরভাগ প্রোভাইডারের শর্ত লঙ্ঘন করে — এ কারণেই সস্তা।":
+            "শেয়ার্ড লেবেলযুক্ত প্ল্যানে একটি সাবস্ক্রিপশন কয়েকজন ব্যবহার করেন।",
         "Haven't sent payment yet? Send it via <b id=\"method2\">bKash</b> — or use <b>Pay-After-Testing</b> on your first order.":
             "Haven't sent payment yet? Send it via <b id=\"method2\">bKash</b> after support confirms the price and access method.",
         "Send money via <b id=\"method2\">bKash</b> (or use <b>Pay-After-Testing</b> on your first order).":
