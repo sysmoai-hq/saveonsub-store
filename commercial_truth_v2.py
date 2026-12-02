@@ -131,6 +131,22 @@ def sanitize_common(text: str) -> str:
         "That is why it earns a 30-day guarantee.": "That is why order-specific support terms apply.",
         "covered by our support terms (replacement in 1 hour, 7-day guarantee).": "covered by order-specific support terms shown before payment.",
         "SAVEONSUB replaces dead seats within 1 hour (7-day guarantee).": "SaveOnSub's order-specific support terms apply if a seat stops working.",
+        # FAQ (EN + BN): no delivery-time, refund-shortcut or reminder promise
+        # (AGENTS.md claim safety). Each sentence occurs in the visible answer
+        # and in the FAQPage JSON-LD; one exact replacement keeps them equal.
+        # Keys are the text as it stands after the entries above have run.
+        "Instant products: 5–15 minutes on WhatsApp. Fast products: 1–2 hours. Managed personal accounts: 1–2 days. The SLA is printed on every product page — if we miss it badly, ask for a free extension.":
+            "Delivery timing depends on the product and the access type. It is confirmed in writing on WhatsApp before you pay.",
+        "Exact provider rules, delivery SLA and SaveOnSub support terms are shown for the selected plan.":
+            "Exact provider rules and SaveOnSub support terms are shown for the selected plan; delivery timing is confirmed in writing before payment.",
+        ". Short version: not delivered in 24h → full refund; dead seat we can't replace → refund for unused days; you changed your mind before delivery → full refund; after successful delivery → replacement-first, refund if we fail.":
+            ". It lists the cases and the conditions. Ask support to confirm in writing what applies to your order before you pay.",
+        "নার্ভাস নতুনদের জন্য: আগে অ্যাক্সেস পাঠাই, আপনি যাচাই করেন যে কাজ করছে, তারপর এক ঘণ্টার মধ্যে টাকা দেন। বেশিরভাগ ইনস্ট্যান্ট প্রোডাক্টে প্রথম অর্ডারে পাওয়া যায়। প্রোডাক্ট ও প্রথম অর্ডারের যোগ্যতা অনুযায়ী এটি পাওয়া যায়; অর্ডারের আগে জেনে নিন।":
+            "এটি সব প্রোডাক্টে প্রযোজ্য নয়। নির্বাচিত প্রোডাক্ট বা অর্ডারের জন্য স্পষ্টভাবে অফার করা হলে সাপোর্ট পেমেন্টের আগে ধাপগুলো লিখিতভাবে নিশ্চিত করে। না হলে সাধারণ চেকআউট প্রক্রিয়া অনুসরণ করুন।",
+        "কখনো না। কোনো অটো-চার্জ নেই — প্রতিবার আপনি ম্যানুয়ালি পে করেন। মেয়াদ শেষের ৩ দিন আগে হোয়াটসঅ্যাপে রিমাইন্ডার দিই; না চাইলে সাবস্ক্রিপশন এমনিই শেষ। আপনার টাকা আপনার নিয়ন্ত্রণে।":
+            "স্টোর স্বয়ংক্রিয়ভাবে রিনিউয়াল চার্জ করে না। রিনিউয়াল ম্যানুয়াল: চালিয়ে যেতে চাইলে মেয়াদ শেষের আগে সাপোর্টে যোগাযোগ করুন। আপনার অর্ডারের জন্য স্পষ্টভাবে নিশ্চিত করা না হলে স্বয়ংক্রিয় রিমাইন্ডারের ওপর নির্ভর করবেন না।",
+        " দেখুন। সংক্ষেপে: ২৪ ঘণ্টায় ডেলিভারি না হলে পূর্ণ রিফান্ড; রিপ্লেস করা না গেলে বাকি দিনের রিফান্ড; ডেলিভারির আগে মত বদলালে পূর্ণ রিফান্ড।":
+            " দেখুন। কোন ক্ষেত্রে ও কী শর্তে রিফান্ড হয় তা সেখানে লেখা আছে। আপনার অর্ডারে কী প্রযোজ্য তা পেমেন্টের আগে সাপোর্টের কাছ থেকে লিখিতভাবে জেনে নিন।",
     }
     # Prose rewrites must never touch link targets: "warranty" -> "support
     # terms" previously turned href="warranty.html" into a broken
