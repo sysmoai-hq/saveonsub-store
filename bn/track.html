@@ -66,7 +66,7 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function fmt(iso){try{return new Date(iso).toLocaleString('bn-BD',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
   var rows=h.map(function(o){
-    var items=(o.items||[]).map(function(i){return esc(i.name)+' ('+esc(i.plan)+' ×'+esc(i.qty)+')'}).join(', ');
+    var items=(o.items||[]).map(function(i){return esc(i.name)+' ('+esc(i.plan)+' ×'+esc(Number(i.qty))+')'}).join(', ');
     var wa='https://wa.me/8801305869242?text='+encodeURIComponent('📦 Order status check: '+o.oid+' — koto dur?');
     return '<div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px">'
       +'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-family:ui-monospace;color:var(--gold);font-weight:800">'+esc(o.oid)+'</span>'

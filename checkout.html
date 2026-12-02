@@ -176,6 +176,8 @@
 <script>
 let PAY='bKash';
 const OID=checkoutOrderId();
+// Values read from browser storage are escaped before they reach innerHTML.
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 function renderCart(){
   const c=cartGet();
@@ -185,9 +187,9 @@ function renderCart(){
   document.getElementById('totalrow').style.display=has?'flex':'none';
   document.getElementById('paybox').style.display=has?'block':'none';
   list.innerHTML=c.map((i,x)=>`<div class="citem">
-    <span><b>${i.name}</b><br><span style="color:var(--muted);font-size:12.5px">${i.plan} ×${i.qty}</span><br>
-    <span class="qty"><button type="button" onclick="cartStep(${x},-1)" aria-label="Decrease quantity"${i.qty<2?' disabled':''}>−</button><b>${i.qty}</b><button type="button" onclick="cartStep(${x},1)" aria-label="Increase quantity">+</button></span></span>
-    <span style="display:flex;align-items:center;gap:10px"><b>৳${(i.bdt*i.qty).toLocaleString()}</b>
+    <span><b>${esc(i.name)}</b><br><span style="color:var(--muted);font-size:12.5px">${esc(i.plan)} ×${Number(i.qty)}</span><br>
+    <span class="qty"><button type="button" onclick="cartStep(${x},-1)" aria-label="Decrease quantity"${i.qty<2?' disabled':''}>−</button><b>${Number(i.qty)}</b><button type="button" onclick="cartStep(${x},1)" aria-label="Increase quantity">+</button></span></span>
+    <span style="display:flex;align-items:center;gap:10px"><b>৳${(Number(i.bdt)*Number(i.qty)).toLocaleString()}</b>
     <button class="rm" onclick="cartRemove(${x})" aria-label="Remove">✕</button></span></div>`).join('');
   document.getElementById('total').textContent='৳'+cartTotal().toLocaleString();
   document.getElementById('payamount').textContent='৳'+cartTotal().toLocaleString();
