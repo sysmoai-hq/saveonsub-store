@@ -5,6 +5,7 @@ import html
 import json
 import re
 import sys
+import unittest
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -19,10 +20,10 @@ _state: dict = {}
 
 
 def build() -> dict:
-    """Build v2/_site once. Fails with a clear message when the governed build has not been run."""
+    """Build v2/_site once. Skips (as the other build-dependent tests do) when the governed build has not been run."""
     if "report" not in _state:
         if not (SITE / "index.html").is_file():
-            raise AssertionError("_site/ is missing: run `python build_site.py` before the v2 tests (v2 reads the governed output)")
+            raise unittest.SkipTest("run python build_site.py first (v2 reads the governed _site/ output)")
         import build_v2
         _state["report"] = build_v2.Builder(DIST).run()
         _state["site"] = None
