@@ -12,7 +12,7 @@ teal palette), and reuses the existing scroll-reveal in ``assets/app.js``:
    Shared accounts are never shown: none is sold.
 2. "How it works": one drawn pictogram above each of the four existing steps (the step text is untouched).
 3. "From scattered to clear" (new section before "Why order"): six code-made illustrations of a fictional
-   person, each tagged "Illustration", with a one-line note that she is not a customer and this is not a review.
+   person, each with its caption, and one small note that the person is fictional and this is not a review.
 
 Nothing here adds or changes a price, offer, link, URL, title, description, canonical, hreflang, heading of
 the page, structured data or claim. Motion stops under ``prefers-reduced-motion`` (CSS) and without JavaScript
@@ -44,8 +44,7 @@ TEXT = {
         "s_eyebrow": "A SHORT STORY",
         "s_title": "From scattered to clear",
         "s_label": "Illustrated story, six pictures",
-        "tag": "Illustration",
-        "note": "She is a fictional character in an illustration. She is not a customer and this is not a review.",
+        "note": "The person in these pictures is fictional, not a customer, and this is not a review.",
         "scenes": ["Scattered. Too many tabs, too many plans.",
                    "Unsure. A friend warned her about hidden catches.",
                    "Clarity. A label says how access works.",
@@ -63,8 +62,7 @@ TEXT = {
         "s_eyebrow": "ছোট একটি গল্প",
         "s_title": "এলোমেলো থেকে পরিষ্কার",
         "s_label": "ছবির গল্প, ছয়টি ছবি",
-        "tag": "ইলাস্ট্রেশন",
-        "note": "তিনি একটি কাল্পনিক চরিত্র, ইলাস্ট্রেশনে আঁকা। তিনি গ্রাহক নন, এটি কোনো রিভিউ নয়।",
+        "note": "ছবির এই চরিত্রটি কাল্পনিক; তিনি কোনো গ্রাহক নন, আর এটি কোনো রিভিউ নয়।",
         "scenes": ["এলোমেলো। অনেক ট্যাব, অনেক প্ল্যান।",
                    "দ্বিধা। এক বন্ধু লুকানো শর্তের কথা বলে সাবধান করেছিল।",
                    "পরিষ্কার। লেবেলে লেখা, অ্যাক্সেস কীভাবে কাজ করে।",
@@ -149,14 +147,16 @@ def legend_section(bn: bool) -> str:
 
 def story_section(bn: bool) -> str:
     t = TEXT[bn]
+    # the pictures are decorative (alt=""): each caption is the figure's accessible text
     lis = "".join(
-        f'<li class="hv-card-li"><figure class="hv-fig"><img src="/{src}" width="320" height="240" loading="lazy" decoding="async" alt="">'
-        f'<figcaption class="hv-tag">{html.escape(t["tag"])}</figcaption></figure><p>{html.escape(caption)}</p></li>'
+        f'<li class="hv-card-li"><figure class="hv-fg"><div class="hv-fig">'
+        f'<img src="/{src}" width="320" height="240" loading="lazy" decoding="async" alt=""></div>'
+        f'<figcaption>{html.escape(caption)}</figcaption></figure></li>'
         for src, caption in zip(SCENES, t["scenes"]))
     return (f'<section class="hv-band hv-story-sec" data-sos="{MARK}"><div class="wrap">'
             f'<span class="pill">{html.escape(t["s_eyebrow"])}</span><h2>{html.escape(t["s_title"])}</h2>'
-            f'<ol class="hv-story mt3" tabindex="0" aria-label="{html.escape(t["s_label"])}">{lis}</ol>'
-            f'<p class="hv-note">{html.escape(t["note"])}</p></div></section>\n')
+            f'<ol class="hv-story mt3" tabindex="0" aria-label="{html.escape(t["s_label"])}" aria-describedby="hv-story-note">{lis}</ol>'
+            f'<p class="hv-note" id="hv-story-note">{html.escape(t["note"])}</p></div></section>\n')
 
 
 def section_start(text: str, needle: str) -> int:
@@ -207,8 +207,10 @@ def verify(text: str, rel: str) -> list[str]:
         errs.append(f"{rel}: expected the legend and the story section once each")
     if text.count("data-hv>") != 4 or text.count('class="hv-ico"') != 4:
         errs.append(f"{rel}: expected four step pictograms")
-    if text.count('class="hv-tag"') != 6 or "{{" in text:
-        errs.append(f"{rel}: story figures not all tagged, or a placeholder reached the page")
+    if text.count("<figure") != 6 or text.count("<figcaption>") != 6 or "{{" in text:
+        errs.append(f"{rel}: expected six captioned story figures, or a placeholder reached the page")
+    if 'class="hv-tag"' in text or 'id="hv-story-note"' not in text:
+        errs.append(f"{rel}: the picture tag must be gone and the fictional-person note present")
     if re.search(r"(?i)shared|শেয়ার্ড", text[text.find('class="hv-legend"'):text.find('class="hv-legend"') + 900]):
         errs.append(f"{rel}: a shared access type must never appear in the legend")
     return errs
