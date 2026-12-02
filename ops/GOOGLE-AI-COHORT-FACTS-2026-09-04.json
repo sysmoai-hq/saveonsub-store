@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-11-23",
+  "verified_on": "2026-12-02",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -34,6 +34,13 @@
       "findings": "Confirmed in BDT for Bangladesh: AI Plus 600/month, 400 GB, 2x free usage, 200 Flow credits; AI Pro 2,500/month, 5 TB, 4x, 1,000 Flow credits; Ultra 8,100 (5x Pro) and 25,000 (20x Pro). Student offer confirmed: 1-year AI Plus free for eligible college students 18+, redeem before 2026-12-31, eligibility verified annually, auto-renews at 600/month with a valid payment method. All four verification_notes still match.",
       "changed": "availability corrected from '140+ countries/regions'. The page now shows '160+ countries' on the AI Plus card and a footnote of '150+ countries and regions' for Plus, Pro and Ultra; the only '140+' on the page refers to Project Genie.",
       "not_reverified": "bd_competitor_snapshot (not a provider page). Newly listed on the official pages but not recorded as facts here: YouTube Premium Lite in AI Pro (varies by country), family sharing with up to five others, plans are 18+."
+    },
+    {
+      "date": "2026-12-02",
+      "method": "plain HTTP GET of each listed official page, one request per second, named user agent (SaveOnSubFactCheck/1.0); no browser, no sign-in, no automated retry beyond one repeat of an interrupted read; 2026-12-02 Dhaka",
+      "source": "gemini.google/bd/subscriptions/?hl=bn ; gemini.google/bd/students/?hl=bn ; one.google.com/intl/bn_bd/about/ ; one.google.com/intl/bn_bd/about/google-ai-plans/ (all HTTP 200)",
+      "findings": "Re-read and confirmed in BDT for Bangladesh: AI Plus 600/month, 400 GB, 2x free usage, 200 Flow credits; AI Pro 2,500/month, 5 TB, 4x, 1,000 Flow credits; Ultra from 8,100 (5x Pro) and 25,000 (20x Pro). Availability wording unchanged (AI Plus card says 160+ countries; footnote says 150+ countries and regions for Plus, Pro and Ultra). Student offer unchanged: 1 year of AI Plus free for eligible college students aged 18+, redeem before 2026-12-31, eligibility verified yearly, then BDT 600/month if not cancelled. No fact changed.",
+      "not_reverified": "bd_competitor_snapshot (third-party sellers, not a provider page). Note: the one.google.com plan comparison table lists Plus storage as '400 GB or 2 TB'; the Gemini subscriptions page, which is this file's official_source, says 400 GB, so the file is left as it is."
     }
   ],
   "market": "Bangladesh",
