@@ -34,6 +34,8 @@ class ClaimsGuardTest(unittest.TestCase):
         cases = {
             "traction": ["156+ orders", "3,000+ Bangladeshis", "#1 seller", "২১১+ অর্ডার", "best-selling plan"],
             "same_day": ["refunds same-day", "একই দিনে ফেরত"],
+            "superlative": ["What is the cheapest plan?", "the most trusted store", "#1 in Bangladesh",
+                            "আমাদের সবচেয়ে সস্তা প্ল্যান", "সবচেয়ে বিশ্বস্ত"],
             "warranty_replacement": ["warranty with replacement in 1 hour", "1-hour replacement", "১ ঘণ্টার মধ্যে রিপ্লেসমেন্ট", "7-day warranty", "৭ দিন গ্যারান্টি"],
             "minute_sla": ["delivered in 5–15 min", "৫–১৫ মিনিট"],
             "bn_warranty_included": ["বিকাশে, ওয়ারেন্টিসহ"],
@@ -54,6 +56,12 @@ class ClaimsGuardTest(unittest.TestCase):
     def test_prefill_meta_and_jsonld_are_scanned(self):
         body = '<a href="https://wa.me/8801305869242?text=Refund%20same%20day">x</a>'
         self.assertIn("same_day", scan(body))
+
+    def test_superlative_in_jsonld_fails_and_neutral_wording_passes(self):
+        ld = '<script type="application/ld+json">{"@type":"Question","name":"What is the cheapest X subscription in BD?"}</script>'
+        self.assertIn("superlative", scan(ld))
+        self.assertEqual(scan("Which X plan has the lowest price on this page? X-এর সবচেয়ে কম দামের প্ল্যান কোনটা? "
+                              "Colour #102634, step 1."), [])
 
     def test_rewritten_link_target_fails(self):
         self.assertIn("rewritten_link_target", scan('<a href="support terms.html">x</a>'))

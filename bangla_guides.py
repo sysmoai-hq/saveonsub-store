@@ -24,6 +24,9 @@ CATALOG = ROOT / "catalog.json"
 BASE = "https://saveonsub.com"
 MARK = 'data-bangla-guide="2026-11-01"'
 SHELL_FROM = "coursera-vs-youtube-learning-bd.html"
+# Date shown for a guide whose front matter has no `date:` line (the batch
+# publication date, the same value the Article data has always carried).
+DEFAULT_GUIDE_DATE = "2026-11-01"
 FORBIDDEN = re.compile(r"৳|cheapest|lowest price|#1\b|lifetime|guarantee|shared account|instant delivery|SaveOnSub", re.I)
 
 
@@ -47,6 +50,20 @@ def parse(path: Path) -> tuple[dict, str]:
         if not meta.get(key):
             raise SystemExit(f"[bangla-guides] {path.name}: missing {key}")
     return meta, m.group(2)
+
+
+def guide_date(meta: dict) -> str:
+    """The guide's own date: front matter `date:` (set by the author when the
+    text really changes) or the publication default. Never the build clock, so
+    two builds of the same sources give the same Article dates and lastmod."""
+    value = str(meta.get("date") or DEFAULT_GUIDE_DATE)
+    try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            raise ValueError(value)
+        date.fromisoformat(value)
+    except ValueError:
+        raise SystemExit(f"[bangla-guides] {meta.get('slug')}: date must be YYYY-MM-DD, got {value!r}")
+    return value
 
 
 def inline(s: str) -> str:
@@ -178,7 +195,7 @@ def render(meta: dict, body: str, shell: str, products: dict) -> str:
     t = re.sub(r'<script type="application/ld\+json">.*?</script>', "", t, flags=re.S)
     ld = {
         "@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
-        "inLanguage": "bn-BD", "datePublished": meta.get("date", "2026-11-01"), "dateModified": meta.get("date", "2026-11-01"),
+        "inLanguage": "bn-BD", "datePublished": guide_date(meta), "dateModified": guide_date(meta),
         "author": {"@type": "Organization", "name": "SAVEONSUB"},
         "publisher": {"@type": "Organization", "name": "SAVEONSUB", "url": BASE},
         "mainEntityOfPage": url,
@@ -218,7 +235,7 @@ def add_to_sitemap(guides: list[dict]) -> None:
     sm = SITE / "sitemap.xml"
     text = sm.read_text(encoding="utf-8")
     add = "".join(
-        f"<url><loc>{BASE}/blog/{g['slug']}</loc><lastmod>{date.today().isoformat()}</lastmod>"
+        f"<url><loc>{BASE}/blog/{g['slug']}</loc><lastmod>{guide_date(g)}</lastmod>"
         "<changefreq>monthly</changefreq><priority>0.7</priority></url>"
         for g in guides if f"{BASE}/blog/{g['slug']}</loc>" not in text
     )
