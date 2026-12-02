@@ -32,7 +32,7 @@ After `build_site.py`, restore its residue (`git checkout -- catalog.json assets
 | `lib/pages.py` | page builders: home, all, category, product, prices, guide, generic page |
 | `lib/render.py` | tiny template engine, locale loader, pseudo-locale, icons, plan label |
 | `lib/testkit.py` | helpers for `tests/test_v2_*.py` |
-| `ops/templates/*.html` | templates (`{{name}}`, `{{t.key}}`; `{{UPPER_CASE}}` stays for a human to fill) |
+| `ops/templates/*.tpl` | templates (`{{name}}`, `{{t.key}}`; `{{UPPER_CASE}}` stays for a human to fill) |
 | `ops/search_aliases.json` | Bangla-script and short names people type |
 | `ops/assets/v2.css`, `ops/assets/v2-components.css` | tokens, base, components (inlined into each page; one hash for a CSP) |
 | `ops/assets/v2.js` | search and Escape-to-close for the menu (about 5 KB; the menu itself is a native `<details>`) |

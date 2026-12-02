@@ -92,7 +92,7 @@ class V2Truth(unittest.TestCase):
                         self.assertIn(item["name"], testkit.text(page), f"{rel}: breadcrumb name not visible")
 
     def test_no_price_literal_or_forbidden_claim_in_v2_source(self):
-        files = [p for p in (ROOT / "v2").rglob("*") if p.is_file() and "_site" not in p.parts and p.suffix in {".py", ".html", ".css", ".js", ".json", ".md", ".mjs"}]
+        files = [p for p in (ROOT / "v2").rglob("*") if p.is_file() and "_site" not in p.parts and p.suffix in {".py", ".html", ".tpl", ".css", ".js", ".json", ".md", ".mjs"}]
         self.assertGreater(len(files), 10)
         for path in files:
             body = path.read_text(encoding="utf-8")

@@ -45,7 +45,7 @@ class V2Languages(unittest.TestCase):
                 self.assertRegex(value, BENGALI, f"bn:{key} has no Bengali text: {value!r}")
 
     def test_no_interface_string_is_typed_in_templates_or_builders(self):
-        for path in (ROOT / "v2" / "ops" / "templates").glob("*.html"):
+        for path in (ROOT / "v2" / "ops" / "templates").glob("*.tpl"):
             body = re.sub(r"\{\{[^}]+\}\}", "", path.read_text(encoding="utf-8"))
             body = re.sub(r"<template\b.*?</template>", "", body, flags=re.S)
             words = re.findall(r">([^<>{}]*[A-Za-zঀ-৿]{3,}[^<>{}]*)<", body)

@@ -1,6 +1,6 @@
 """Template engine, locale dictionaries and shared components for the v2 preview.
 
-Templates live in `v2/ops/templates/*.html`. Placeholders:
+Templates live in `v2/ops/templates/*.tpl`. Placeholders:
   {{name}}       a value from the context (already-safe HTML supplied by the builder)
   {{t.a.b}}      a string from the locale dictionary, HTML-escaped
   {{UPPER_CASE}} left untouched: an owner placeholder such as {{OWNER_NAME}} that a human fills in later
@@ -108,7 +108,7 @@ class Locale:
 
 def render(template: str, locale: Locale, /, **ctx) -> str:
     if template not in _cache:
-        _cache[template] = (TEMPLATES / f"{template}.html").read_text(encoding="utf-8")
+        _cache[template] = (TEMPLATES / f"{template}.tpl").read_text(encoding="utf-8")
 
     def sub(match: re.Match) -> str:
         key = match.group(1)
