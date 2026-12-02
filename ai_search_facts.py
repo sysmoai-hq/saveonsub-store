@@ -29,6 +29,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from commercial_truth_v2 import access_label
+
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 BASE = "https://saveonsub.com"
@@ -152,7 +154,7 @@ def build_llms(cat: dict, profile: dict) -> str:
     if any(p["id"] == "chatgpt-plus" for p in priced):
         lo = lowest("chatgpt-plus")
         qa_bn.append(("বাংলাদেশে ChatGPT Plus কত টাকা?",
-                      f"SaveOnSub-এ ChatGPT Plus শুরু {bdt(lo['bdt'])}/মাস থেকে (শেয়ার্ড)। নিজের ইমেইলে পার্সোনাল প্ল্যানের দাম পেজে দেওয়া আছে: {product_url('chatgpt-plus', True)}"))
+                      f"SaveOnSub-এ ChatGPT Plus শুরু {bdt(lo['bdt'])}/মাস থেকে ({access_label(lo, bn=True)})। সব প্ল্যানের দাম ও অ্যাক্সেস পদ্ধতি পেজে দেওয়া আছে: {product_url('chatgpt-plus', True)}"))
     qa_bn.append(("বিকাশ দিয়ে ChatGPT, Gemini বা Canva কীভাবে কিনব?",
                   f"বেশিরভাগ provider সরাসরি বিকাশ নেয় না। SaveOnSub টাকায় দাম দেখায় এবং WhatsApp-এ ({wa}) প্ল্যান ও access type নিশ্চিত করার পর বিকাশ/নগদ/রকেটে পেমেন্ট নেয়।"))
     qa_bn.append(("শেয়ার্ড নাকি পার্সোনাল প্ল্যান নেব?",
