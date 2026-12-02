@@ -172,8 +172,8 @@ function fmtDate(iso){try{const d=new Date(iso);return d.toLocaleString('en-GB',
   document.getElementById('when').textContent=fmtDate(o.at);
   document.getElementById('total').textContent='৳'+(o.total||0).toLocaleString();
   document.getElementById('items').innerHTML=(o.items||[]).map(i=>`<div class="rrow">
-    <span><b>${esc(i.name)}</b><br><span style="color:var(--muted);font-size:12.5px">${esc(i.plan)} ×${i.qty}</span></span>
-    <b>৳${(i.bdt*i.qty).toLocaleString()}</b></div>`).join('');
+    <span><b>${esc(i.name)}</b><br><span style="color:var(--muted);font-size:12.5px">${esc(i.plan)} ×${esc(Number(i.qty))}</span></span>
+    <b>৳${(Number(i.bdt)*Number(i.qty)).toLocaleString()}</b></div>`).join('');
   // WhatsApp confirm link (fallback if the auto-opened tab was blocked)
   const lines=(o.items||[]).map(i=>`• ${i.name} — ${i.plan} ×${i.qty} = ৳${i.bdt*i.qty}`).join('\n');
   const msg=`🛒 ORDER REQUEST ${o.oid}\n${lines}\nDISPLAYED TOTAL (CONFIRM FIRST): ৳${o.total}\nPreferred method: ${o.method}${o.txn?(' TxnID supplied: '+o.txn):''}\nPayment status: awaiting receiving-side verification\nPlease confirm plan, access, amount, timing, coverage and receiving account in writing before payment.`;
