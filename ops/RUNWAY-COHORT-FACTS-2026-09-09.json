@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-11-23",
+  "verified_on": "2026-12-02",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -44,6 +44,12 @@
       "findings": "Re-read and confirmed: Free 125 one-time credits that do not expire; Standard $15 monthly / $12 annual-effective, 625 credits; Pro $35 / $28, 2250 credits; Max $95 / $76, 9500 credits (pricing-page plan data and credits help page); Standard and Pro credits expire on the billing date, Max rolls over up to one month; Unlimited no longer offered as of 2026-06-01; replacement is Max; sharing account credentials violates the Terms of Use and may result in termination (answer sits in the legacy Unlimited FAQ).",
       "changed_observed_not_applied": "unlimited.legacy_extended_until ('2026-11-30') no longer matches the provider page. Help article 52068047744019 (Unlimited plan is switching to Max) now says: 'Runway is retiring the Unlimited plan and transitioning every Unlimited subscriber to the Max plan, progressively starting December 1, 2026'; monthly Unlimited plans move to Max automatically with the next three renewals free and then $95 a month; annual plans are refunded for the unused part and get three free months on Max. The page no longer mentions 2026-11-30. NOT applied: the sentence 'Existing legacy users received a transition extension through November 30, 2026' is published on the Runway product pages (EN and BN) from runway_cohort.py, so correcting it needs an owner decision. Neither this fact nor verified_on was changed.",
       "not_reverified": "unlimited.legacy_monthly_usd (95): the article states Max at $95, not Unlimited's own price. policy.new_individual_plans ('single-user'): not stated on the pages, and there are indications to the contrary (the pricing page plan data carries maxSeats 3/5/10/10 for Free/Standard/Pro/Max, and the article says adding workspace members requires Max). Top-level verified_on intentionally NOT advanced."
+    },
+    {
+      "date": "2026-12-02",
+      "method": "Owner decision on the change seen in the entry above; no new provider read.",
+      "findings": "unlimited.legacy_extended_until ('2026-11-30') replaced by unlimited.legacy_transition: Runway's help article says it is moving every Unlimited subscriber to Max in stages starting December 1, 2026 (monthly plans: next three renewals free, then $95 a month; annual plans: unused part refunded, three free months on Max). runway_cohort.py now says the same on the Runway pages (EN and BN) and no longer mentions November 30, 2026. Top-level verified_on advanced to 2026-12-02: every Runway fact the pages publish (plan prices, credits, rollover, Unlimited sales end, transition, credential-sharing policy) was re-read on 2026-12-02.",
+      "not_reverified": "unlimited.legacy_monthly_usd (95) and policy.new_individual_plans ('single-user'): not stated on the pages read (the pricing-page plan data carries maxSeats 3/5/10/10 and the article says adding members needs Max, which points the other way); neither is published on any page by runway_cohort.py. They stay as last recorded."
     }
   ],
   "official_sources": {
@@ -79,7 +85,7 @@
   },
   "unlimited": {
     "new_sales_ended": "2026-06-01",
-    "legacy_extended_until": "2026-11-30",
+    "legacy_transition": "Runway moves existing Unlimited subscribers to Max in stages starting 2026-12-01 (help article 52068047744019, read 2026-12-02)",
     "replacement": "Max",
     "legacy_monthly_usd": 95
   },
