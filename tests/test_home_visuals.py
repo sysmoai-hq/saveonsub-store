@@ -54,12 +54,32 @@ class HomeVisualsTest(unittest.TestCase):
             for kind in ("personal", "team", "official"):
                 self.assertIn(access_label({"type": kind}, bn).replace("&", "&amp;"), section.replace("&amp;amp;", "&amp;"))
 
-    def test_story_has_six_tagged_illustrations_with_fixed_size(self):
+    def test_story_has_six_captioned_illustrations_with_fixed_size(self):
         for bn in (False, True):
             section = hv.story_section(bn)
             self.assertEqual(section.count("<figure"), 6)
-            self.assertEqual(section.count('class="hv-tag"'), 6)
-            self.assertEqual(len(tags(section, r'<img [^>]*width="320" height="240"[^>]*loading="lazy"')), 6)
+            self.assertEqual(section.count("<figcaption>"), 6)
+            self.assertEqual(len(tags(section, r'<img [^>]*width="320" height="240"[^>]*loading="lazy"[^>]*alt=""')), 6)
+
+    def test_no_word_is_printed_inside_the_pictures(self):
+        for bn in (False, True):
+            section = hv.story_section(bn)
+            self.assertNotIn("hv-tag", section)
+            self.assertNotIn("Illustration", section)
+            self.assertNotIn("ইলাস্ট্রেশন", section)
+        css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+        self.assertNotIn(".hv-tag", css)
+
+    def test_fictional_person_note_stays_once_and_is_tied_to_the_list(self):
+        for bn in (False, True):
+            section = hv.story_section(bn)
+            self.assertEqual(section.count('class="hv-note"'), 1)
+            self.assertIn('aria-describedby="hv-story-note"', section)
+            self.assertIn('id="hv-story-note"', section)
+        self.assertIn("fictional", hv.TEXT[False]["note"])
+        self.assertIn("not a review", hv.TEXT[False]["note"])
+        self.assertIn("কাল্পনিক", hv.TEXT[True]["note"])
+        self.assertIn("রিভিউ নয়", hv.TEXT[True]["note"])
 
     def test_missing_anchor_fails_closed(self):
         with self.assertRaises(ValueError):
