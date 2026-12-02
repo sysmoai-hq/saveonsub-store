@@ -155,6 +155,33 @@ def build_public_brand_derivatives():
     print('pinned brand kit v1.0 icons/OG published (hash-verified, not resized)')
 
 
+def prune_sitemap_images():
+    """Keep only sitemap image entries whose file is in the staged output.
+
+    assets/social/ is not published (EXCLUDE_PREFIXES) and apply_brand_lock()
+    points the pages at the single OG image, but the sitemap still listed one
+    social image per product page: URLs that answer 404.
+    """
+    sm = DEST / 'sitemap.xml'
+    if not sm.is_file():
+        return
+    text = sm.read_text(encoding='utf-8')
+    dropped = 0
+
+    def keep_or_drop(m):
+        nonlocal dropped
+        loc = re.search(r'<image:loc>\s*https://saveonsub\.com/([^<?#\s]+)[^<]*</image:loc>', m.group(0))
+        if loc and (DEST / loc.group(1)).is_file():
+            return m.group(0)
+        dropped += 1
+        return ''
+
+    new = re.sub(r'<image:image>.*?</image:image>', keep_or_drop, text, flags=re.S)
+    if new != text:
+        sm.write_text(new, encoding='utf-8')
+    print(f"sitemap image entries without a staged file removed: {dropped}")
+
+
 def main():
     os.chdir(ROOT)
     keep = runtime_fetched_json()
@@ -205,6 +232,8 @@ def main():
     except Exception as exc:
         print(f"REFUSING TO DEPLOY — approved brand derivative build failed: {exc}")
         return 1
+
+    prune_sitemap_images()
 
     # Fail loudly rather than publish something internal.
     leaks = []
