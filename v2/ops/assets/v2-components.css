@@ -1,0 +1,148 @@
+/* SaveOnSub v2 preview. Part 2 of 2: components. Concatenated after v2.css and inlined into every page by build_v2.py. */
+
+/* The plan label: the signature component. A printed tag: stub (how access works) + body (plan, price, action).
+   Access type is carried by text first, then by the stub pattern (never by colour alone). */
+.label{display:grid;grid-template-columns:auto 1fr;background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);position:relative;min-inline-size:0}
+.label__stub{inline-size:2.5rem;border-inline-end:2px dashed var(--edge);display:grid;place-items:start center;padding-block-start:var(--s3);background:var(--accent);border-start-start-radius:calc(var(--radius) - 1px);border-end-start-radius:calc(var(--radius) - 1px)}
+.label__stub::before{content:"";inline-size:.8rem;block-size:.8rem;border-radius:50%;background:var(--bg);border:1px solid var(--edge)}
+.label--team .label__stub{background:repeating-linear-gradient(0deg,var(--accent) 0 6px,var(--card) 6px 9px)}
+.label--official .label__stub{background:var(--ink)}
+.label--shared .label__stub{background:repeating-linear-gradient(135deg,var(--danger) 0 5px,var(--card) 5px 10px)}
+.label--bundle .label__stub{background:repeating-linear-gradient(90deg,var(--accent) 0 6px,var(--card) 6px 9px)}
+.label--ask{border-style:dashed}
+.label--ask .label__stub{background:transparent}
+.label__body{padding:var(--s4);display:grid;gap:var(--s2);min-inline-size:0}
+.label__access{overflow-wrap:anywhere;font:600 .72rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+:lang(bn) .label__access{font-family:var(--font-bn);letter-spacing:0;font-size:.85rem}
+.label__access b{color:var(--ink);font-weight:700;display:block;font-size:.82rem}
+:lang(bn) .label__access b{font-size:.95rem}
+.label__name{font-weight:700;font-size:1.0625rem;line-height:1.3;margin:0}
+.label__name a{color:var(--ink);text-decoration:none}
+.label__name a::after{content:"";position:absolute;inset:0}
+.label__name a:hover{text-decoration:underline}
+.label__meta{color:var(--muted);font-size:.875rem;margin:0}
+.label__price{font-weight:800;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:var(--track-tight);margin:0}
+.label__price small{font-weight:500;font-size:.8125rem;color:var(--muted);letter-spacing:0}
+.label__price--ask{font-size:1.0625rem;font-weight:700}
+.label__cta{position:relative;z-index:1;justify-self:start;margin-block-start:var(--s2)}
+.label--lg .label__body{padding:var(--s5)}
+.label--lg .label__price{font-size:clamp(1.75rem,1.4rem + 1.6vw,2.4rem)}
+.plans{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+
+/* legend: the "how a plan is labelled" explainer */
+.legend{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));list-style:none;padding:0}
+.legend li{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:var(--s3)}
+.legend .label__stub{inline-size:1.5rem;block-size:3rem;border-radius:2px;border:1px solid var(--edge);padding:0}
+.legend .label__stub::before{display:none}
+.legend b{display:block}
+.legend span{color:var(--muted);font-size:.9rem}
+
+/* order sheet: how ordering works, drawn as a paper form */
+.sheet{background:var(--white);color:var(--navy);border-radius:var(--radius);border:1px solid var(--edge);padding:var(--s5);max-inline-size:34rem;position:relative}
+.sheet__title{font:700 .75rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;border-block-end:2px solid var(--navy);padding-block-end:var(--s2);margin-block-end:var(--s3);display:flex;justify-content:space-between;gap:var(--s3)}
+:lang(bn) .sheet__title{font-family:var(--font-bn);letter-spacing:0;font-size:.9rem}
+.sheet ol{list-style:none;margin:0;padding:0;counter-reset:step}
+.sheet li{counter-increment:step;display:grid;grid-template-columns:2rem 1fr;gap:var(--s3);padding-block:var(--s3);border-block-end:1px dashed var(--border)}
+.sheet li:last-child{border-block-end:0}
+.sheet li::before{content:counter(step);font:700 .9rem/1.9rem var(--mono);inline-size:1.9rem;block-size:1.9rem;border:2px solid var(--navy);border-radius:50%;text-align:center}
+.sheet b{display:block}
+.sheet span{color:var(--ink-muted);font-size:.925rem}
+.sheet__tick{position:absolute;inset-block-start:var(--s5);inset-inline-end:var(--s5)}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .sheet li::before{animation:tick linear both;animation-timeline:view();animation-range:entry 20% cover 35%}
+    @keyframes tick{from{background:transparent;color:var(--navy)}to{background:var(--navy);color:#fff}}
+  }
+}
+
+/* hero */
+.hero{padding-block:var(--s6) var(--s7)}
+.hero__grid{display:grid;gap:var(--s6);align-items:center;grid-template-columns:minmax(0,1fr)}
+@media (min-width:60rem){.hero__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.hero h1{margin-block-end:var(--s4)}
+.hero__mark{color:var(--accent-ink)}
+.hero__stack{display:grid;gap:var(--s3)}
+.hero__stack{min-inline-size:0}
+@media (min-width:36rem){.hero__stack .label:nth-child(2){margin-inline-start:var(--s6)}.hero__stack .label:nth-child(3){margin-inline-start:var(--s4)}}
+@media (prefers-reduced-motion:no-preference){
+  .hero__stack .label{animation:stamp var(--t-slow) var(--ease) both}
+  .hero__stack .label:nth-child(2){animation-delay:.18s}.hero__stack .label:nth-child(3){animation-delay:.36s}
+  @keyframes stamp{from{opacity:0;transform:translateY(10px) rotate(-.6deg)}to{opacity:1;transform:none}}
+}
+.search{display:flex;gap:var(--s2);max-inline-size:34rem}
+.search input{flex:1;min-inline-size:0;min-block-size:2.75rem;padding:var(--s2) var(--s3);border:2px solid var(--ink);border-radius:var(--radius);background:var(--card);color:var(--ink);font:inherit}
+.search input::placeholder{color:var(--muted);opacity:1}
+
+/* figure with the mandatory Illustration tag */
+.illus{margin:0;position:relative;border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.illus img,.illus svg{display:block;inline-size:100%}
+.illus figcaption{font:600 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;position:absolute;inset-block-end:var(--s2);inset-inline-start:var(--s2);background:var(--navy);color:#fff;padding:var(--s1) var(--s2);border-radius:2px}
+:lang(bn) .illus figcaption{font-family:var(--font-bn);letter-spacing:0;font-size:.8rem;line-height:1.3}
+.story{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,19rem);gap:var(--s4);overflow-x:auto;padding-block-end:var(--s3);scroll-snap-type:inline mandatory;list-style:none;padding-inline:0;margin:0}
+.story li{scroll-snap-align:start}
+.story p{margin-block:var(--s2) 0;font-size:.95rem}
+@media (min-width:56rem){.story{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}}
+
+/* category tiles */
+.cats{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr));list-style:none;padding:0;margin:0}
+.cat{display:grid;gap:var(--s2);padding:var(--s4);background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);color:var(--ink);text-decoration:none;font-weight:700;min-block-size:6.5rem;align-content:space-between}
+.cat:hover{border-color:var(--ink)}
+.cat svg{inline-size:2rem;block-size:2rem;color:var(--accent-ink)}
+.cat small{font-weight:500;color:var(--muted)}
+.pagehead{padding-block:var(--s5) var(--s6);border-block-end:1px solid var(--rule);background:var(--card)}
+.pagehead__grid{display:grid;gap:var(--s5);align-items:end}
+@media (min-width:56rem){.pagehead__grid{grid-template-columns:1fr auto}}
+.pagehead__glyph{display:none;inline-size:7rem;block-size:7rem;color:var(--accent-ink);stroke-width:1.1}
+@media (min-width:56rem){.pagehead__glyph{display:block}}
+.pagehead a.eyebrow{display:inline-flex;align-items:center;min-block-size:2.75rem;margin-block-end:0}
+
+/* prose: carried body copy from the governed build */
+.prose{max-inline-size:var(--measure)}
+.prose--wide{max-inline-size:none}
+.prose h2{margin-block-start:var(--s6)}
+.prose h3{margin-block-start:var(--s5)}
+.prose li+li{margin-block-start:var(--s1)}
+.prose a{overflow-wrap:anywhere}
+.prose li>b:first-child,.prose div>b:first-child{display:block}
+.prose dl{display:grid;grid-template-columns:minmax(5.5rem,auto) 1fr;gap:var(--s2) var(--s4);background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:var(--s4)}
+.prose dt{font-weight:700}
+.prose dd{margin:0}
+.prose blockquote{margin-inline:0;padding-inline-start:var(--s4);border-inline-start:3px solid var(--rule);color:var(--muted)}
+.prose section{margin-block-end:var(--s4)}
+.tablewrap{overflow-x:auto;margin-block-end:var(--s4);border:1px solid var(--rule);border-radius:var(--radius);background:var(--card)}
+.tablewrap:focus-visible{outline-offset:-3px}
+table{border-collapse:collapse;inline-size:100%;font-size:.95rem;margin:0}
+th,td{text-align:start;padding:var(--s3);border-block-end:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;background:var(--bg)}
+tr:last-child td{border-block-end:0}
+td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.callout{border-inline-start:4px solid var(--accent);background:var(--card);padding:var(--s3) var(--s4);border-radius:0 var(--radius) var(--radius) 0;margin-block-end:var(--s4)}
+.callout--hold{border-inline-start-color:var(--edge)}
+details{border:1px solid var(--rule);border-radius:var(--radius);background:var(--card);margin-block-end:var(--s2)}
+summary{cursor:pointer;font-weight:700;padding:var(--s3) var(--s4);min-block-size:2.75rem}
+details>:not(summary){padding-inline:var(--s4)}
+
+/* honest empty state */
+.empty{border:2px dashed var(--edge);border-radius:var(--radius);padding:var(--s5);display:grid;gap:var(--s2);max-inline-size:var(--measure)}
+.empty b{font-size:1.125rem}
+
+/* guide furniture */
+.byline{display:flex;gap:var(--s3);align-items:center;padding-block:var(--s4);border-block:1px solid var(--rule);margin-block:var(--s5);font-size:.925rem}
+.byline__mark{inline-size:2.75rem;block-size:2.75rem;border-radius:50%;background:var(--bg);border:1px solid var(--edge);flex:none;display:grid;place-items:center;font-weight:800}
+.next{background:var(--band);color:var(--on-band);border-radius:var(--radius);padding:var(--s5);margin-block:var(--s6);display:grid;gap:var(--s3)}
+.next a:not(.btn){color:var(--band-accent);display:inline-flex;align-items:center;min-block-size:2.75rem}
+.next .btn{background:var(--band-accent);border-color:var(--band-accent);color:var(--navy);justify-self:start}
+
+/* search results + style guide helpers */
+.results{list-style:none;padding:0;display:grid;gap:var(--s2);align-content:start}
+#search-results{min-block-size:70vh}
+.results a{display:grid;gap:2px;padding:var(--s3) var(--s4);background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);color:var(--ink);text-decoration:none;min-block-size:2.75rem}
+.results a:hover{border-color:var(--ink)}
+.results small{color:var(--muted)}
+.swatch{display:grid;gap:var(--s1);font:500 .8rem/1.3 var(--mono)}
+.swatch i{display:block;block-size:3.5rem;border-radius:var(--radius);border:1px solid var(--edge)}
+.sw-navy{background:var(--navy)}.sw-teal{background:var(--teal)}.sw-teal-ink{background:var(--teal-ink)}.sw-teal-on-dark{background:var(--teal-on-dark)}.sw-surface{background:var(--surface)}.sw-line{background:var(--line)}.sw-ink-muted{background:var(--ink-muted)}.sw-border{background:var(--border)}.sw-danger{background:var(--danger)}
+.chips{display:flex;gap:var(--s2);overflow-x:auto;padding-block-end:var(--s2);list-style:none;padding-inline:0;margin:0}
+.chips a{display:inline-flex;align-items:center;min-block-size:2.75rem;padding-inline:var(--s4);border:1px solid var(--edge);border-radius:var(--radius);color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap;background:var(--card)}
+.chips a:hover{border-color:var(--ink)}
+.sec-h a{display:inline-flex;align-items:center;min-block-size:2.75rem;color:var(--ink)}

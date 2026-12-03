@@ -1,0 +1,1 @@
+<aside class="next"><h2>{{t.guide.next_title}}</h2><p>{{t.guide.next_text}}</p><p class="cluster"><a class="btn" href="{{all_href}}">{{t.cta.see_plans}}</a><a href="{{wa_hello}}" rel="noopener">{{t.cta.whatsapp}}</a></p></aside>
