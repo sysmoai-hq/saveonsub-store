@@ -104,6 +104,8 @@ def load_policy(path: Path) -> dict:
 # scripts/export_sos_site.py in UTSHO writes this file from the founder-approved
 # standard price list; it is the only place a SaveOnSub price may come from.
 UTSHO_PRICES = "utsho/sos-prices.json"
+UTSHO_ACCESS = {"personal", "official", "team"}  # shared access is never sold from the overlay
+UTSHO_DURATIONS = {"1 month", "1 year"}
 NO_UTSHO_PRICE = ("Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price "
                   "before you pay.")
 
@@ -117,6 +119,8 @@ def apply_utsho_prices(policy: dict, path: Path) -> None:
       manifest plus rights-restricted shared plans).
     - A product with no UTSHO-approved plan becomes Price on Request (ask on WhatsApp).
     - A product UTSHO marks for removal is not sold and says so.
+    - The provider list price shown on a product page ("official_usd") is the UTSHO-verified
+      US-dollar list price of the cheapest plan sold, or nothing.
     Fails closed when the file is missing, malformed or names an unknown product.
     """
     if not path.is_file():
@@ -134,13 +138,19 @@ def apply_utsho_prices(policy: dict, path: Path) -> None:
         bdt = row.get("bdt")
         if not isinstance(bdt, int) or bdt <= 0:
             raise SystemExit(f"[pricebook] UTSHO row {row.get('ref')} has no valid price")
+        usd = row.get("officialUsd")
+        if usd is not None and (not isinstance(usd, (int, float)) or usd <= 0):
+            raise SystemExit(f"[pricebook] UTSHO row {row.get('ref')} has an invalid provider list price")
         for spec in row.get("store") or []:
             pid = spec["product"]
             if pid not in book or pid.startswith("aips-"):
                 raise SystemExit(f"[pricebook] UTSHO row {row['ref']} names an unknown product: {pid}")
+            if spec.get("access_type") not in UTSHO_ACCESS or spec.get("duration") not in UTSHO_DURATIONS:
+                raise SystemExit(f"[pricebook] UTSHO row {row['ref']} on {pid}: access {spec.get('access_type')!r} "
+                                 f"or billing {spec.get('duration')!r} is not sellable")
             plans.setdefault(pid, []).append({
                 "plan_id": spec["plan_id"], "label": spec["label"], "bdt": bdt, "duration": spec["duration"],
-                "access_type": spec["access_type"], "utsho_ref": row["ref"],
+                "access_type": spec["access_type"], "utsho_ref": row["ref"], "official_usd_ref": usd,
             })
             dates[pid] = max(dates.get(pid, ""), str(row.get("approvedOn") or ""))
     removed = {item["product"]: item for item in data.get("remove_products") or []}
@@ -159,6 +169,7 @@ def apply_utsho_prices(policy: dict, path: Path) -> None:
         if unpriced:
             rule["unpriced_plans"] = unpriced
         rule["plans"] = approved
+        rule["official_usd"] = approved[0]["official_usd_ref"] if approved and pid not in removed else None
         if pid in removed:
             rule["plans"] = []
             rule["mode"] = "inquiry"

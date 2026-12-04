@@ -56,6 +56,30 @@ class UtshoPrices(unittest.TestCase):
             self.assertEqual(rule["mode"], "inquiry")
             self.assertTrue(rule.get("withdrawn"))
 
+    def test_shared_access_row_is_refused(self):
+        import shutil
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            ops = Path(d) / "ops"
+            (ops / "utsho").mkdir(parents=True)
+            shutil.copy(POLICY, ops / POLICY.name)
+            shutil.copy(HELD, ops / HELD.name)
+            data = json.loads(EXPORT.read_text(encoding="utf-8"))
+            row = next(r for r in data["prices"] if r["store"])
+            row["store"][0]["access_type"] = "shared"
+            (ops / "utsho" / "sos-prices.json").write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                load_policy(ops / POLICY.name)
+
+    def test_provider_list_price_comes_from_utsho(self):
+        rows = {r["ref"]: r for r in self.export["prices"]}
+        for pid, rule in self.book.items():
+            if pid.startswith("aips-"):
+                continue
+            plans = rule.get("plans") or []
+            expected = rows[plans[0]["utsho_ref"]]["officialUsd"] if plans else None
+            self.assertEqual(rule.get("official_usd"), expected, pid)
+
     def test_other_business_unit_stays_price_on_request(self):
         for pid, rule in self.book.items():
             if pid.startswith("aips-"):

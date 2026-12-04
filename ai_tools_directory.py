@@ -172,7 +172,7 @@ def badges(t: dict) -> str:
     elif t["status"] == "checked":
         out.append('<span class="uts-badge ok">Provider price checked</span>')
     else:
-        out.append('<span class="uts-badge">Price not yet verified</span>')
+        out.append('<span class="uts-badge">Provider price not yet verified</span>')
     if t.get("free") and t["status"] == "checked":
         out.append('<span class="uts-badge">Free plan</span>')
     return f'<div class="uts-badges">{"".join(out)}</div>'
@@ -409,7 +409,7 @@ fetch("/ai-tools/data/search.json").then(function(r){return r.json();}).then(fun
   var rows=res[1].prices.filter(function(r){return r.tools.indexOf(slug)>-1;});
   document.title=t.name+" — uses, limits and price | SAVEONSUB";
   var h='<h1>'+e(t.name)+'</h1><p class="sub">'+(t.provider?e(t.provider)+" · ":"")+'<a href="/ai-tools/c/'+e(t.category)+'">'+e(hit.cn)+'</a></p>';
-  var b=t.status==="closed"?'<span class="uts-badge closed">Closed — not recommended</span>':t.status==="checked"?'<span class="uts-badge ok">Provider price checked '+e(t.checkedOn)+'</span>':'<span class="uts-badge">Price not yet verified</span>';
+  var b=t.status==="closed"?'<span class="uts-badge closed">Closed — not recommended</span>':t.status==="checked"?'<span class="uts-badge ok">Provider price checked '+e(t.checkedOn)+'</span>':'<span class="uts-badge">Provider price not yet verified</span>';
   if(t.free&&t.status==="checked")b+='<span class="uts-badge">Free plan</span>';
   if(t.bangla==="yes")b+='<span class="uts-badge">Works in Bangla</span>';
   h+='<div class="uts-badges" style="margin:10px 0">'+b+'</div>';
