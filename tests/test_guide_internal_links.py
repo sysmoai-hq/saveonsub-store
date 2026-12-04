@@ -79,6 +79,14 @@ class GuideLinks(unittest.TestCase):
         self.assertIn('href="/blog/how-to-pay-for-ai-tools-with-bkash">', block)
         self.assertIn('lang="bn"', block)  # filled with a Bangla guide, marked as Bangla
 
+    def test_same_topic_guide_beats_generic_same_language_guide(self):
+        gl.run()
+        block = gl.BLOCK.search(self.read("blog/chatgpt-free-go-plus-konta-niben-bangla.html")).group(0)
+        topic = block.find('href="/blog/chatgpt-plus-price-in-bangladesh" lang="en"')
+        generic = block.find('href="/blog/ai-subscription-kenar-age-7ti-proshno"')
+        self.assertNotEqual(topic, -1)
+        self.assertTrue(generic == -1 or topic < generic, block)
+
     def test_run_is_idempotent(self):
         gl.run()
         first = self.read("p/chatgpt-plus.html")

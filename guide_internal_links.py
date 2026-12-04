@@ -22,7 +22,6 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 MARK = "guide-links-2026-11-17"
 BLOCK = re.compile(rf'<section[^>]*data-sos="{MARK}"[^>]*>.*?</section>\s*', re.S)
-GUIDE_LINK = re.compile(r'href="(?:https://saveonsub\.com)?(?:\.\./|/)blog/[a-z0-9]')
 GUIDE_SLUG = re.compile(r'href="(?:https://saveonsub\.com)?(?:(?:\.\./)+|/)blog/([a-z0-9-]+)')
 
 # topic -> keywords found in the guide slug
@@ -85,10 +84,14 @@ def topics_of(slug: str) -> set[str]:
     return {t for t, keys in TOPICS.items() if any(k in slug for k in keys)}
 
 
+def topical(want: set[str], exclude: str, g: dict[str, str]) -> list[str]:
+    """Guides sharing a topic with `want`, best overlap first."""
+    return sorted((s for s in g if s != exclude and want & topics_of(s)),
+                  key=lambda s: (-len(want & topics_of(s)), s))
+
+
 def pick(want: set[str], exclude: str, g: dict[str, str], n: int, seed: str = "") -> list[str]:
-    ranked = sorted((s for s in g if s != exclude and want & topics_of(s)),
-                    key=lambda s: (-len(want & topics_of(s)), s))
-    chosen = ranked[:n]
+    chosen = topical(want, exclude, g)[:n]
     off = zlib.crc32((seed or exclude).encode()) % len(GENERIC)
     for s in GENERIC[off:] + GENERIC[:off]:
         if len(chosen) >= n:
@@ -129,10 +132,15 @@ def run() -> int:
         if len(have - {f.stem}) >= 2:
             continue
         lang = langs.get(f.stem, "en")
-        # Same-language guides first, then the other language to fill up to four.
-        slugs = pick(topics_of(f.stem), f.stem, same_language(g, langs, lang), 4)
-        if len(slugs) < 4:
-            slugs += [s for s in pick(topics_of(f.stem), f.stem, g, 4) if s not in slugs][:4 - len(slugs)]
+        # Topic beats language: same-topic guides (own language first, then the
+        # other language) come before generic guides, so a Bangla Netflix guide
+        # links the English Netflix guide before general AI-subscription guides.
+        want, same = topics_of(f.stem), same_language(g, langs, lang)
+        slugs: list[str] = []
+        for s in (topical(want, f.stem, same) + topical(want, f.stem, g)
+                  + pick(want, f.stem, same, 4) + pick(want, f.stem, g, 4)):
+            if s not in slugs and len(slugs) < 4:
+                slugs.append(s)
         if slugs:
             f.write_text(insert(t, section(slugs, g, lang == "bn", langs)), encoding="utf-8")
             n_blog += 1
