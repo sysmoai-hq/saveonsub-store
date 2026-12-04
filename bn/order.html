@@ -169,8 +169,8 @@ function fmtDate(iso){try{const d=new Date(iso);return d.toLocaleString('en-GB',
   document.getElementById('when').textContent=fmtDate(o.at);
   document.getElementById('total').textContent='৳'+(o.total||0).toLocaleString();
   document.getElementById('items').innerHTML=(o.items||[]).map(i=>`<div class="rrow">
-    <span><b>${esc(i.name)}</b><br><span style="color:var(--muted);font-size:12.5px">${esc(i.plan)} ×${i.qty}</span></span>
-    <b>৳${(i.bdt*i.qty).toLocaleString()}</b></div>`).join('');
+    <span><b>${esc(i.name)}</b><br><span style="color:var(--muted);font-size:12.5px">${esc(i.plan)} ×${esc(Number(i.qty))}</span></span>
+    <b>৳${(Number(i.bdt)*Number(i.qty)).toLocaleString()}</b></div>`).join('');
   // WhatsApp confirm link (fallback if the auto-opened tab was blocked)
   const lines=(o.items||[]).map(i=>`• ${i.name} — ${i.plan} ×${i.qty} = ৳${i.bdt*i.qty}`).join('\n');
   const msg=`🛒 অর্ডার অনুরোধ ${o.oid}\n${lines}\nপ্রদর্শিত মোট (আগে নিশ্চিত করুন): ৳${o.total}\nপছন্দের পেমেন্ট মাধ্যম: ${o.method}${o.txn?(' TxnID দেওয়া হয়েছে: '+o.txn):''}\nপেমেন্ট স্ট্যাটাস: রিসিভিং অ্যাকাউন্ট যাচাই বাকি\nটাকা পাঠানোর আগে প্ল্যান, অ্যাক্সেস, দাম, সময়, কভারেজ ও গ্রহণের নম্বর লিখিতভাবে নিশ্চিত করুন।`;

@@ -96,6 +96,7 @@ def sanitize_common(text: str) -> str:
         "Bangladesh's honest subscription store": "Bangladesh subscription store",
         "BANGLADESH'S HONEST SUBSCRIPTION STORE": "BANGLADESH SUBSCRIPTION STORE",
         "বাজারের সবচেয়ে সস্তা": "বর্তমান মূল্য অর্ডারের আগে নিশ্চিত করুন",
+        "what&#x27;s the cheapest way to get AI tools?": "what&#x27;s a low-cost way to get AI tools?",
         "ওয়ারেন্টি": "সাপোর্ট শর্ত",
         "ওয়ারেন্টি": "সাপোর্ট শর্ত",
         "warranty": "support terms",
@@ -119,6 +120,16 @@ def sanitize_common(text: str) -> str:
         "A trust feature pioneered for first orders: the reseller sends access before you pay, you verify it works, then pay within an hour. SAVEONSUB offers it on most instant products.":
             "Payment is made only after support confirms the price, access method and timing in writing; use the standard checkout flow.",
         "5) Ideally: <b>pay-after-testing</b> for first orders.": "5) Get the price, access method and terms confirmed in writing before paying.",
+        # /terms and /bn/terms section 1 and the Bangla section 3 (keys are the text
+        # after the entries above have run): status wording as on the home page
+        # and in llms.txt; no blanket statement about providers' terms.
+        "SAVEONSUB is a subscription reseller and activation service an independently operated service, Dhaka, Bangladesh.":
+            "SAVEONSUB is an independent online store and activation service based in Dhaka, Bangladesh.",
+        "any provider whose products we resell/activate.": "any provider whose products are listed here.",
+        "SAVEONSUB একটি সাবস্ক্রিপশন রিসেলার ও অ্যাক্টিভেশন সেবা, স্বাধীনভাবে পরিচালিত, ঢাকা, বাংলাদেশ।":
+            "SAVEONSUB ঢাকা, বাংলাদেশ-ভিত্তিক একটি স্বাধীন অনলাইন স্টোর ও অ্যাক্টিভেশন সেবা।",
+        "শেয়ার্ড সিট বেশিরভাগ প্রোভাইডারের শর্ত লঙ্ঘন করে — এ কারণেই সস্তা।":
+            "শেয়ার্ড লেবেলযুক্ত প্ল্যানে একটি সাবস্ক্রিপশন কয়েকজন ব্যবহার করেন।",
         "Haven't sent payment yet? Send it via <b id=\"method2\">bKash</b> — or use <b>Pay-After-Testing</b> on your first order.":
             "Haven't sent payment yet? Send it via <b id=\"method2\">bKash</b> after support confirms the price and access method.",
         "Send money via <b id=\"method2\">bKash</b> (or use <b>Pay-After-Testing</b> on your first order).":
@@ -131,6 +142,22 @@ def sanitize_common(text: str) -> str:
         "That is why it earns a 30-day guarantee.": "That is why order-specific support terms apply.",
         "covered by our support terms (replacement in 1 hour, 7-day guarantee).": "covered by order-specific support terms shown before payment.",
         "SAVEONSUB replaces dead seats within 1 hour (7-day guarantee).": "SaveOnSub's order-specific support terms apply if a seat stops working.",
+        # FAQ (EN + BN): no delivery-time, refund-shortcut or reminder promise
+        # (AGENTS.md claim safety). Each sentence occurs in the visible answer
+        # and in the FAQPage JSON-LD; one exact replacement keeps them equal.
+        # Keys are the text as it stands after the entries above have run.
+        "Instant products: 5–15 minutes on WhatsApp. Fast products: 1–2 hours. Managed personal accounts: 1–2 days. The SLA is printed on every product page — if we miss it badly, ask for a free extension.":
+            "Delivery timing depends on the product and the access type. It is confirmed in writing on WhatsApp before you pay.",
+        "Exact provider rules, delivery SLA and SaveOnSub support terms are shown for the selected plan.":
+            "Exact provider rules and SaveOnSub support terms are shown for the selected plan; delivery timing is confirmed in writing before payment.",
+        ". Short version: not delivered in 24h → full refund; dead seat we can't replace → refund for unused days; you changed your mind before delivery → full refund; after successful delivery → replacement-first, refund if we fail.":
+            ". It lists the cases and the conditions. Ask support to confirm in writing what applies to your order before you pay.",
+        "নার্ভাস নতুনদের জন্য: আগে অ্যাক্সেস পাঠাই, আপনি যাচাই করেন যে কাজ করছে, তারপর এক ঘণ্টার মধ্যে টাকা দেন। বেশিরভাগ ইনস্ট্যান্ট প্রোডাক্টে প্রথম অর্ডারে পাওয়া যায়। প্রোডাক্ট ও প্রথম অর্ডারের যোগ্যতা অনুযায়ী এটি পাওয়া যায়; অর্ডারের আগে জেনে নিন।":
+            "এটি সব প্রোডাক্টে প্রযোজ্য নয়। নির্বাচিত প্রোডাক্ট বা অর্ডারের জন্য স্পষ্টভাবে অফার করা হলে সাপোর্ট পেমেন্টের আগে ধাপগুলো লিখিতভাবে নিশ্চিত করে। না হলে সাধারণ চেকআউট প্রক্রিয়া অনুসরণ করুন।",
+        "কখনো না। কোনো অটো-চার্জ নেই — প্রতিবার আপনি ম্যানুয়ালি পে করেন। মেয়াদ শেষের ৩ দিন আগে হোয়াটসঅ্যাপে রিমাইন্ডার দিই; না চাইলে সাবস্ক্রিপশন এমনিই শেষ। আপনার টাকা আপনার নিয়ন্ত্রণে।":
+            "স্টোর স্বয়ংক্রিয়ভাবে রিনিউয়াল চার্জ করে না। রিনিউয়াল ম্যানুয়াল: চালিয়ে যেতে চাইলে মেয়াদ শেষের আগে সাপোর্টে যোগাযোগ করুন। আপনার অর্ডারের জন্য স্পষ্টভাবে নিশ্চিত করা না হলে স্বয়ংক্রিয় রিমাইন্ডারের ওপর নির্ভর করবেন না।",
+        " দেখুন। সংক্ষেপে: ২৪ ঘণ্টায় ডেলিভারি না হলে পূর্ণ রিফান্ড; রিপ্লেস করা না গেলে বাকি দিনের রিফান্ড; ডেলিভারির আগে মত বদলালে পূর্ণ রিফান্ড।":
+            " দেখুন। কোন ক্ষেত্রে ও কী শর্তে রিফান্ড হয় তা সেখানে লেখা আছে। আপনার অর্ডারে কী প্রযোজ্য তা পেমেন্টের আগে সাপোর্টের কাছ থেকে লিখিতভাবে জেনে নিন।",
     }
     # Prose rewrites must never touch link targets: "warranty" -> "support
     # terms" previously turned href="warranty.html" into a broken
@@ -332,8 +359,8 @@ def product_main(product: dict, bn: bool) -> str:
                   "<div class=\"notice mt2\">Google AI Pro is Price on Request. This page has no published price and no checkout.</div>")
     elif request_price:
         caveat = ""
-    elif pid == "canva-pro":
-        # CEO 2026-11-14: the Team seat is delivered as a Canva Team invitation to the buyer's own email. Nothing else is claimed.
+    elif pid == "canva-pro" and any((pl.get("type") or pl.get("access_type")) == "team" for pl in plans):
+        # Only while a Team seat is sold. CEO 2026-11-14: the Team seat is delivered as a Canva Team invitation to the buyer's own email. Nothing else is claimed.
         caveat = ("<div class=\"notice mt2\" data-canva-team-delivery=\"1\">Team seat: আপনি আপনার নিজের ইমেইলে Canva Team আমন্ত্রণ পান।</div>" if bn else
                   "<div class=\"notice mt2\" data-canva-team-delivery=\"1\">Team seat: you receive a Canva Team invitation to your own email.</div>")
     elif pid == "chatgpt-business":

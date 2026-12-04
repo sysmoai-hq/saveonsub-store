@@ -83,6 +83,12 @@ def main() -> int:
         rule = approved.get(pid)
         if rule is not None:
             seen_rules.add(pid)
+            # UTSHO sets the provider list price (or clears it) for every SaveOnSub product.
+            if "official_usd" in rule:
+                if rule["official_usd"] is None:
+                    product.pop("official_usd", None)
+                else:
+                    product["official_usd"] = rule["official_usd"]
 
         # Remove public-facing operational promises from every raw plan. Prices
         # for non-AI categories can remain, but SLA/warranty is always order-specific.

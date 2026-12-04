@@ -87,15 +87,15 @@ jobs:
           ! grep -q '৳499' _site/p/chatgpt-plus.html || exit 1  # shared Plus is on HOLD
           ! grep -q '৳999' _site/p/chatgpt-plus.html || exit 1
           grep -q 'data-held-plans="1"' _site/p/chatgpt-plus.html
-          grep -q '৳1,290' _site/p/chatgpt-go.html
-          grep -q '৳1,290' _site/bn/p/chatgpt-go.html
+          grep -q '৳1,440' _site/p/chatgpt-go.html  # UTSHO-approved price (batch 1)
+          grep -q '৳1,440' _site/bn/p/chatgpt-go.html
           ! grep -q '৳450' _site/p/chatgpt-go.html || exit 1
           ! grep -q '৳450' _site/bn/p/chatgpt-go.html || exit 1
           grep -q 'data-held-plans="1"' _site/p/chatgpt-business.html
           ! grep -q '৳1,299' _site/p/chatgpt-business.html || exit 1
           ! grep -q '৳1,499' _site/p/chatgpt-business.html || exit 1  # approved price, forbidden shared fulfillment remains HOLD
           ! grep -q '৳1,499' _site/bn/p/chatgpt-business.html || exit 1
-          grep -q '৳500' _site/p/google-ai-pro.html
+          grep -q '৳2,940' _site/p/google-ai-pro.html  # UTSHO-approved price (batch 1)
           grep -q '"bdt"' _site/assets/catalog.js
           python catalog_hold_gate.py
           python -m unittest -v tests.test_held_plans
@@ -192,22 +192,24 @@ jobs:
             curl -fsSL --max-time 20 https://saveonsub.com/p/chatgpt-pro -o /tmp/chatgpt-pro.html || true
             curl -fsSL --max-time 20 https://saveonsub.com/p/google-ai-pro -o /tmp/google-ai.html || true
             curl -fsSL --max-time 20 https://saveonsub.com/checkout -o /tmp/checkout.html || true
+            curl -fsSL --max-time 20 https://saveonsub.com/ai-tools -o /tmp/ai-tools.html || true
             if grep -q 'User-agent: OAI-SearchBot' /tmp/robots.txt 2>/dev/null \
               && grep -q 'saveonsub-commercial-revision" content="pricing-v2-2026-09-17' /tmp/home.html 2>/dev/null \
               && grep -q '৳3,390' /tmp/chatgpt-plus.html 2>/dev/null \
               && ! grep -q '৳499' /tmp/chatgpt-plus.html 2>/dev/null \
               && ! grep -q '৳999' /tmp/chatgpt-plus.html 2>/dev/null \
               && grep -q 'data-held-plans="1"' /tmp/chatgpt-plus.html 2>/dev/null \
-              && grep -q '৳1,290' /tmp/chatgpt-go.html 2>/dev/null \
+              && grep -q '৳1,440' /tmp/chatgpt-go.html 2>/dev/null \
               && ! grep -q '৳450' /tmp/chatgpt-go.html 2>/dev/null \
               && ! grep -q '৳1,299' /tmp/chatgpt-business.html 2>/dev/null \
               && ! grep -q '৳1,499' /tmp/chatgpt-business.html 2>/dev/null \
               && grep -q 'data-held-plans="1"' /tmp/chatgpt-business.html 2>/dev/null \
               && ! grep -q '৳4,500' /tmp/chatgpt-pro.html 2>/dev/null \
-              && grep -q '৳500' /tmp/google-ai.html 2>/dev/null \
+              && grep -q '৳2,940' /tmp/google-ai.html 2>/dev/null \
               && ! grep -q '৳3,390' /tmp/google-ai.html 2>/dev/null \
               && ! grep -q 'SHARED · POLICY RISK' /tmp/chatgpt-plus.html 2>/dev/null \
               && grep -q '<meta name="robots" content="noindex,follow">' /tmp/checkout.html 2>/dev/null \
+              && grep -q 'data-ai-tools="utsho"' /tmp/ai-tools.html 2>/dev/null \
               && ! grep -q 'https://saveonsub.com/.*\.html' /tmp/sitemap.xml 2>/dev/null; then
               # Do not claim production success based only on the original five
               # manual HOLD checks. Verify EVERY shared-labelled SKU recorded

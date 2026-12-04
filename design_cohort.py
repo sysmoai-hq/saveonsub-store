@@ -81,7 +81,7 @@ def harden_canva(path, bn=False):
     if not bn:
         block = f'''<section class="notice mt2" data-canva-facts="{VERIFIED}">
 <h2 style="font-size:20px;margin:0 0 8px">Canva Pro vs team access — what you are actually buying</h2>
-<p style="font-size:14px"><b>Canva Pro is an individual plan.</b> Canva currently lists Pro at <b>US$180/year for one person</b>. New team sign-ups use <b>Canva Business</b>; existing legacy Teams subscribers can continue on their existing plan.</p>
+<p style="font-size:14px"><b>Canva Pro is an individual plan.</b> Canva sets Pro pricing by country, so check the amount Canva shows for your location before buying. New team sign-ups use <b>Canva Business</b>; existing legacy Teams subscribers can continue on their existing plan.</p>
 <p style="font-size:14px;margin-top:8px"><b>Team-seat warning:</b> if this SaveOnSub option is delivered through a Canva team/workspace, the team owner/admin controls membership. Designs created inside that workspace stay with the team workspace, and you can lose access if the admin removes you. Confirm the exact source plan, owner/admin control, expected duration and workspace-data implications before payment.</p>
 <p style="font-size:14px;margin-top:8px"><b>Do not share Canva login credentials.</b> Canva requires each person to have a unique account. A team invitation is different from sharing one login.</p>
 <p style="font-size:13px;color:var(--muted);margin-top:8px">Official references verified {VERIFIED}: Canva pricing, Canva Business announcement, Canva Terms and Canva team/workspace guidance.</p>
@@ -89,7 +89,7 @@ def harden_canva(path, bn=False):
     else:
         block = f'''<section class="notice mt2" data-canva-facts="{VERIFIED}">
 <h2 style="font-size:20px;margin:0 0 8px">Canva Pro বনাম team access — আসলে কী কিনছেন</h2>
-<p style="font-size:14px"><b>Canva Pro ব্যক্তিগত প্ল্যান।</b> Canva বর্তমানে এক ব্যক্তির Pro প্ল্যানের প্রকাশিত মূল্য <b>US$180/বছর</b> দেখায়। নতুন team signup Canva Business-এ যায়; পুরনো Teams subscriber existing plan চালিয়ে যেতে পারে।</p>
+<p style="font-size:14px"><b>Canva Pro ব্যক্তিগত প্ল্যান।</b> Canva দেশ অনুযায়ী Pro-এর দাম ঠিক করে, তাই কেনার আগে নিজের দেশে Canva যে দাম দেখায় তা যাচাই করুন। নতুন team signup Canva Business-এ যায়; পুরনো Teams subscriber existing plan চালিয়ে যেতে পারে।</p>
 <p style="font-size:14px;margin-top:8px"><b>Team-seat সতর্কতা:</b> SaveOnSub option যদি Canva team/workspace invite দিয়ে দেওয়া হয়, membership team owner/admin নিয়ন্ত্রণ করে। Team workspace-এর ভিতরে তৈরি design workspace-এই থাকে; admin remove করলে access হারাতে পারেন। Payment-এর আগে source plan, owner/admin control, duration এবং workspace-data implication পরিষ্কার করে নিন।</p>
 <p style="font-size:14px;margin-top:8px"><b>Canva login credential share করবেন না।</b> প্রত্যেক ব্যক্তির আলাদা account থাকা উচিত; team invitation এক login share করার সমান নয়।</p>
 <p style="font-size:13px;color:var(--muted);margin-top:8px">Official references verified {VERIFIED}: Canva pricing, Canva Business announcement, Canva Terms এবং team/workspace guidance.</p>

@@ -6,8 +6,10 @@ const CORE = ['/', '/index.html', '/all.html', '/offline.html',
 // Only these responses are safe to persist: a 404/5xx body written into the
 // cache would be replayed offline instead of offline.html.
 const cacheable = r => r && r.ok && r.type === 'basic';
-// Network-first (cache only as the offline fallback).
-const FRESH = new Set(['/assets/catalog.js', '/assets/app.js']);
+// Network-first (cache only as the offline fallback). style.css is here too: a stale
+// stylesheet served beside the new page's HTML shows returning visitors one unstyled
+// page view after every release that touches the CSS.
+const FRESH = new Set(['/assets/catalog.js', '/assets/app.js', '/assets/style.css']);
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(()=>{})).then(()=>self.skipWaiting()));
 });

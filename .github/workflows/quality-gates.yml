@@ -137,6 +137,7 @@ jobs:
       - name: Only CEO-approved prices in staged HTML (EXEC-010 selective unlock)
         run: |
           python hold_content_price_guard.py --check
+          python ai_tools_directory.py --check
           python site_seo_hygiene.py --check
           python link_hygiene.py --check
           python a11y_polish.py --check
@@ -165,7 +166,7 @@ jobs:
           grep -q 'data-brand-lock="2026-08-19-approved"' _site/assets/favicon.svg
           grep -q 'User-agent: OAI-SearchBot' _site/robots.txt
           ! grep -qiE 'commercial HOLD|publishes no fixed|not currently offered for sale' _site/llms.txt || exit 1  # bash ignores set -e for '!' commands # AI-search facts match live prices
-          grep -q '৳499' _site/llms.txt
+          grep -q '৳3,390' _site/llms.txt  # a live UTSHO-approved price (ChatGPT Plus)
           grep -q 'data-sos-org-schema' _site/index.html
           grep -q 'saveonsub-commercial-revision" content="pricing-v2-2026-09-17' _site/index.html
           grep -q '৳3,390' _site/p/chatgpt-plus.html  # CEO APPROVE PRICE 3390 (PR #117)
@@ -177,7 +178,7 @@ jobs:
           ! grep -q '৳499' _site/p/chatgpt-plus.html || exit 1  # held shared tier (ops/HELD-PLANS-2026-11-14.json)
           ! grep -q '৳999' _site/p/chatgpt-plus.html || exit 1
           grep -q 'data-held-plans="1"' _site/p/chatgpt-plus.html
-          grep -q '৳500' _site/p/google-ai-pro.html
+          grep -q '৳2,940' _site/p/google-ai-pro.html  # UTSHO-approved price (batch 1)
           grep -q '"bdt"' _site/assets/catalog.js
           python catalog_hold_gate.py
           ! grep -q 'SHARED · POLICY RISK' _site/p/chatgpt-plus.html || exit 1  # bash ignores set -e for '!' commands
