@@ -172,7 +172,8 @@ def check(items: list[dict]) -> list[str]:
         text = page.read_text(encoding="utf-8")
         if relink(page, text) != text:
             errors.append(f"{page.relative_to(SITE).as_posix()}: Bangla nav still points at the English guide index")
-    if re.search(r"৳|cheapest|#1\b|guarantee", re.sub(r"<script.*?</script>", "", t, flags=re.S), re.I):
+    if re.search(r"৳|টাকা|সবচেয়ে সস্তা|সস্তার|গ্যারান্টি|cheapest|#1\b|guarantee",
+                 re.sub(r"<script.*?</script>", "", t, flags=re.S), re.I):
         errors.append("hub contains a price or claim")
     return errors
 
