@@ -40,7 +40,7 @@ class CanonicalReleaseFreezeC002(unittest.TestCase):
         self.assertIn("Cannot verify previous Cloudflare production deployment for rollback", self.deploy)
 
     def test_current_price_and_hold_smoke_guards(self):
-        self.assertIn("grep -q '৳1,290' /tmp/chatgpt-go.html", self.deploy)
+        self.assertIn("grep -q '৳1,440' /tmp/chatgpt-go.html", self.deploy)
         self.assertIn("! grep -q '৳450' /tmp/chatgpt-go.html", self.deploy)
         self.assertIn("! grep -q '৳1,499' /tmp/chatgpt-business.html", self.deploy)
         self.assertIn('data-held-plans="1"', self.deploy)
