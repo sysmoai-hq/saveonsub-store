@@ -202,7 +202,7 @@ def section_html(p: dict, products: dict, copy: dict, bn: bool) -> str:
 def breadcrumb_ld(p: dict, bn: bool) -> str:
     name = clean_name(p["name"])
     prefix = "/bn" if bn else ""
-    # /bn/all canonicalises to /all, so the indexable All Products target is /all.
+    # All Products crumb points at /all in both languages (/bn/all is indexable too; unifying BN crumbs is a separate backlog item).
     items = [
         ("হোম" if bn else "Home", f"{BASE}{'/bn' if bn else '/'}"),
         ("সব প্রোডাক্ট" if bn else "All Products", f"{BASE}/all"),
