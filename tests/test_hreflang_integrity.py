@@ -68,6 +68,21 @@ class HreflangIntegrity(unittest.TestCase):
         self.write("bn.html", page(f"{B}/bn", {"en-bd": f"{B}/", "bn-bd": f"{B}/bn"}))
         self.assertEqual(hi.run(self.site, check=True), (0, []))
 
+    def test_attribute_order_and_quotes_do_not_matter(self):
+        self.write("warranty.html", "<html><head>"
+                   f"<link href='{B}/warranty' rel='canonical'>\n"
+                   f'<link hreflang="bn-bd" rel="alternate" href="{B}/bn/warranty">\n'
+                   f'<link href="{B}/warranty" hreflang="en-bd" rel="alternate">\n'
+                   "</head><body></body></html>")
+        self.write("bn/warranty.html", "<html><head>"
+                   f'<link rel="canonical" href="{B}/bn/warranty">'
+                   "<meta content='noindex' name='robots'></head></html>")
+        changed, problems = hi.run(self.site, check=False)
+        out = (self.site / "warranty.html").read_text(encoding="utf-8")
+        self.assertEqual(changed, 1)
+        self.assertNotIn("bn/warranty", out)
+        self.assertIn('hreflang="en-bd"', out)
+
 
 if __name__ == "__main__":
     unittest.main()

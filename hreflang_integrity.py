@@ -28,9 +28,31 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 BASE = "https://saveonsub.com"
-ALT = re.compile(r'<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*/?>[ \t]*\n?', re.I)
-CANON = re.compile(r'<link\s+rel="canonical"\s+href="([^"]+)"', re.I)
-NOINDEX = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex', re.I)
+# Tags are parsed attribute by attribute, so attribute order and quote style do not matter.
+LINK = re.compile(r"<link\b[^>]*>[ \t]*\n?", re.I)
+META = re.compile(r"<meta\b[^>]*>", re.I)
+ATTR = re.compile(r"""([a-zA-Z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+
+
+def attrs(tag: str) -> dict[str, str]:
+    return {m.group(1).lower(): m.group(2) if m.group(2) is not None else m.group(3) for m in ATTR.finditer(tag)}
+
+
+def rels(a: dict[str, str]) -> list[str]:
+    return a.get("rel", "").lower().split()
+
+
+def is_noindex(text: str) -> bool:
+    return any(a.get("name", "").lower() == "robots" and "noindex" in a.get("content", "").lower()
+               for a in map(attrs, META.findall(text)))
+
+
+def canonical(text: str) -> str | None:
+    for m in LINK.finditer(text):
+        a = attrs(m.group(0))
+        if "canonical" in rels(a):
+            return a.get("href")
+    return None
 
 
 def url_to_file(site: Path, url: str) -> Path | None:
@@ -56,23 +78,23 @@ def target_ok(site: Path, url: str, cache: dict) -> bool:
             cache[url] = False
         else:
             t = f.read_text(encoding="utf-8")
-            canon = CANON.search(t)
-            cache[url] = (not NOINDEX.search(t)) and bool(canon) and canon.group(1) == url
+            cache[url] = (not is_noindex(t)) and canonical(t) == url
     return cache[url]
 
 
 def fix(site: Path, text: str, cache: dict) -> tuple[str, list[str]]:
-    if NOINDEX.search(text):
+    if is_noindex(text):
         return text, []
     removed: list[str] = []
 
     def sub(m: re.Match) -> str:
-        if target_ok(site, m.group(2), cache):
+        a = attrs(m.group(0))
+        if "alternate" not in rels(a) or "hreflang" not in a or target_ok(site, a.get("href", ""), cache):
             return m.group(0)
-        removed.append(f"{m.group(1)} -> {m.group(2)}")
+        removed.append(f"{a['hreflang']} -> {a.get('href', '')}")
         return ""
 
-    return ALT.sub(sub, text), removed
+    return LINK.sub(sub, text), removed
 
 
 def run(site: Path, check: bool) -> tuple[int, list[str]]:
