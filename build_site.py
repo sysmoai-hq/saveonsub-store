@@ -32,6 +32,7 @@ STEPS = [
     "commercial_truth_v2.py",
     "bangla_guides.py",
     "tools_explorer.py",
+    "ai_tools_directory.py",
     "product_seo_enrich.py",
     "product_rich_results.py",
     "prices_page.py",

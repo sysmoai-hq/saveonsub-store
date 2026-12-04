@@ -92,4 +92,84 @@ def load_policy(path: Path) -> dict:
                 "Shared-account access is not taking new orders while provider rights "
                 "are unverified. Ask about customer-owned setup and training instead."
             )
+    # The repository's own pricebook must have the UTSHO export (fail closed); an isolated
+    # synthetic copy of the pricebook in a test folder keeps the behaviour it had before.
+    utsho = path.parent / UTSHO_PRICES
+    if canonical and (utsho.is_file() or path.resolve().parent == Path(__file__).resolve().parent / "ops"):
+        apply_utsho_prices(policy, utsho)
     return policy
+
+
+# UTSHO (the founder's master catalog) is the single source of selling prices.
+# scripts/export_sos_site.py in UTSHO writes this file from the founder-approved
+# standard price list; it is the only place a SaveOnSub price may come from.
+UTSHO_PRICES = "utsho/sos-prices.json"
+NO_UTSHO_PRICE = ("Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price "
+                  "before you pay.")
+
+
+def apply_utsho_prices(policy: dict, path: Path) -> None:
+    """Replace every sellable plan with the UTSHO-approved plans for that product.
+
+    - A plan UTSHO approved for a product is sold at exactly the approved taka price.
+    - A plan with no UTSHO-approved price is not sold and carries no number anywhere; it is
+      recorded in rule["unpriced_plans"] (held_plans keeps its meaning: the CEO's HOLD
+      manifest plus rights-restricted shared plans).
+    - A product with no UTSHO-approved plan becomes Price on Request (ask on WhatsApp).
+    - A product UTSHO marks for removal is not sold and says so.
+    Fails closed when the file is missing, malformed or names an unknown product.
+    """
+    if not path.is_file():
+        raise SystemExit(f"[pricebook] UTSHO price export missing: {path} (run UTSHO scripts/export_sos_site.py)")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"[pricebook] invalid UTSHO price export: {path}: {exc}") from exc
+    if data.get("business_id") != "sos" or not isinstance(data.get("prices"), list):
+        raise SystemExit(f"[pricebook] UTSHO price export is not SaveOnSub's: {path}")
+    book = policy.get("approved_products") or {}
+    plans: dict[str, list[dict]] = {}
+    dates: dict[str, str] = {}
+    for row in data["prices"]:
+        bdt = row.get("bdt")
+        if not isinstance(bdt, int) or bdt <= 0:
+            raise SystemExit(f"[pricebook] UTSHO row {row.get('ref')} has no valid price")
+        for spec in row.get("store") or []:
+            pid = spec["product"]
+            if pid not in book or pid.startswith("aips-"):
+                raise SystemExit(f"[pricebook] UTSHO row {row['ref']} names an unknown product: {pid}")
+            plans.setdefault(pid, []).append({
+                "plan_id": spec["plan_id"], "label": spec["label"], "bdt": bdt, "duration": spec["duration"],
+                "access_type": spec["access_type"], "utsho_ref": row["ref"],
+            })
+            dates[pid] = max(dates.get(pid, ""), str(row.get("approvedOn") or ""))
+    removed = {item["product"]: item for item in data.get("remove_products") or []}
+    for pid, rule in book.items():
+        if pid.startswith("aips-"):
+            continue  # other business unit: stays Price on Request
+        approved = sorted(plans.get(pid, []), key=lambda p: (p["duration"] != "1 month", p["bdt"]))
+        approved_ids = {p["plan_id"] for p in approved}
+        if len(approved_ids) != len(approved):
+            raise SystemExit(f"[pricebook] UTSHO export repeats a plan id on {pid}")
+        reused = approved_ids & {h["plan_id"] for h in rule.get("held_plans") or []}
+        if reused:
+            raise SystemExit(f"[pricebook] UTSHO export would re-sell held plan(s) on {pid}: {sorted(reused)}")
+        unpriced = [{"plan_id": old["plan_id"], "label": old["label"], "reason": "NO_UTSHO_APPROVED_PRICE"}
+                    for old in rule.get("plans") or [] if old["plan_id"] not in approved_ids]
+        if unpriced:
+            rule["unpriced_plans"] = unpriced
+        rule["plans"] = approved
+        if pid in removed:
+            rule["plans"] = []
+            rule["mode"] = "inquiry"
+            rule["withdrawn"] = True
+            rule["note"] = removed[pid].get("reason_en") or "SaveOnSub no longer sells this subscription."
+        elif approved:
+            rule["mode"] = "fixed"
+            rule["approved_on"] = dates[pid]
+            rule.pop("note", None)
+        else:
+            rule["mode"] = "inquiry"
+            rule["note"] = NO_UTSHO_PRICE
+    policy["utsho"] = {"updated": data.get("updated"), "rows": len(data["prices"]),
+                       "store_plans": sum(len(v) for v in plans.values())}

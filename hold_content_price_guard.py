@@ -136,6 +136,34 @@ CARD_LINK = re.compile(r'<a class="pcard" href="(?:\.\./|/)?(?:bn/)?p/([a-z0-9-]
 CARD_PRICE = re.compile(r'(<div class="price">)([^<]*)(</div>)')
 
 
+UTSHO_PRICES = ROOT / "ops" / "utsho" / "sos-prices.json"
+UTSHO_SPAN = re.compile(r'<span class="uts-price" data-utsho-ref="([0-9.]+)">(৳[0-9,]+)</span>')
+
+
+def utsho_book() -> dict[str, int]:
+    """UTSHO-approved SaveOnSub prices by row reference (pages from ai_tools_directory.py)."""
+    try:
+        rows = json.loads(UTSHO_PRICES.read_text(encoding="utf-8"))["prices"]
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {r["ref"]: int(r["bdt"]) for r in rows}
+
+
+def _mask_utsho(text: str, kept: list[str]) -> str:
+    """A directory price span may stay only when it holds exactly its UTSHO-approved amount."""
+    if "uts-price" not in text:
+        return text
+    book = utsho_book()
+
+    def span(m: re.Match) -> str:
+        if book.get(m.group(1)) == _amount(m.group(2)):
+            kept.append(m.group(0))
+            return MASK.format(len(kept) - 1)
+        return m.group(0)
+
+    return UTSHO_SPAN.sub(span, text)
+
+
 def _mask_cards(text: str, book: dict[str, set[int]], kept: list[str]) -> str:
     """Listing cards may show a CEO-approved price of the product they link to."""
     def card(m: re.Match) -> str:
@@ -159,6 +187,7 @@ def sanitize(text: str, approved: set[int] | None = None, unlock: bool = False,
         for pattern, repl in REWRITES:
             text = re.sub(pattern, repl, text)
     masked, kept = _mask(text)
+    masked = _mask_utsho(masked, kept)
     if book:
         masked = _mask_cards(masked, book, kept)
 
@@ -174,6 +203,7 @@ def sanitize(text: str, approved: set[int] | None = None, unlock: bool = False,
 def residues(text: str, approved: set[int] | None = None,
              book: dict[str, set[int]] | None = None) -> list[str]:
     masked, kept = _mask(text)
+    masked = _mask_utsho(masked, kept)
     if book:
         masked = _mask_cards(masked, book, kept)
     plain = re.sub(r"\s+", " ", masked)

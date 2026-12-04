@@ -24,8 +24,11 @@ class EffectivePricebook(unittest.TestCase):
             self.assertTrue(set(ids) <= raw_ids, pid)  # still in the CEO-approved file
             self.assertFalse(set(ids) & eff_ids, pid)  # gone from every build and audit
             self.assertEqual({h["plan_id"] for h in eff[pid]["held_plans"]}, set(ids))
-            if set(ids) == raw_ids:  # fully held product fails closed to inquiry
-                self.assertEqual("inquiry", eff[pid]["mode"], pid)
+            if set(ids) == raw_ids:  # fully held: no held SKU returns; only new UTSHO-approved plans may sell
+                if eff[pid]["plans"]:
+                    self.assertTrue(all(p.get("utsho_ref") for p in eff[pid]["plans"]), pid)
+                else:
+                    self.assertEqual("inquiry", eff[pid]["mode"], pid)
             else:
                 self.assertTrue(eff[pid]["plans"], f"{pid} keeps its non-held plans")
 

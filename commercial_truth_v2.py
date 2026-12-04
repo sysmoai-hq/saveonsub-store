@@ -359,8 +359,8 @@ def product_main(product: dict, bn: bool) -> str:
                   "<div class=\"notice mt2\">Google AI Pro is Price on Request. This page has no published price and no checkout.</div>")
     elif request_price:
         caveat = ""
-    elif pid == "canva-pro":
-        # CEO 2026-11-14: the Team seat is delivered as a Canva Team invitation to the buyer's own email. Nothing else is claimed.
+    elif pid == "canva-pro" and any((pl.get("type") or pl.get("access_type")) == "team" for pl in plans):
+        # Only while a Team seat is sold. CEO 2026-11-14: the Team seat is delivered as a Canva Team invitation to the buyer's own email. Nothing else is claimed.
         caveat = ("<div class=\"notice mt2\" data-canva-team-delivery=\"1\">Team seat: আপনি আপনার নিজের ইমেইলে Canva Team আমন্ত্রণ পান।</div>" if bn else
                   "<div class=\"notice mt2\" data-canva-team-delivery=\"1\">Team seat: you receive a Canva Team invitation to your own email.</div>")
     elif pid == "chatgpt-business":
