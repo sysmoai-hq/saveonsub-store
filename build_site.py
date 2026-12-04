@@ -44,6 +44,7 @@ STEPS = [
     "guide_internal_links.py",
     "site_seo_hygiene.py",
     "link_hygiene.py",
+    "bn_guide_hub.py",
     "a11y_polish.py",
     "motion_polish.py",
     "tech_motion.py",
