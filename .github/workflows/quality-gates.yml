@@ -140,9 +140,9 @@ jobs:
           python ai_tools_directory.py --check
           python site_seo_hygiene.py --check
           python link_hygiene.py --check
-          python bn_guide_hub.py --check
           python a11y_polish.py --check
           python motion_polish.py --check
+          python bn_guide_hub.py --check
           python tech_motion.py --check
           python category_copy_polish.py --check
           python blog_copy_polish.py --check
