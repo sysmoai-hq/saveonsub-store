@@ -1,7 +1,9 @@
-/home /index.html 301
-/shop /all.html 301
-/products /all.html 301
-/subscriptions.html /all.html 301
+# Vanity URLs go straight to the clean URL (one hop). Cloudflare Pages already
+# redirects /index.html -> / and /all.html -> /all, so a .html target cost a second hop.
+/home / 301
+/shop /all 301
+/products /all 301
+/subscriptions.html /all 301
 
 # SOS-P0-003 (CEO 2026-11-11): other business units' pages are not part of SaveOnSub
 /p/aips-* /all 301
