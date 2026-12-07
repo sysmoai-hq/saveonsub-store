@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-02",
+  "verified_on": "2026-12-08",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -25,7 +25,7 @@
       "method": "cloud fetch of openai.com/help pages + read-only browser read of chatgpt.com/pricing in the CEO's Chrome (OpenAI placed this browser in Indonesia, so prices showed in IDR)",
       "findings": "Tier structure unchanged (Go, Plus, Pro 100/200/500, Business standard and premium seats; Business starts at 2 users; Go may include ads). USD confirmed from OpenAI pages: Plus $20/month (help article), Go $8/month and Pro $200/month (openai.com, 2026-01-16, US). Account-sharing policy unchanged: an account is for the individual who created it and credential sharing is not allowed. Localized IDR amounts seen (not USD): Go 75,000, Plus 349,000, Pro from 1,889,000, Business seat 421,000 monthly / 337,000 annual, Premium seat 2,105,000 / 1,685,000.",
       "not_reverified": "USD for Pro 100 / Pro 500 and Business ($25 monthly / $20 annual) and Premium ($125 / $100) still unconfirmed because chatgpt.com does not show USD from here. verified_on intentionally NOT bumped: needs a US-located read or the CEO's own ChatGPT billing page."
-    },
+    },
     {
       "date": "2026-11-23",
       "method": "live WebFetch of all six official_sources URLs. chatgpt.com/pricing rendered plan names, limits and seat minimum but no dollar amounts.",
@@ -46,6 +46,13 @@
       "source": "chatgpt.com/pricing/ ; help.openai.com articles 6950777, 10421635, 10471989 ; openai.com/index/introducing-chatgpt-go ; openai.com/policies/terms-of-use (all HTTP 200)",
       "findings": "Re-read and confirmed: Plus $20/month billed monthly, API not included (help 6950777); Plus feature list (help page and Plus card: expanded Codex usage, expanded memory and context, ChatGPT Work, scheduled tasks, early access); Go $8/month US price, pricing localized in some markets (launch article); Pro is sold in three usage tiers named Pro 100, Pro 200 and Pro 500; Business plans start at 2 users; BDT is a supported web-billing currency; credit and debit cards, bKash not listed; individual-account policy and no credential sharing (account-sharing policy and Terms of Use). No fact changed.",
       "not_reverified": "Not shown to a plain GET (the pricing page draws its dollar amounts with scripts): USD amounts of Pro 100/200/500 (the $200 figure appears only in the older Go launch article), Business Standard and Premium seat prices, the Business 200-seat cap and its 2026-08-24 date, the 2026-04-02 Business price-cut note, and the free.positioning wording (the page tagline for Free is 'Intelligence for everyday tasks'). These stay as last confirmed on 2026-11-23; none is published on a page by chatgpt_cohort.py. Newly on the pricing page, not recorded as facts: a Business sign-up promotion (2x included usage and fast mode if signed up by Dec 7, through Dec 31). The multi-currency URL redirects to a renamed slug (.../10421635-multicurrency-billing); the old URL still works."
+    },
+    {
+      "date": "2026-12-08",
+      "method": "plain HTTP GET of each listed official page, one request per second, generic named user agent; no sign-in, no retry; 2026-12-08 about 02:30 Dhaka (2026-12-07 20:30 UTC). Then chatgpt.com/pricing/ was read once, read-only, in real Google Chrome (not signed in; only the Individual / Business & Enterprise tab was clicked). Today OpenAI priced that browser in USD, not IDR.",
+      "source": "chatgpt.com/pricing/ ; help.openai.com articles 6950777, 10421635, 10471989 ; openai.com/index/introducing-chatgpt-go ; openai.com/policies/terms-of-use (all HTTP 200)",
+      "findings": "Re-read and confirmed, no fact changed. Help 6950777: Plus $20/month, billed monthly, API usage separate. Go launch article: Go $8/month in the US, pricing localized in some markets. Multi-currency article: BDT listed for Bangladesh; all countries pay by credit and debit cards; bKash not listed. Account-sharing policy (page shows it was updated within the last day; the text read still says the account is for the individual who created it and that sharing login credentials is not allowed) and Terms of Use (may not share account credentials or make the account available to anyone else). Pricing page in Chrome, USD: Free 'Best for trying out ChatGPT'; Go $8/month, may include ads; Plus $20/month with expanded Codex usage, expanded memory and context, projects, scheduled tasks and early access to new features; Pro 'From $100/month', 'Your choice of 3 usage tiers' (Pro 100, Pro 200, Pro 500 named in the comparison table); Business Standard seat $20/month billed annually or $25/month billed monthly; Premium seat $100/month billed annually or $125/month billed monthly; 'For teams of 2–200 employees'. This is the first read since 2026-10-23 that shows the Business Standard and Premium seat USD amounts on OpenAI's own page; they match this file.",
+      "not_reverified": "The subscription price of Pro 200 and Pro 500 (the page shows only 'From $100' for Pro and names the tiers; $200 for Pro appears in the older Go launch article). business.max_seats_effective_date (2026-08-24) and business.price_change_note (the 2026-04-02 price cut): not on the pages read. The Business sign-up promotion on the pricing page (sign up by Dec 7, 2x usage through Dec 31) is not recorded as a fact. bd_serp_snapshot and saveonsub_offer_snapshot are not provider pages and were not checked."
     }
   ],
   "market": "Bangladesh",

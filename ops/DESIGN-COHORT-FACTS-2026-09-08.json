@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-02",
+  "verified_on": "2026-12-08",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -19,7 +19,7 @@
       "method": "read-only browser read in the CEO's Chrome (Bangladesh-priced Canva) + Netflix public help page",
       "findings": "Midjourney unchanged: Basic/Standard/Pro/Mega $10/$30/$60/$120 monthly, $96/$288/$576/$1,152 annual. Canva (Bangladesh checkout, BDT): Pro BDT 6,400/year or BDT 800/month for one person; Business BDT 12,000/year or BDT 1,200/month per person; no USD shown. This differs from the USD reference in this file ($180/$250 per year) because Canva bills Bangladesh in BDT; canva-pro stays inquiry-only and no price is published from this file.",
       "not_reverified": "Canva USD reference figures ($180 Pro / $250 Business per year) were not confirmed and should not be quoted; use the BDT figures above if Canva is mentioned."
-    },
+    },
     {
       "date": "2026-11-23",
       "method": "Direct fetch of every official_sources URL (5 canva, 4 midjourney) via WebFetch; curl with browser User-Agent retried on one URL of each",
@@ -49,6 +49,15 @@
       "method": "Owner decision on the open item from the entry above; no new provider read.",
       "findings": "The two USD figures that no Bangladesh page shows (Pro US$180/year, Business US$250/person/year) are no longer published: design_cohort.py now tells readers that Canva sets Pro pricing by country and to check the amount Canva shows for their location (EN and BN). Everything else Canva publishes was re-read and matched on 2026-12-02 (see the entry above). Top-level verified_on advanced to 2026-12-02.",
       "not_reverified": "official_reference.pro_yearly_usd (180) and business_yearly_usd_per_person (250) are kept in this file as an unconfirmed reference only; nothing published depends on them."
+    },
+    {
+      "date": "2026-12-08",
+      "method": "Midjourney, and Canva's /pro/, newsroom and Terms of Use pages: plain HTTP GET of each listed official page, one request per second, generic named user agent; no sign-in, no retry; 2026-12-08 about 02:30 Dhaka (2026-12-07 20:30 UTC). Canva /pricing/ and the help article answered that plain GET with an 'unsupported client' page, so each was read once, read-only, in real Google Chrome (not signed in, Bangladesh network); nothing was clicked except the Monthly/Yearly price toggle.",
+      "source": "docs.midjourney.com Comparing-Midjourney-Plans, Terms-of-Service, Community-Guidelines, Using-Images-Videos-Commercially ; canva.com/pro/ ; canva.com/newsroom/news/introducing-canva-business/ ; canva.com/policies/terms-of-use/ (plain GET, HTTP 200) ; canva.com/pricing/ ; canva.com/en_in/help/switch-from-pro-to-business/ (real Chrome)",
+      "midjourney_findings": "Re-read and confirmed, no change: Basic/Standard/Pro/Mega $10/$30/$60/$120 monthly and $96/$288/$576/$1,152 annual (20% annual discount); Fast GPU 3.3/15/30/60 hr/month; Relax unlimited images on Standard, Pro and Mega, unlimited SD video on Pro and Mega; Stealth Mode on Pro and Mega only; Terms of Service: 'Only one user may use the Services per registered account' and no reselling or redistributing the Services or access; a business grossing over US$1,000,000 a year needs Pro or Mega. Correction to the 2026-12-02 wording note: the Community Guidelines page says 'You may not resell or redistribute Midjourney Services or access to the Service (this includes sharing your account)', so 'including sharing an account' in account_policy.risk_summary is Midjourney's own wording, from that page.",
+      "canva_findings": "Bangladesh pricing page, BDT, unchanged: Pro 6,400/year or 800/month for one person; Business 12,000/year or 1,200/month per person. Pro 100 GB and 5 Brand Kits; Business 500 GB and 100 Brand Kits. The 50%-off monthly promotion seen on 2026-12-02 (ended 4 December 2026) is no longer shown. Newsroom: Canva Business is the plan for new team sign-ups and upgrades, US$20 per person per month at launch; existing Teams subscribers stay on their plan. Help article: designs created inside a team workspace stay in that workspace; removed members lose access to designs created in that team. Terms of Use (effective 30 November 2026): each person must have a unique account and may not let another party use their username, password or security code. canva.com/pro/ shows no price.",
+      "changed_observed_not_applied": "canva.official_reference.pro_ai_vs_free ('10x') and business_ai_vs_free ('20x') are no longer shown on the pricing page: the plan cards now say 'High AI allowance' (Pro) and 'Higher AI allowance' (Business) with no multiple. No page built by design_cohort.py publishes these two values, so the values are left as last confirmed on 2026-12-02 and marked here as unconfirmed.",
+      "not_reverified": "canva.official_reference.pro_yearly_usd (180) and business_yearly_usd_per_person (250): no USD price is shown to a Bangladesh browser; kept as an unconfirmed reference only, nothing published depends on them. pro_ai_vs_free and business_ai_vs_free: see above. saveonsub_offer_snapshot, bd_serp_snapshot and portfolio_intent_ownership are not provider pages and were not checked."
     }
   ],
   "market": "Bangladesh",
@@ -126,7 +135,7 @@
     }
   },
   "midjourney": {
-    "verified_on": "2026-12-02",
+    "verified_on": "2026-12-08",
     "official_sources": {
       "plans": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
       "terms": "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
