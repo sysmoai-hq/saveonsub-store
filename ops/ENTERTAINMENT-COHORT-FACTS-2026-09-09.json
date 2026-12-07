@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-02",
+  "verified_on": "2026-12-08",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -41,7 +41,7 @@
       "date": "2026-11-19",
       "method": "read-only browser read in the CEO's Chrome of Netflix's public Plans & Pricing help page (priced for Bangladesh in USD)",
       "findings": "Netflix Bangladesh: Mobile $2.99, Basic $3.99, Standard $7.99 (+$2.99 per extra member), Premium $9.99. Unchanged from this file's table. The netflix.com/bd landing page itself shows only 'USD 2.99 to USD 9.99/month'."
-    },
+    },
     {
       "date": "2026-11-23",
       "method": "live WebFetch of the five official URLs listed in this file (netflix.com/bd, spotify.com/bd-en/premium, three support.google.com/youtube pages); no third-party sources",
@@ -55,12 +55,19 @@
       "source": "netflix.com/bd/ ; spotify.com/bd-en/premium/ ; support.google.com/youtube answers 6307365, 12156000, 10239146 (all HTTP 200)",
       "findings": "Netflix BD (plan data embedded in netflix.com/bd): Mobile USD 2.99 (480p, 1 screen, phone/tablet), Basic 3.99 (720p, 1 screen), Standard 7.99 (1080p, 2 screens), Premium 9.99 (4K + HDR, 4 screens); prices shown in USD only. Spotify BD: Individual 219, Duo 299, Family 379 (same address), Student 109; new Individual users 3 months for BDT 0, offer ends 31 December 2026. YouTube help: Premium available in Bangladesh (country list); family members must live at the same residential address as the manager, with an electronic check every 30 days; the payment page lists Bangladesh; no BDT price is published on these pages. No fact changed. Section verified_on for netflix, spotify and youtube set to 2026-12-02.",
       "not_reverified": "Netflix 'does not bill Bangladesh in BDT': no page says this in words; it is an inference from the USD-only price display. The netflix.com/bd response was cut off by the server after about 606 KB (twice, one repeat request); the plan data and FAQ lines were complete. The actual YouTube BDT checkout price is not published here and was not checked."
+    },
+    {
+      "date": "2026-12-08",
+      "method": "plain HTTP GET of each listed official page, one request per second, generic named user agent; no sign-in, no retry; 2026-12-08 about 02:30 Dhaka (2026-12-07 20:30 UTC)",
+      "source": "netflix.com/bd/ ; spotify.com/bd-en/premium/ ; support.google.com/youtube answers 6307365, 12156000, 10239146 (all HTTP 200; the Netflix page was received whole this time, about 2.1 MB)",
+      "findings": "No fact changed. Netflix BD (plan data embedded in netflix.com/bd): Mobile USD 2.99, Basic USD 3.99, Standard USD 7.99, Premium USD 9.99; 'Plans range from USD 2.99 to USD 9.99/month'; quality wording SD (480p) on phone or tablet only, HD (720p), 1080p (Full HD), 4K (Ultra HD) + HDR; simultaneous devices 4 with Premium, 2 with Standard, 1 with Basic. Spotify BD: Individual 219, Duo 299 (couples at the same address), Family 379 (up to 6 members at the same address), Student 109; new Individual users 3 months for BDT 0, offer ends 31 December 2026. YouTube help: Bangladesh is in the Premium country list and on the payment page; family members must live at the same residential address as the manager, with an electronic check-in every 30 days; no BDT price is published on these pages.",
+      "not_reverified": "Netflix 'does not bill Bangladesh in BDT': no page says this in words; it is an inference from the USD-only price display. Mobile '1 screen' is not stated as a number in the strings read (the page says phone or tablet only). The actual YouTube BDT checkout price is not published here and was not checked. spotify.promo.ends is 2026-12-31: the promo block will need a new read on or after 2027-01-01."
     }
   ],
   "netflix": {
     "official_source": "https://www.netflix.com/bd/",
     "currency": "USD",
-    "verified_on": "2026-12-02",
+    "verified_on": "2026-12-08",
     "plans": {
       "Mobile": {
         "price_month": 2.99,
@@ -100,7 +107,7 @@
       "price_bdt": 0,
       "ends": "2026-12-31"
     },
-    "verified_on": "2026-12-02"
+    "verified_on": "2026-12-08"
   },
   "youtube": {
     "availability_source": "https://support.google.com/youtube/answer/6307365?hl=en-EN",
@@ -110,6 +117,6 @@
     "family_same_residential_address": true,
     "family_electronic_check_days": 30,
     "price_policy": "Use live YouTube checkout as authority; verified official help confirms Bangladesh availability and household rules but this cohort does not publish an unverified exact BDT checkout price.",
-    "verified_on": "2026-12-02"
+    "verified_on": "2026-12-08"
   }
 }
