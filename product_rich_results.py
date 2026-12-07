@@ -36,6 +36,11 @@ BASE = "https://saveonsub.com"
 MARK = "rich-results-2026-11-06"
 TITLE_MAX = 60
 DESC_MAX = 160
+# Pages whose English title cannot fit the "Subscription ... in BD" variant (it is one
+# character over TITLE_MAX for Claude Pro) carry that wording in the description instead,
+# so the page answers both "in Bangladesh" and "in BD" searches. Kept to a named cohort:
+# widen it only with search evidence for the page (see reports 2026-12-07 SEO run).
+DESC_BD_COHORT = frozenset({"claude-pro"})
 JS_CATALOG = re.compile(r"const CATALOG = (\{.*?\});\s*$", re.S | re.M)
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍]+")
 BLOCK = re.compile(rf'<(section|script)[^>]*data-sos="{MARK}"[^>]*>.*?</\1>\s*', re.S)
@@ -117,7 +122,7 @@ def make_title(name: str, low: int, many: bool, bn: bool) -> str | None:
     return next((o for o in options if len(o) <= TITLE_MAX), None)
 
 
-def make_desc(name: str, plans: list[dict], bn: bool) -> str:
+def make_desc(name: str, plans: list[dict], bn: bool, bd_variant: bool = False) -> str:
     low = min(plans, key=lambda x: x["bdt"])
     kinds = {pl.get("type") or pl.get("access_type") for pl in plans}
     if bn:
@@ -125,7 +130,8 @@ def make_desc(name: str, plans: list[dict], bn: bool) -> str:
         tail = "। বিকাশ, নগদ বা রকেটে পেমেন্ট, WhatsApp-এ অর্ডার। পেমেন্টের আগে অ্যাক্সেস টাইপ লিখিতভাবে নিশ্চিত।"
         mid = f" — {len(plans)}টি প্ল্যান" if len(plans) > 1 else ""
     else:
-        lead = f"{name} in Bangladesh from {price_text(low, False)}"
+        where = "subscription in BD" if bd_variant else "in Bangladesh"
+        lead = f"{name} {where} from {price_text(low, False)}"
         mid = f": {len(plans)} plans" + (" (shared and personal)" if {"shared", "personal"} <= kinds else "") if len(plans) > 1 else ""
         tail = ". Pay by bKash, Nagad or Rocket; order on WhatsApp. Access type confirmed before payment."
     out = lead + mid + tail
@@ -236,7 +242,9 @@ def enrich(t: str, pid: str, p: dict, date: str, bn: bool) -> str:
     if title:
         t = set_title(t, title)
         t = set_meta(t, "property", "og:title", title)
-    desc = make_desc(name, plans, bn)
+    bd_variant = (not bn and pid in DESC_BD_COHORT
+                  and bool(title) and " BD " not in title)
+    desc = make_desc(name, plans, bn, bd_variant)
     t = set_meta(t, "name", "description", desc)
     t = set_meta(t, "property", "og:description", desc)
 
