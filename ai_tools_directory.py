@@ -304,10 +304,12 @@ def category_page(d: dict, c: dict) -> tuple[str, str, str]:
 
 def need_page(d: dict, n: dict) -> tuple[str, str, str]:
     tools = [t for t in d["index"]["tools"] if n["key"] in t["needs"]]
-    intro = (f"Tools that help you {n['en'][0].lower() + n['en'][1:]}. Start with the first few: they are the ones "
+    # A need label is a verb phrase ("Write & debug code") or a noun phrase ("VPN, privacy & safety"),
+    # and may start with an acronym. Keep it whole and unchanged: do not splice it into a sentence.
+    intro = (f"AI tools for this need: {n['en']}. Start with the first few: they are the ones "
              "people ask about most. Compare what each does and its limits, and ask a person on WhatsApp if you are "
              "not sure which one fits your work or budget.")
-    title = f"AI tools to {n['en'][0].lower() + n['en'][1:]} | SAVEONSUB"[:90]
+    title = f"{n['en']}: AI tools compared | SAVEONSUB"[:90]
     desc = f"{len(tools)} AI tools for '{n['en']}', with uses, limits and taka prices, compared for buyers in Bangladesh."
     return title, desc, listing(d, n["en"], n["bn"], intro, tools, n["en"])
 
