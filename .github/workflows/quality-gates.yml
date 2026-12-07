@@ -157,6 +157,8 @@ jobs:
           python -m unittest -v tests.test_checkout_sequence_truth
           python bn_buyer_copy.py --check
           python -m unittest -v tests.test_bn_buyer_copy
+          python language_annotations.py --check
+          python -m unittest -v tests.test_language_annotations
           python release_truth_audit.py
 
       - name: Verify governed pricing-v2 release boundary
