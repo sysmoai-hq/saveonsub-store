@@ -9,7 +9,9 @@ Blocked claim families (EN + BN):
   same-day promises, warranty-with-replacement / timed replacement promises,
   minute-range delivery SLAs, BN "ওয়ারেন্টিসহ", Pay-After-Testing offers,
   price-match promises, SAVE N% badges, "100% customer-owned"/"Every
-  subscription is official", and prose rewrites that leaked into link targets.
+  subscription is official", the authority file's banned superlatives
+  ("cheapest", "most trusted", "#1"; AGENTS.md, claim safety), and prose
+  rewrites that leaked into link targets.
 
 The only exemption is REFUND_PAGES: the exact table cells of the existing
 refund rights (refund.html / bn/refund.html), which stay untouched until the
@@ -34,6 +36,12 @@ RULES: dict[str, re.Pattern] = {
         r"|\b\d[\d,]*\+\s*(?:users|students)\b"
         r"|(?<![%\w])(?:[০-৯\d][০-৯\d,]*\+|[০-৯\d]{3,}[০-৯\d,]*)\s*(?:জন\s*)?(?:গ্রাহক|অর্ডার|ক্রেতা)"
         r"|#\s?1\s+(?:seller|store|choice)|#\s?১|\bbest[- ]?sell(?:er|ing)\b|\bmarket[- ]leader\b|বেস্ট\s?সেলার",
+        re.I),
+    # AGENTS.md never-list. "best" and "only" are ordinary words and need a
+    # phrase-level review before they can be enforced; they are not checked here.
+    "superlative": re.compile(
+        r"\bcheapest\b|\bmost[- ]trusted\b|#\s?1\b"
+        "|\u09b8\u09ac\u099a\u09c7(?:\u09df|\u09af\u09bc)\u09c7\\s*(?:\u09b8\u09b8\u09cd\u09a4\u09be|\u09ac\u09bf\u09b6\u09cd\u09ac\u09b8\u09cd\u09a4)",
         re.I),
     "same_day": re.compile(r"\bsame[- ]day\b|একই\s*দিনে|সেম[- ]ডে", re.I),
     "warranty_replacement": re.compile(
@@ -151,7 +159,7 @@ def main(argv: list[str]) -> int:
         if len(hits) > 60:
             print(f"  … and {len(hits) - 60} more")
         return 1
-    print("[claims-guard] PASS — no blocked traction/SLA/warranty/PAT/price-match/savings/ownership claims")
+    print("[claims-guard] PASS — no blocked traction/SLA/warranty/PAT/price-match/savings/ownership/superlative claims")
     return 0
 
 

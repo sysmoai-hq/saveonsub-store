@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-11-23",
+  "verified_on": "2026-12-02",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -39,6 +39,13 @@
       "source": "chatgpt.com/pricing/ (Individual tab and Business & Enterprise tab)",
       "findings": "Three Pro tiers named Pro 100, Pro 200 and Pro 500; Business starts at 2 users; the Plus card lists expanded Codex usage, expanded memory and context, ChatGPT Work, scheduled tasks and early access to new features; the pricing FAQ says Go, Free and Plus are designed for individuals; the Go card notes it may include ads.",
       "not_reverified": "All USD amounts for Pro 100/200/500 and for Business Standard and Premium seats: OpenAI priced this browser in IDR (Go 75,000; Plus 349,000; Pro from 1,889,000; Business 421,000 monthly / 337,000 annual; Premium 2,105,000 / 1,685,000), so no USD figure was shown. Also not shown on the page: the Business 200-seat cap, its 2026-08-24 effective date and the 2026-04-02 price-cut note."
+    },
+    {
+      "date": "2026-12-02",
+      "method": "plain HTTP GET of each listed official page, one request per second, named user agent (SaveOnSubFactCheck/1.0); no browser, no sign-in, no automated retry beyond one repeat of an interrupted read; 2026-12-02 Dhaka",
+      "source": "chatgpt.com/pricing/ ; help.openai.com articles 6950777, 10421635, 10471989 ; openai.com/index/introducing-chatgpt-go ; openai.com/policies/terms-of-use (all HTTP 200)",
+      "findings": "Re-read and confirmed: Plus $20/month billed monthly, API not included (help 6950777); Plus feature list (help page and Plus card: expanded Codex usage, expanded memory and context, ChatGPT Work, scheduled tasks, early access); Go $8/month US price, pricing localized in some markets (launch article); Pro is sold in three usage tiers named Pro 100, Pro 200 and Pro 500; Business plans start at 2 users; BDT is a supported web-billing currency; credit and debit cards, bKash not listed; individual-account policy and no credential sharing (account-sharing policy and Terms of Use). No fact changed.",
+      "not_reverified": "Not shown to a plain GET (the pricing page draws its dollar amounts with scripts): USD amounts of Pro 100/200/500 (the $200 figure appears only in the older Go launch article), Business Standard and Premium seat prices, the Business 200-seat cap and its 2026-08-24 date, the 2026-04-02 Business price-cut note, and the free.positioning wording (the page tagline for Free is 'Intelligence for everyday tasks'). These stay as last confirmed on 2026-11-23; none is published on a page by chatgpt_cohort.py. Newly on the pricing page, not recorded as facts: a Business sign-up promotion (2x included usage and fast mode if signed up by Dec 7, through Dec 31). The multi-currency URL redirects to a renamed slug (.../10421635-multicurrency-billing); the old URL still works."
     }
   ],
   "market": "Bangladesh",

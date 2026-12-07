@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded', ()=>{ cartBadge(); startTicker(); 
     var root = document.documentElement;
     if (reduce || !('IntersectionObserver' in window)) return;
     root.classList.add('mo');
-    var sel = 'main section h2, section > .wrap > h2, .pcard, .cattile, .step, .whyg > div, .fcell, .notice, .box, .tbl, article h2';
+    var sel = 'main section h2, section > .wrap > h2, .pcard, .cattile, .step, .whyg > div, .fcell, .notice, .box, .tbl, article h2, .hv-demo-wrap, .hv-legend li, .hv-card-li';
     var els = [].slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero'); });
     // motion v2: siblings ripple out by distance on the grid (column + row from the
     // first card), so a row of cards lands left to right and the next row follows.
