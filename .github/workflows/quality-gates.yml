@@ -145,6 +145,8 @@ jobs:
           python tech_motion.py --check
           python category_copy_polish.py --check
           python blog_copy_polish.py --check
+          python guide_article_dates.py --check
+          python -m unittest -v tests.test_guide_article_dates
           python buyer_intent_polish.py --check
           python cross_unit_quarantine.py --check
           python fab_polish.py --check
