@@ -134,6 +134,12 @@ jobs:
       - name: Brand kit pinned files match staged output
         run: python -m unittest -v tests.test_brand_kit_integration
 
+      - name: CapCut Bangla buyer guide (dated official facts, no store price)
+        run: |
+          set -euo pipefail
+          python -m unittest -v tests.test_capcut_guide 2>&1 | tee /tmp/capcut_guide_tests.log
+          ! grep -q "skipped" /tmp/capcut_guide_tests.log || exit 1  # bash ignores set -e for '!' commands
+
       - name: Only CEO-approved prices in staged HTML (EXEC-010 selective unlock)
         run: |
           python hold_content_price_guard.py --check
