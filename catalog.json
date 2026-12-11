@@ -8821,6 +8821,223 @@
       "request_price": true,
       "commercial_hold": "EXEC-010",
       "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact provider tier, access method and availability with SaveOnSub support; no fixed price is published."
+    },
+    {
+      "id": "free-fire-diamonds",
+      "name": "Free Fire Diamond Top-Up",
+      "icon": "💎",
+      "category": "Gaming",
+      "brand": "Garena Free Fire",
+      "official_usd": 1,
+      "official_url": "https://ff.garena.com/",
+      "keywords": [
+        "free fire diamond top up bd",
+        "free fire diamond top up bkash",
+        "free fire diamond price in bangladesh",
+        "ff diamond top up bd"
+      ],
+      "faq": [
+        {
+          "q": "How does a Free Fire diamond top-up work?",
+          "a": "Diamonds are added to your own Free Fire player ID. You share only your player ID, never your login. Support confirms the pack and the delivery method before you pay."
+        },
+        {
+          "q": "Can I pay with bKash or Nagad?",
+          "a": "Yes. SaveOnSub takes local payment such as bKash or Nagad, so you do not need an international or dual-currency card."
+        },
+        {
+          "q": "What is the price?",
+          "a": "No fixed price is published yet. Ask support on WhatsApp for the current price of the pack you want before paying."
+        }
+      ],
+      "seo": {
+        "short_tail": [
+          "free fire diamond top up bd",
+          "ff diamond bkash"
+        ],
+        "long_tail": [
+          "how to top up free fire diamonds in bangladesh with bkash",
+          "free fire diamond top up by player id bd"
+        ],
+        "bangla": [
+          "ফ্রি ফায়ার ডায়মন্ড টপ আপ",
+          "ফ্রি ফায়ার ডায়মন্ড বিকাশ"
+        ],
+        "transliteration": [
+          "free fire diamond kivabe kinbo bkash"
+        ]
+      },
+      "plans": [],
+      "price_source": "proposed-new",
+      "bestseller_rank": 0,
+      "status": "gap-fill",
+      "pricing_status": "price-review-required",
+      "pricing_revision": "pricing-v2-2026-09-17",
+      "request_price": true,
+      "commercial_hold": "EXEC-010",
+      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact pack, region, delivery method and availability with SaveOnSub support; no fixed price is published."
+    },
+    {
+      "id": "fc-mobile-points",
+      "name": "EA SPORTS FC Mobile Points",
+      "icon": "⚽",
+      "category": "Gaming",
+      "brand": "EA SPORTS FC",
+      "official_usd": 1,
+      "official_url": "https://www.ea.com/games/ea-sports-fc/fc-mobile",
+      "keywords": [
+        "fc mobile top up bd",
+        "fc mobile points bangladesh",
+        "fc mobile top up bkash",
+        "fc points bd"
+      ],
+      "faq": [
+        {
+          "q": "How do FC Mobile Points reach my account?",
+          "a": "Points are added to your own FC Mobile account. Support confirms the pack, your account region and the delivery method before you pay, and never asks for your password."
+        },
+        {
+          "q": "Can I pay with bKash or Nagad?",
+          "a": "Yes. Pay locally with bKash or Nagad instead of an international card."
+        },
+        {
+          "q": "What is the price?",
+          "a": "No fixed price is published yet. Ask support for the current price of the pack you want before paying."
+        }
+      ],
+      "seo": {
+        "short_tail": [
+          "fc mobile top up bd",
+          "fc mobile points bkash"
+        ],
+        "long_tail": [
+          "how to buy fc mobile points in bangladesh with bkash"
+        ],
+        "bangla": [
+          "এফসি মোবাইল টপ আপ",
+          "এফসি মোবাইল পয়েন্ট বিকাশ"
+        ],
+        "transliteration": [
+          "fc mobile point kivabe kinbo"
+        ]
+      },
+      "plans": [],
+      "price_source": "proposed-new",
+      "bestseller_rank": 0,
+      "status": "gap-fill",
+      "pricing_status": "price-review-required",
+      "pricing_revision": "pricing-v2-2026-09-17",
+      "request_price": true,
+      "commercial_hold": "EXEC-010",
+      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact pack, region, delivery method and availability with SaveOnSub support; no fixed price is published."
+    },
+    {
+      "id": "google-play-gift-card",
+      "name": "Google Play Gift Card",
+      "icon": "🎁",
+      "category": "Gaming",
+      "brand": "Google Play",
+      "official_usd": 5,
+      "official_url": "https://play.google.com/about/giftcards/",
+      "keywords": [
+        "google play gift card bangladesh",
+        "google play gift card bkash",
+        "google play gift card price in bangladesh",
+        "google play redeem code bd"
+      ],
+      "faq": [
+        {
+          "q": "Will a Google Play gift card work on my account?",
+          "a": "A gift card works only in the country it was issued for, and your Google Play account must be set to that country. Support checks your account country before you pay so you do not buy a card you cannot redeem."
+        },
+        {
+          "q": "Can I pay with bKash or Nagad?",
+          "a": "Yes. Pay locally with bKash or Nagad and receive the official redeem code for your own account."
+        },
+        {
+          "q": "What is the price?",
+          "a": "No fixed price is published yet. Ask support for the current price of the card value and region you need."
+        }
+      ],
+      "seo": {
+        "short_tail": [
+          "google play gift card bd",
+          "google play redeem code bkash"
+        ],
+        "long_tail": [
+          "how to buy google play gift card in bangladesh with bkash"
+        ],
+        "bangla": [
+          "গুগল প্লে গিফট কার্ড বাংলাদেশ",
+          "গুগল প্লে রিডিম কোড বিকাশ"
+        ],
+        "transliteration": [
+          "google play gift card kivabe kinbo"
+        ]
+      },
+      "plans": [],
+      "price_source": "proposed-new",
+      "bestseller_rank": 0,
+      "status": "gap-fill",
+      "pricing_status": "price-review-required",
+      "pricing_revision": "pricing-v2-2026-09-17",
+      "request_price": true,
+      "commercial_hold": "EXEC-010",
+      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact pack, region, delivery method and availability with SaveOnSub support; no fixed price is published."
+    },
+    {
+      "id": "apple-gift-card",
+      "name": "Apple Gift Card",
+      "icon": "🍎",
+      "category": "Gaming",
+      "brand": "Apple",
+      "official_usd": 10,
+      "official_url": "https://www.apple.com/shop/gift-cards",
+      "keywords": [
+        "apple gift card bangladesh",
+        "apple gift card bkash",
+        "itunes gift card bd",
+        "apple gift card price in bangladesh"
+      ],
+      "faq": [
+        {
+          "q": "Will an Apple Gift Card work on my Apple ID?",
+          "a": "Apple Gift Cards are country-specific and must match your Apple Account country. Support checks your account country before you pay."
+        },
+        {
+          "q": "What can I use it for?",
+          "a": "Apps, games, in-app purchases and subscriptions such as iCloud+ or Apple Music billed through your own Apple Account."
+        },
+        {
+          "q": "What is the price?",
+          "a": "No fixed price is published yet. Ask support for the current price of the card value and region you need."
+        }
+      ],
+      "seo": {
+        "short_tail": [
+          "apple gift card bd",
+          "itunes card bkash"
+        ],
+        "long_tail": [
+          "how to buy apple gift card in bangladesh with bkash"
+        ],
+        "bangla": [
+          "অ্যাপল গিফট কার্ড বাংলাদেশ",
+          "আইটিউনস কার্ড বিকাশ"
+        ],
+        "transliteration": [
+          "apple gift card kivabe kinbo"
+        ]
+      },
+      "plans": [],
+      "price_source": "proposed-new",
+      "bestseller_rank": 0,
+      "status": "gap-fill",
+      "pricing_status": "price-review-required",
+      "pricing_revision": "pricing-v2-2026-09-17",
+      "request_price": true,
+      "commercial_hold": "EXEC-010",
+      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact pack, region, delivery method and availability with SaveOnSub support; no fixed price is published."
     }
   ]
 }
