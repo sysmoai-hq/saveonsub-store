@@ -349,7 +349,7 @@ def bn_inquiry_page(p):
 <a class="skip" href="#main">Skip to content</a>
 {nav_bn("../../")}
 <main id="main" data-inquiry-only="1"><div class="wrap" style="max-width:880px">
-  <div class="crumbs"><a href="../../bn.html">হোম</a> › <a href="../../bn/all.html">সব প্রোডাক্ট</a> › {esc(name)}</div>
+  <div class="crumbs"><a href="../../bn.html">হোম</a> › <a href="../../bn/all.html">সব প্রোডাক্ট</a> › <a href="../c/{cslug(p['category'])}.html">{esc(p['category'])}</a> › {esc(name)}</div>
   <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span style="font-size:46px">{p['icon']}</span><h1 style="font-size:clamp(26px,4vw,38px)">{esc(name)} — বর্তমান মূল্য নিশ্চিত করুন</h1></div>
   <p class="sub mt2">{esc(name)}-এর বর্তমান মূল্য পেমেন্টের আগে WhatsApp-এ নিশ্চিত করা হয়। Access type, availability এবং support terms অর্ডারের আগে দেখানো হয়।</p>
   <div class="ctas mt2"><a class="btn btn-primary btn-sm" href="{wa}" target="_blank" rel="noopener">WhatsApp-এ মূল্য নিশ্চিত করুন</a></div>
