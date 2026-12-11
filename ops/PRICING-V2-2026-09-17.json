@@ -1481,6 +1481,26 @@
       "mode": "inquiry",
       "plans": [],
       "note": "Price on Request — EXEC-010 commercial HOLD. Another business unit's package; not part of the CEO-approved SaveOnSub pricebook. No fixed price is published."
+    },
+    "free-fire-diamonds": {
+      "mode": "inquiry",
+      "plans": [],
+      "note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact pack, region, delivery method and availability with SaveOnSub support; no fixed price is published."
+    },
+    "fc-mobile-points": {
+      "mode": "inquiry",
+      "plans": [],
+      "note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact pack, region, delivery method and availability with SaveOnSub support; no fixed price is published."
+    },
+    "google-play-gift-card": {
+      "mode": "inquiry",
+      "plans": [],
+      "note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact pack, region, delivery method and availability with SaveOnSub support; no fixed price is published."
+    },
+    "apple-gift-card": {
+      "mode": "inquiry",
+      "plans": [],
+      "note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact pack, region, delivery method and availability with SaveOnSub support; no fixed price is published."
     }
   }
 }

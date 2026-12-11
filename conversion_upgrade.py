@@ -98,8 +98,10 @@ def kinds_of(plans: list[dict]) -> list[str]:
 #   chatgpt-business: seat USD not confirmed (OpenAI showed localized prices)
 #   canva-pro:        Bangladesh checkout bills BDT; USD reference unconfirmed
 #   netflix, spotify, google-ai-pro: Bangladesh facts differ from the USD shown
+#   gift cards and game top-ups: value depends on the pack/card chosen
 UNVERIFIED_PROVIDER_USD = frozenset({
     "chatgpt-business", "canva-pro", "netflix", "spotify", "google-ai-pro",
+    "free-fire-diamonds", "fc-mobile-points", "google-play-gift-card", "apple-gift-card",
 })
 
 
@@ -164,7 +166,9 @@ def key_facts(p: dict, plans: list[dict], ref: dict, date: str, bn: bool, prefix
 
 
 BD_VAT = 0.15
-NO_VALUE_BOX = {"pubg-royale-pass"}  # game passes are not provider-billed subscriptions
+NO_VALUE_BOX = {  # game passes, top-ups and gift cards are not provider-billed subscriptions
+    "pubg-royale-pass", "free-fire-diamonds", "fc-mobile-points", "google-play-gift-card", "apple-gift-card",
+}
 
 
 def fx_reference() -> float:

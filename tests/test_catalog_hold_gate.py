@@ -66,7 +66,7 @@ class CatalogHoldGateTests(unittest.TestCase):
         catalog=json.loads((root/"catalog.json").read_text(encoding="utf-8"))
         policy=load_policy(root/"ops/PRICING-V2-2026-09-17.json")  # effective pricebook (held plans removed)
         self.assertEqual([],catalog_errors(catalog,policy))
-        self.assertEqual(72,len(catalog["products"]))
+        self.assertEqual(76,len(catalog["products"]))
         in_catalog=sum(len(p["plans"]) for p in catalog["products"])
         approved=sum(len(r.get("plans") or []) for r in policy["approved_products"].values() if r.get("mode")=="fixed")
         self.assertIn(in_catalog,(0,approved),"catalog is neither HOLD-shape (0 plans) nor equal to the effective pricebook")
