@@ -11,8 +11,11 @@ Pages (all in the staged _site only):
   /ai-tools/need/<need>    tools for one customer need                                    (indexed)
   /ai-tools/tasks          real-life tasks and the tools that do them                     (indexed)
   /ai-tools/prices         every UTSHO-approved SaveOnSub price, with how to order        (indexed)
-  /ai-tools/tool?t=<slug>  one tool: uses, limits, provider price (noindex: the same facts
-                           are published elsewhere, so per-tool pages stay out of search)
+  /ai-tools/tool#t=<slug>  one tool: uses, limits, provider price (noindex: the same facts
+                           are published elsewhere, so per-tool pages stay out of search).
+                           The tool is named in the fragment, not a query string, so the
+                           hundreds of tool links are one URL to a crawler, not a crawl trap;
+                           old ?t= links still open the right tool.
 
 Rules kept here:
 - A SaveOnSub price appears only as <span class="uts-price" data-utsho-ref="..."> holding exactly
@@ -187,7 +190,7 @@ def badges(t: dict) -> str:
 
 
 def tool_url(slug: str) -> str:
-    return f"/{SLUG}/tool?t={urllib.parse.quote(slug)}"
+    return f"/{SLUG}/tool#t={urllib.parse.quote(slug)}"
 
 
 def card(t: dict, rows: dict) -> str:
@@ -274,7 +277,7 @@ def hub(d: dict) -> tuple[str, str, str]:
         'function e(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}'
         'function run(){var v=(q.value||"").trim().toLowerCase();if(!v){o.innerHTML="";return;}'
         'var w=v.split(/\\s+/),hits=ix.tools.filter(function(x){return w.every(function(k){return x.k.indexOf(k)>-1;});}).slice(0,12);'
-        'o.innerHTML=hits.length?hits.map(function(x){return \'<a class="uts-tile" href="/ai-tools/tool?t=\'+encodeURIComponent(x.s)+\'"><span><b>\'+e(x.n)+\'</b><br><span style="color:var(--muted);font-size:13px">\'+e(x.w)+\'</span></span><small>\'+e(x.c)+\'</small></a>\';}).join(""):'
+        'o.innerHTML=hits.length?hits.map(function(x){return \'<a class="uts-tile" href="/ai-tools/tool#t=\'+encodeURIComponent(x.s)+\'"><span><b>\'+e(x.n)+\'</b><br><span style="color:var(--muted);font-size:13px">\'+e(x.w)+\'</span></span><small>\'+e(x.c)+\'</small></a>\';}).join(""):'
         '\'<p class="sub">No tool matched. Ask us on WhatsApp and a person will help.</p>\';}'
         'q.addEventListener("input",function(){clearTimeout(t);t=setTimeout(function(){if(ix)return run();'
         'fetch("/ai-tools/data/search.json").then(function(r){return r.json();}).then(function(j){ix=j;run();});},120);});})();</script>'
@@ -404,13 +407,15 @@ def tool_page(d: dict) -> tuple[str, str, str]:
 
 TOOL_JS = r"""(function(){
 var box=document.getElementById("uts-tool");if(!box)return;
-var slug=new URLSearchParams(location.search).get("t")||"";
+function current(){var h=new URLSearchParams(location.hash.replace(/^#/,"")).get("t");return h||new URLSearchParams(location.search).get("t")||"";}
+var slug=current();
 function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
 function li(a,bn){return a&&a.length?"<ul"+(bn?' class="uts-bn" lang="bn"':"")+">"+a.map(function(x){return"<li>"+e(x)+"</li>";}).join("")+"</ul>":"";}
 function fmt(n){return n.toLocaleString("en-US");}
 var PER={month:"/ month",year:"/ year","one-time":"one-time"};
 function per(p){return PER[p]||(/^\d+ months$/.test(p)?"for "+p:"");}
 function notFound(){box.innerHTML='<h1>Tool not found</h1><p class="sub">Search the <a href="/ai-tools">AI Tools Directory</a> or ask us on WhatsApp.</p>';}
+function show(){
 fetch("/ai-tools/data/search.json").then(function(r){return r.json();}).then(function(ix){
  var hit=ix.tools.filter(function(x){return x.s===slug;})[0];if(!hit)return notFound();
  return Promise.all([fetch("/ai-tools/data/c/"+encodeURIComponent(hit.cat)+".json").then(function(r){return r.json();}),
@@ -440,9 +445,12 @@ fetch("/ai-tools/data/search.json").then(function(r){return r.json();}).then(fun
     return '<tr><td><b>'+e(p.name)+'</b>'+(p.limits?'<br><span class="uts-per">'+e(p.limits)+'</span>':'')+'</td><td>'+price.join(" · ")+'</td></tr>';}).join("")+'</tbody></table>';}
   if(t.officialUrl)h+='<p class="mt2"><a href="'+e(t.officialUrl)+'" rel="noopener nofollow" target="_blank">Official site ↗</a></p>';
   if(t.alternatives&&t.alternatives.length){h+='<h2>Compare with</h2><p>'+t.alternatives.map(function(s){var a=ix.tools.filter(function(x){return x.s===s;})[0];
-   return a?'<a href="/ai-tools/tool?t='+encodeURIComponent(s)+'">'+e(a.n)+'</a>':"";}).filter(Boolean).join(" · ")+'</p>';}
+   return a?'<a href="/ai-tools/tool#t='+encodeURIComponent(s)+'">'+e(a.n)+'</a>':"";}).filter(Boolean).join(" · ")+'</p>';}
   box.innerHTML=h;
  });}).catch(function(){box.innerHTML='<h1>Could not load this tool</h1><p class="sub">Please refresh, or ask us on WhatsApp.</p>';});
+}
+show();
+window.addEventListener("hashchange",function(){var s=current();if(s===slug)return;slug=s;box.innerHTML='<h1>AI tool details</h1><p class="sub">Loading the tool…</p>';window.scrollTo(0,0);show();});
 })();
 """
 
@@ -647,6 +655,10 @@ def check() -> list[str]:
                     errors.append(f"{prefix}p/{item['product']}: removed listing without its notice")
                 if "cartAdd(" in text:
                     errors.append(f"{prefix}p/{item['product']}: removed listing still has a cart action")
+    for f in [*SITE.rglob("*.html"), *(SITE / SLUG / "data").rglob("*.js")]:
+        if "tool?t=" in f.read_text(encoding="utf-8", errors="replace"):
+            errors.append(f"{f.relative_to(SITE).as_posix()}: links /{SLUG}/tool?t= (crawl trap; use #t=)")
+            break
     for name in ("search.json", "prices.json", "tool.js"):
         if not (SITE / SLUG / "data" / name).exists():
             errors.append(f"data/{name} missing")

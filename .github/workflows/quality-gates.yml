@@ -154,6 +154,7 @@ jobs:
         run: |
           python hold_content_price_guard.py --check
           python ai_tools_directory.py --check
+          python -m unittest -v tests.test_ai_tools_tool_links
           python site_seo_hygiene.py --check
           python link_hygiene.py --check
           python hreflang_integrity.py --check
