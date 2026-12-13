@@ -72,6 +72,7 @@ STEPS = [
     "audit_policy.py",
     "catalog_reconcile.py",
     "cross_unit_quarantine.py",
+    "breadcrumb_schema_sync.py",
     "brand_takedown.py",
 ]
 
