@@ -1,7 +1,11 @@
 """/ai-tools tool links name the tool in the fragment (#t=), never a query string (crawl trap)."""
 from __future__ import annotations
 
+import json
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -36,6 +40,38 @@ class ToolScript(unittest.TestCase):
         src = Path(atd.__file__).read_text(encoding="utf-8")  # hub search script and card links too
         self.assertNotIn('href="/ai-tools/tool?t=', src)
         self.assertNotIn("tool?t={", src)
+
+
+@unittest.skipUnless(shutil.which("node"), "node not on PATH")
+class ToolScriptBehaviour(unittest.TestCase):
+    """Runs TOOL_JS for real (fake fetch and location) and reads the heading it shows."""
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as d:
+            js = Path(d) / "tool.js"
+            js.write_text(atd.TOOL_JS, encoding="utf-8")
+            res = subprocess.run(["node", str(ROOT / "tests" / "ai_tools_tool_js_harness.js"), str(js)],
+                                 capture_output=True, text=True, timeout=60, check=True)
+        cls.out = json.loads(res.stdout)
+
+    def test_fragment_and_old_query(self):
+        self.assertEqual(self.out["encoded"], "AB")
+        self.assertEqual(self.out["oldQuery"], "ChatGPT")
+        self.assertEqual(self.out["hashWins"], "ChatGPT")
+
+    def test_in_page_anchor_keeps_the_tool(self):
+        self.assertEqual(self.out["skipLink"], "ChatGPT")
+        self.assertEqual(self.out["emptyHash"], "ChatGPT")
+
+    def test_compare_with_switches_tool(self):
+        self.assertEqual(self.out["compareWith"], "Claude")
+
+    def test_slower_older_load_never_overwrites_the_newer_tool(self):
+        self.assertEqual(self.out["race"], "Claude")
+
+    def test_unknown_tool(self):
+        self.assertEqual(self.out["unknown"], "Tool not found")
 
 
 @unittest.skipUnless((atd.SRC / "directory" / "index.json").exists(), "UTSHO export not present")

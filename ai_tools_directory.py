@@ -414,14 +414,17 @@ function li(a,bn){return a&&a.length?"<ul"+(bn?' class="uts-bn" lang="bn"':"")+"
 function fmt(n){return n.toLocaleString("en-US");}
 var PER={month:"/ month",year:"/ year","one-time":"one-time"};
 function per(p){return PER[p]||(/^\d+ months$/.test(p)?"for "+p:"");}
-function notFound(){box.innerHTML='<h1>Tool not found</h1><p class="sub">Search the <a href="/ai-tools">AI Tools Directory</a> or ask us on WhatsApp.</p>';}
+function notFound(){document.title="AI tool details | SAVEONSUB";box.innerHTML='<h1>Tool not found</h1><p class="sub">Search the <a href="/ai-tools">AI Tools Directory</a> or ask us on WhatsApp.</p>';}
 function show(){
+var want=slug;function live(){return want===slug;}  // a newer #t= wins over a slower, older load
 fetch("/ai-tools/data/search.json").then(function(r){return r.json();}).then(function(ix){
- var hit=ix.tools.filter(function(x){return x.s===slug;})[0];if(!hit)return notFound();
+ if(!live())return;
+ var hit=ix.tools.filter(function(x){return x.s===want;})[0];if(!hit)return notFound();
  return Promise.all([fetch("/ai-tools/data/c/"+encodeURIComponent(hit.cat)+".json").then(function(r){return r.json();}),
   fetch("/ai-tools/data/prices.json").then(function(r){return r.json();})]).then(function(res){
-  var t=res[0].tools.filter(function(x){return x.slug===slug;})[0];if(!t)return notFound();
-  var rows=res[1].prices.filter(function(r){return r.tools.indexOf(slug)>-1;});
+  if(!live())return;
+  var t=res[0].tools.filter(function(x){return x.slug===want;})[0];if(!t)return notFound();
+  var rows=res[1].prices.filter(function(r){return r.tools.indexOf(want)>-1;});
   document.title=t.name+" — uses, limits and price | SAVEONSUB";
   var h='<h1>'+e(t.name)+'</h1><p class="sub">'+(t.provider?e(t.provider)+" · ":"")+'<a href="/ai-tools/c/'+e(t.category)+'">'+e(hit.cn)+'</a></p>';
   var b=t.status==="closed"?'<span class="uts-badge closed">Closed — not recommended</span>':t.status==="checked"?'<span class="uts-badge ok">Provider price checked '+e(t.checkedOn)+'</span>':'<span class="uts-badge">Provider price not yet verified</span>';
@@ -447,10 +450,11 @@ fetch("/ai-tools/data/search.json").then(function(r){return r.json();}).then(fun
   if(t.alternatives&&t.alternatives.length){h+='<h2>Compare with</h2><p>'+t.alternatives.map(function(s){var a=ix.tools.filter(function(x){return x.s===s;})[0];
    return a?'<a href="/ai-tools/tool#t='+encodeURIComponent(s)+'">'+e(a.n)+'</a>':"";}).filter(Boolean).join(" · ")+'</p>';}
   box.innerHTML=h;
- });}).catch(function(){box.innerHTML='<h1>Could not load this tool</h1><p class="sub">Please refresh, or ask us on WhatsApp.</p>';});
+ });}).catch(function(){if(live())box.innerHTML='<h1>Could not load this tool</h1><p class="sub">Please refresh, or ask us on WhatsApp.</p>';});
 }
 show();
-window.addEventListener("hashchange",function(){var s=current();if(s===slug)return;slug=s;box.innerHTML='<h1>AI tool details</h1><p class="sub">Loading the tool…</p>';window.scrollTo(0,0);show();});
+// #main and other in-page anchors are not tools: only a #t= that names another tool re-renders.
+window.addEventListener("hashchange",function(){var s=current();if(!s||s===slug)return;slug=s;box.innerHTML='<h1>AI tool details</h1><p class="sub">Loading the tool…</p>';window.scrollTo(0,0);show();});
 })();
 """
 
@@ -656,7 +660,7 @@ def check() -> list[str]:
                 if "cartAdd(" in text:
                     errors.append(f"{prefix}p/{item['product']}: removed listing still has a cart action")
     for f in [*SITE.rglob("*.html"), *(SITE / SLUG / "data").rglob("*.js")]:
-        if "tool?t=" in f.read_text(encoding="utf-8", errors="replace"):
+        if f"/{SLUG}/tool?t=" in f.read_text(encoding="utf-8", errors="replace"):
             errors.append(f"{f.relative_to(SITE).as_posix()}: links /{SLUG}/tool?t= (crawl trap; use #t=)")
             break
     for name in ("search.json", "prices.json", "tool.js"):
