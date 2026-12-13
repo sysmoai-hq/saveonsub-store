@@ -130,6 +130,49 @@ class Problems(unittest.TestCase):
         self.assertIn("2 BreadcrumbList blocks", bs.problems(page(ld=ld(OLD) + ld(OLD)), True, SITE))
 
 
+class ParserEdges(unittest.TestCase):
+    def test_separator_written_as_entity(self):
+        for sep in ("&rsaquo;", "&#8250;", "&#x203a;"):
+            t = page(crumbs=f'<div class="crumbs"><a href="../">Home</a> {sep} <a href="../all">All</a> {sep} X</div>')
+            self.assertEqual([n for n, _ in bs.visible_trail(t)], ["Home", "All", "X"], sep)
+
+    def test_separator_inside_link_text_does_not_split_the_link(self):
+        t = page(crumbs='<div class="crumbs"><a href="../">Home</a> › <a href="../c/a">A › B</a> › X</div>')
+        self.assertEqual(bs.visible_trail(t), [("Home", "../"), ("A › B", "../c/a"), ("X", None)])
+
+    def test_unlinked_middle_crumb_is_reported(self):
+        t = page(crumbs='<div class="crumbs"><a href="../">Home</a> › Store › X</div>')
+        self.assertIn("a breadcrumb before the last has no link", bs.problems(t, True, SITE))
+
+    def test_unparsable_breadcrumb_block_is_reported(self):
+        t = page(ld='<script type="application/ld+json">{"@type": "BreadcrumbList",</script>')
+        self.assertIn("a JSON-LD block with a BreadcrumbList does not parse", bs.problems(t, True, SITE))
+
+
+class ScriptSafety(unittest.TestCase):
+    def test_name_cannot_close_the_script_element(self):
+        crumbs = '<div class="crumbs"><a href="../">Home</a> › Tom &lt;/script&gt;&lt;img src=x onerror=alert(1)&gt;</div>'
+        out = bs.sync(page(crumbs=crumbs), in_sitemap=True)
+        block = re.search(r'breadcrumb-sync">(.*?)</script>', out, re.S).group(1)
+        self.assertNotIn("<", block)
+        self.assertEqual(json.loads(block)["itemListElement"][-1]["name"], "Tom </script><img src=x onerror=alert(1)>")
+        self.assertEqual(out.count("</script>"), 1)
+
+
+class TargetCanonical(unittest.TestCase):
+    def test_crumb_item_is_the_linked_page_own_canonical(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            site = Path(d)
+            (site / "bn").mkdir()
+            (site / "bn" / "all.html").write_text('<link rel="canonical" href="https://saveonsub.com/all">', encoding="utf-8")
+            t = page("https://saveonsub.com/bn/c/x",
+                     '<div class="crumbs"><a href="../../bn">হোম</a> › <a href="../all">সব</a> › X</div>')
+            items = bs.expected_items(t, site)
+            self.assertEqual(items[1]["item"], "https://saveonsub.com/all")
+            self.assertEqual(items[0]["item"], "https://saveonsub.com/bn")  # no file: the link itself
+
+
 @unittest.skipUnless((SITE / "index.html").exists(), "built _site not present")
 class StagedSite(unittest.TestCase):
     def test_every_staged_page_matches_its_visible_trail(self):

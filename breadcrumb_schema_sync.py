@@ -41,6 +41,8 @@ CANONICAL = re.compile(r"""<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([
 NOINDEX = re.compile(r"""<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex""", re.I)
 TAG = re.compile(r"<[^>]+>")
 SEP = "›"
+SEP_ENTITIES = ("&rsaquo;", "&#8250;", "&#x203a;", "&#x203A;")
+SLOT = "\x00{}\x00"
 
 
 def text_of(fragment: str) -> str:
@@ -64,27 +66,69 @@ def canonical(t: str) -> str | None:
 
 
 def visible_trail(t: str) -> list[tuple[str, str | None]] | None:
-    """[(name, href or None), ...] from the first visible crumbs block."""
+    """[(name, href or None), ...] from the first visible crumbs block.
+
+    Links are cut out before the trail is split on the separator, so a "›"
+    inside link text never splits a link, and the separator is recognised
+    whether it is written as the character or as an entity.
+    """
     m = CRUMBS.search(t)
     if not m:
         return None
+    anchors = []
+
+    def hold(a: re.Match) -> str:
+        anchors.append((a.group(1), a.group(2)))
+        return SLOT.format(len(anchors) - 1)
+
+    body = ANCHOR.sub(hold, m.group(1))
+    for ent in SEP_ENTITIES:
+        body = body.replace(ent, SEP)
     out = []
-    for piece in m.group(1).split(SEP):
-        a = ANCHOR.search(piece)
-        name = text_of(a.group(2) if a else piece)
+    for piece in body.split(SEP):
+        slot = re.search(r"\x00(\d+)\x00", piece)
+        if slot:
+            href, inner = anchors[int(slot.group(1))]
+            name = text_of(inner)
+        else:
+            href, name = None, text_of(piece)
         if name:
-            out.append((name, a.group(1) if a else None))
+            out.append((name, href))
     return out or None
 
 
-def expected_items(t: str) -> list[dict] | None:
+_CANON_CACHE: dict[str, str] = {}
+
+
+def target_canonical(url: str, site: Path | None) -> str:
+    """The canonical URL the linked page itself declares (falls back to the link)."""
+    if site is None:
+        return url
+    path = urlsplit(url).path.strip("/")
+    key = f"{site}|{path}"
+    if key not in _CANON_CACHE:
+        found = url
+        for f in ((site / "index.html") if not path else site / f"{path}.html", site / path / "index.html"):
+            if f.is_file():
+                c = canonical(f.read_text(encoding="utf-8", errors="replace"))
+                if c and c.startswith(BASE):
+                    found = c
+                break
+        _CANON_CACHE[key] = found
+    return _CANON_CACHE[key]
+
+
+def expected_items(t: str, site: Path | None = None) -> list[dict] | None:
     trail = visible_trail(t)
     page = canonical(t)
     if not trail or not page or not page.startswith(BASE):
         return None
     items = []
     for i, (name, href) in enumerate(trail, 1):
-        url = clean_url(urljoin(page, href)) if href is not None else page
+        if href is not None:
+            url = target_canonical(clean_url(urljoin(page, href)), site)
+        else:
+            url = page
         items.append({"@type": "ListItem", "position": i, "name": name, "item": url})
     return items
 
@@ -115,11 +159,12 @@ def current_lists(t: str) -> list[dict]:
 
 
 def dump(data) -> str:
-    return json.dumps(data, ensure_ascii=False)
+    # "<" escaped so no name can close the <script> element it is written into.
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def sync(t: str, in_sitemap: bool) -> str:
-    items = expected_items(t)
+def sync(t: str, in_sitemap: bool, site: Path | None = None) -> str:
+    items = expected_items(t, site)
     if items is None:
         return t
     found = False
@@ -145,13 +190,25 @@ def sync(t: str, in_sitemap: bool) -> str:
 
 
 def problems(t: str, in_sitemap: bool, site: Path) -> list[str]:
-    items = expected_items(t)
+    items = expected_items(t, site)
     lists = current_lists(t)
     out = []
     if len(lists) > 1:
         out.append(f"{len(lists)} BreadcrumbList blocks")
+    for m in LD.finditer(t):
+        if "BreadcrumbList" in m.group(2):
+            try:
+                json.loads(m.group(2))
+            except ValueError:
+                out.append("a JSON-LD block with a BreadcrumbList does not parse")
     if items is None:
         return out
+    trail = visible_trail(t) or []
+    block = CRUMBS.search(t)
+    if block and len(ANCHOR.findall(block.group(1))) != sum(1 for _, h in trail if h is not None):
+        out.append("visible breadcrumb links were not all read")
+    if any(h is None for _, h in trail[:-1]):
+        out.append("a breadcrumb before the last has no link")
     for it in items:
         path = urlsplit(it["item"]).path.strip("/")
         if path and not ((site / f"{path}.html").exists() or (site / path / "index.html").exists()):
@@ -191,7 +248,7 @@ def main(argv: list[str]) -> int:
         total += 1
         in_sitemap = (canonical(t) or "") in listed
         if not check:
-            new = sync(t, in_sitemap)
+            new = sync(t, in_sitemap, SITE)
             if new != t:
                 path.write_text(new, encoding="utf-8")
                 changed += 1
