@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BreadcrumbList schema built from the visible breadcrumb (build step, last).
+"""BreadcrumbList schema built from the visible breadcrumb (late build step).
 
 Google wants structured data to match what the page shows (AGENTS.md SEO
 contract, rule 7). Several builders write the visible trail (`<div
@@ -158,9 +158,11 @@ def current_lists(t: str) -> list[dict]:
     return [obj for _, data in ld_blocks(t) for obj in crumb_objects(data)]
 
 
-def dump(data) -> str:
+def dump(data, compact: bool = False) -> str:
     # "<" escaped so no name can close the <script> element it is written into.
-    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    # A block keeps the spacing it had: other steps read compact blocks with a regex.
+    seps = (",", ":") if compact else None
+    return json.dumps(data, ensure_ascii=False, separators=seps).replace("<", "\\u003c")
 
 
 def sync(t: str, in_sitemap: bool, site: Path | None = None) -> str:
@@ -177,7 +179,7 @@ def sync(t: str, in_sitemap: bool, site: Path | None = None) -> str:
         for obj in lists:
             obj["itemListElement"] = items
         pieces.append(t[last:m.start(2)])
-        pieces.append(dump(data))
+        pieces.append(dump(data, compact='": ' not in m.group(2)))
         last = m.end(2)
     if found:
         pieces.append(t[last:])
