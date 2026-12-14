@@ -31,7 +31,7 @@ A_LINK = re.compile(r'<a href="[^"]*aips-[^"]*"[^>]*>.*?</a>', re.S)
 LDJSON = re.compile(r'(<script[^>]+application/ld\+json[^>]*>)(.*?)(</script>)', re.S)
 SITEMAP_URL = re.compile(r"\s*<url>(?:(?!</url>).)*?aips-.*?</url>", re.S)
 # The /modes picker pointed at aips-* bundles; SaveOnSub bundles of similar intent.
-MODE_SWAP = {"aips-student-essentials": "bundle-starter", "aips-freelancer-bundle": "bundle-creator",
+MODE_SWAP = {"aips-student-essentials": "bundle-research", "aips-freelancer-bundle": "bundle-creator",
              "aips-university-pro": "bundle-research", "aips-business-package": "bundle-dev"}
 TEXT_SUFFIX = {".html", ".js", ".txt", ".xml", ".json", ".webmanifest"}
 

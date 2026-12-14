@@ -71,7 +71,7 @@ class ProductSeo(unittest.TestCase):
 
     def test_section_links_stay_in_page_locale(self):
         import re
-        for pid in ("netflix", "canva-pro", "bundle-dev", "cursor"):
+        for pid in ("netflix", "midjourney", "bundle-dev", "cursor"):
             for bn in (False, True):
                 sec = s.section_html(CATALOG[pid], CATALOG, COPY, bn)
                 for href in re.findall(r'href="([^"]+)"', sec):

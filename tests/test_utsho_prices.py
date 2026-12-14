@@ -30,8 +30,12 @@ class UtshoPrices(unittest.TestCase):
 
     def test_every_store_row_sells_at_exactly_the_approved_price(self):
         rows = 0
+        takedown = set(json.loads((ROOT / "ops" / "BRAND-TAKEDOWN-2026-12-14.json").read_text(encoding="utf-8"))["products"])
         for row in self.export["prices"]:
             for spec in row["store"]:
+                if spec["product"] in takedown:  # brand takedown 2026-12-14: never sold
+                    self.assertEqual(self.book[spec["product"]]["plans"], [], spec["product"])
+                    continue
                 plans = {p["plan_id"]: p for p in self.book[spec["product"]]["plans"]}
                 self.assertIn(spec["plan_id"], plans, f"{row['ref']} not sold on {spec['product']}")
                 self.assertEqual(plans[spec["plan_id"]]["bdt"], row["bdt"], row["ref"])

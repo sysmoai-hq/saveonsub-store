@@ -99,7 +99,6 @@
 - AIVA (AI Voice & Music): price on request — https://saveonsub.com/p/aiva.html
 - Akool (AI Video): price on request — https://saveonsub.com/p/akool.html
 - Alibaba Cloud Model Studio (AI Assistants): price on request — https://saveonsub.com/p/alibaba-cloud-model-studio.html
-- Amazon Q Developer (AI Code & Dev): price on request — https://saveonsub.com/p/amazon-q.html
 - Animoto (AI Video): price on request — https://saveonsub.com/p/animoto.html
 - AnswerThePublic (Workspace & Productivity): price on request — https://saveonsub.com/p/answerthepublic.html
 - AnySpeech (AI Voice & Music): price on request — https://saveonsub.com/p/anyspeech.html
@@ -148,7 +147,6 @@
 - Filmora AI (AI Video): price on request — https://saveonsub.com/p/filmora.html
 - Fireflies.ai (Workspace & Productivity): price on request — https://saveonsub.com/p/fireflies.html
 - Fliki (AI Video): price on request — https://saveonsub.com/p/fliki.html
-- Flowise AI (Workspace & Productivity): price on request — https://saveonsub.com/p/flowise.html
 - Fotor (AI Image & Design): price on request — https://saveonsub.com/p/fotor.html
 - Frase (Workspace & Productivity): price on request — https://saveonsub.com/p/frase.html
 - Genspark (AI Assistants): price on request — https://saveonsub.com/p/genspark.html

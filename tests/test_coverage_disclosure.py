@@ -48,7 +48,7 @@ class CoverageDisclosure(unittest.TestCase):
     def test_every_plan_listed_and_only_shared_rows_carry_provider_disclosure(self):
         cat = catalog()
         for d, marker in (("p", "not provided or endorsed by"), ("bn/p", "দেয় না বা অনুমোদন করে না")):
-            for pid in ("chatgpt-plus", "claude-pro", "canva-pro"):
+            for pid in ("chatgpt-plus", "claude-pro", "midjourney"):
                 t = (SITE / d / f"{pid}.html").read_text(encoding="utf-8")
                 blk = re.search(r'<section[^>]*' + re.escape(MARK) + r'.*?</section>', t, re.S).group(0)
                 for pl in cat[pid]["plans"]:

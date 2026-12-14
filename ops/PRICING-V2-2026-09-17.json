@@ -1552,13 +1552,6 @@
       "approved_on": "2026-12-14",
       "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
     },
-    "amazon-q": {
-      "mode": "inquiry",
-      "plans": [],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-12-14",
-      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
-    },
     "animoto": {
       "mode": "inquiry",
       "plans": [],
@@ -1889,13 +1882,6 @@
       "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
     },
     "fliki": {
-      "mode": "inquiry",
-      "plans": [],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-12-14",
-      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
-    },
-    "flowise": {
       "mode": "inquiry",
       "plans": [],
       "approved_by": "CEO Emon Hossain",
