@@ -56,7 +56,7 @@ class SearchRelevance(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.queries = [
-            q("ChatGPT Plus"), q("chatgtp"), q("midjorney"), q("canav"), q("chat gpt"),
+            q("ChatGPT Plus"), q("chatgtp"), q("midjorney"), q("perplexty"), q("chat gpt"),
             q("chobi"), q("gaan"), q("ভিডিও"), q("চ্যাটজিপিটি"), q("porashona"),
             q("zzzzqqqxx"), q("netflx"), q(""),
         ]
@@ -73,7 +73,7 @@ class SearchRelevance(unittest.TestCase):
     def test_typo_tolerance(self):
         self.assertTrue(any(i.startswith("chatgpt") for i in self.ids("chatgtp")), self.ids("chatgtp"))
         self.assertEqual(self.ids("midjorney")[0], "midjourney")  # product outranks the bundle containing it
-        self.assertTrue(any("canva" in i for i in self.ids("canav")), self.ids("canav"))
+        self.assertTrue(any("perplexity" in i for i in self.ids("perplexty")), self.ids("perplexty"))
 
     def test_compound_query(self):
         self.assertTrue(self.ids("chat gpt") and self.ids("chat gpt")[0].startswith("chatgpt"), self.ids("chat gpt"))
