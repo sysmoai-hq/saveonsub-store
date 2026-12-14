@@ -142,26 +142,6 @@
     "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল Netflix অ্যাপ দিয়ে সিনেমা ও সিরিজ দেখা যায়। সক্রিয় সাবস্ক্রিপশন দিয়ে লগইন করে ইন্টারনেটে স্ট্রিম করতে পারবেন। সাপোর্টেড ডিভাইস ও প্ল্যানে নির্দিষ্ট কিছু কনটেন্ট ডাউনলোড করে অফলাইনেও দেখা যায়, যা কনটেন্টের লাইসেন্সের ওপর নির্ভর করে।"
    ]
   ],
-  "youtube-premium": [
-   [
-    "What is YouTube Premium?",
-    "YouTube Premium is YouTube's paid membership. It lets you watch most videos without ads, download supported videos for offline viewing, and play videos in the background on mobile. It includes YouTube Music Premium. Creator-embedded promotions can still appear. Features may change over time.",
-    "YouTube Premium কী?",
-    "YouTube Premium হলো YouTube-এর একটি পেইড মেম্বারশিপ। এতে বেশিরভাগ ভিডিও বিজ্ঞাপন ছাড়া দেখা, সাপোর্টেড ভিডিও ডাউনলোড করে অফলাইনে দেখা এবং মোবাইলে ব্যাকগ্রাউন্ডে ভিডিও চালানো যায়। এর সঙ্গে YouTube Music Premium-ও থাকে। তবে ভিডিওর ভেতরে ক্রিয়েটরের নিজস্ব প্রচারণা থাকতে পারে। সময় অনুযায়ী ফিচার পরিবর্তিত হতে পারে।"
-   ],
-   [
-    "What is the difference between YouTube Free and YouTube Premium?",
-    "Free YouTube lets you watch, search, subscribe and make playlists, generally with ads. Premium adds ad-free viewing for most videos, offline downloads of supported content, background play on mobile, and YouTube Music Premium. Some features vary by device, region, and content.",
-    "YouTube Free এবং YouTube Premium-এর মধ্যে পার্থক্য কী?",
-    "ফ্রি YouTube-এ ভিডিও দেখা, খোঁজা, চ্যানেল সাবস্ক্রাইব ও প্লেলিস্ট তৈরি করা যায়, তবে সাধারণত বিজ্ঞাপন আসে। Premium-এ বেশিরভাগ ভিডিও বিজ্ঞাপন ছাড়া দেখা, সাপোর্টেড ভিডিও অফলাইনে ডাউনলোড, মোবাইলে Background Play এবং YouTube Music Premium পাওয়া যায়। ডিভাইস, দেশ ও কনটেন্ট অনুযায়ী কিছু পার্থক্য থাকতে পারে।"
-   ],
-   [
-    "Can I use YouTube Premium on an Android phone or iPhone?",
-    "Yes. YouTube Premium works in the official YouTube app on supported Android phones and iPhones. Sign in with the Google Account that has the membership to watch ad-free, download supported videos, and use background play. Music Premium benefits are in the YouTube Music app.",
-    "Android ফোন বা iPhone-এ কি YouTube Premium ব্যবহার করা যায়?",
-    "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল YouTube অ্যাপে YouTube Premium ব্যবহার করা যায়। যে Google অ্যাকাউন্টে মেম্বারশিপ আছে সেটিতে লগইন করলে বিজ্ঞাপন ছাড়া দেখা, সাপোর্টেড ভিডিও ডাউনলোড এবং Background Play ব্যবহার করা যায়। Music Premium-এর সুবিধা YouTube Music অ্যাপে পাওয়া যায়।"
-   ]
-  ],
   "capcut-pro": [
    [
     "What is CapCut Pro?",
@@ -230,26 +210,6 @@
     "Start with Pro for regular writing, study and coding. Anthropic says Max gives five times the Pro plan's usage every five hours and every week, so it suits people who often reach the Pro limits (checked 24 Nov 2026).",
     "Claude Pro নাকি Claude Max, কোনটা নেব?",
     "নিয়মিত লেখা, পড়াশোনা ও কোডিংয়ের জন্য Pro দিয়ে শুরু করুন। Anthropic-এর তথ্য অনুযায়ী Max-এ প্রতি পাঁচ ঘণ্টা ও প্রতি সপ্তাহে Pro-র পাঁচ গুণ ব্যবহার মেলে; যারা প্রায়ই Pro-র সীমায় পৌঁছান তাদের জন্য এটি মানানসই (২৪ নভেম্বর ২০২৬-এ দেখা)।"
-   ]
-  ],
-  "spotify": [
-   [
-    "What is Spotify Premium?",
-    "Spotify Premium is Spotify's paid plan. It lets you listen to music without ad interruptions, download songs, albums and playlists for offline listening, play songs in any order, and choose higher audio quality. Features vary by device, region and plan.",
-    "Spotify Premium কী?",
-    "Spotify Premium হলো Spotify-এর পেইড প্ল্যান। এতে বিজ্ঞাপনের বাধা ছাড়া গান শোনা, গান-অ্যালবাম-প্লেলিস্ট ডাউনলোড করে অফলাইনে শোনা, পছন্দমতো গান চালানো এবং উন্নত অডিও কোয়ালিটির সুবিধা পাওয়া যায়। ডিভাইস, দেশ ও প্ল্যান অনুযায়ী ফিচার আলাদা হতে পারে।"
-   ],
-   [
-    "What is the difference between Spotify Free and Spotify Premium?",
-    "Spotify Free lets you stream music, create playlists and listen to podcasts, generally with ads and some playback limits. Premium adds ad-free music, offline downloads, full playback control and higher audio quality. Some podcasts may still include ads.",
-    "Spotify Free এবং Spotify Premium-এর মধ্যে পার্থক্য কী?",
-    "Spotify Free দিয়ে গান শোনা, প্লেলিস্ট তৈরি ও পডকাস্ট শোনা যায়, তবে সাধারণত বিজ্ঞাপন আসে এবং গান চালানোয় কিছু সীমা থাকে। Premium-এ বিজ্ঞাপনমুক্ত মিউজিক, অফলাইন ডাউনলোড, পুরো প্লেব্যাক নিয়ন্ত্রণ ও উন্নত অডিও কোয়ালিটি পাওয়া যায়। কিছু পডকাস্টে তবুও বিজ্ঞাপন থাকতে পারে।"
-   ],
-   [
-    "Can I use Spotify Premium on an Android phone or iPhone?",
-    "Yes. Spotify Premium works in the official Spotify app on supported Android phones and iPhones. Sign in with the Premium account to stream, make playlists and download music for offline listening; downloads play inside the app and need an active subscription.",
-    "Android ফোন বা iPhone-এ কি Spotify Premium ব্যবহার করা যায়?",
-    "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল Spotify অ্যাপে Spotify Premium ব্যবহার করা যায়। Premium অ্যাকাউন্টে লগইন করে গান শোনা, প্লেলিস্ট তৈরি ও অফলাইনে শোনার জন্য ডাউনলোড করা যায়; ডাউনলোড করা গান অ্যাপের ভেতরেই চলে এবং সক্রিয় সাবস্ক্রিপশন লাগে।"
    ]
   ],
   "quillbot": [

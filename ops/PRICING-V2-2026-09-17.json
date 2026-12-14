@@ -9,7 +9,7 @@
     "authority": "Founder & CEO Md. Emon Hossain — written approval \"APPROVED ALL\" (2026-11-01 23:14 UTC / 2026-11-02 05:14 Asia/Dhaka, Claude project thread message cmsg_01TSmi8NsZ1znxuFP4UZMMwK9b46czYDvYWbkipfv5SvGu) of the itemized 67-product / 133-plan BDT price list sent to him in the same thread.",
     "rule": "Only plans listed in approved_products with mode=fixed may be published. Every other product stays Price on Request. Prices must match this file exactly; shared plans must be labelled as shared access.",
     "supersedes": "EXEC-010 HOLD (D1 google-ai-pro, D2 chatgpt-plus) for the approved plans only, by the same founder.",
-    "approved_sku_count": 132,
+    "approved_sku_count": 120,
     "excluded": "aips-* products (other business unit) remain Price on Request."
   },
   "positioning": {
@@ -953,48 +953,6 @@
       "approved_by": "CEO Emon Hossain",
       "approved_on": "2026-11-02"
     },
-    "spotify": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "family-slot-your-account-1-month",
-          "label": "Family slot (your account)",
-          "bdt": 129,
-          "duration": "1 month",
-          "access_type": "shared"
-        },
-        {
-          "plan_id": "official-bd-individual-guide-1-month",
-          "label": "Official BD Individual (guide)",
-          "bdt": 219,
-          "duration": "1 month",
-          "access_type": "official"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
-    "youtube-premium": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "family-slot-your-gmail-1-month",
-          "label": "Family slot (your Gmail)",
-          "bdt": 149,
-          "duration": "1 month",
-          "access_type": "shared"
-        },
-        {
-          "plan_id": "official-bd-individual-guide-1-month",
-          "label": "Official BD Individual (guide)",
-          "bdt": 239,
-          "duration": "1 month",
-          "access_type": "official"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
     "prime-video": {
       "mode": "fixed",
       "plans": [
@@ -1011,27 +969,6 @@
           "bdt": 899,
           "duration": "1 month",
           "access_type": "personal"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
-    "hoichoi": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "starter-shared-budget-1-month",
-          "label": "Starter Shared (budget)",
-          "bdt": 299,
-          "duration": "1 month",
-          "access_type": "shared"
-        },
-        {
-          "plan_id": "official-yearly-guide-gift-1-year",
-          "label": "Official Yearly (guide/gift)",
-          "bdt": 599,
-          "duration": "1 year",
-          "access_type": "official"
         }
       ],
       "approved_by": "CEO Emon Hossain",
@@ -1289,48 +1226,6 @@
       "approved_by": "CEO Emon Hossain",
       "approved_on": "2026-11-02"
     },
-    "chorki": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "yearly-official-year",
-          "label": "Yearly (official)",
-          "bdt": 599,
-          "duration": "year",
-          "access_type": "personal"
-        },
-        {
-          "plan_id": "monthly-activation-month",
-          "label": "Monthly activation",
-          "bdt": 99,
-          "duration": "month",
-          "access_type": "personal"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
-    "bongo-bd": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "monthly-premium-month",
-          "label": "Monthly Premium",
-          "bdt": 149,
-          "duration": "month",
-          "access_type": "personal"
-        },
-        {
-          "plan_id": "yearly-premium-year",
-          "label": "Yearly Premium",
-          "bdt": 999,
-          "duration": "year",
-          "access_type": "personal"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
     "truecaller-premium": {
       "mode": "fixed",
       "plans": [
@@ -1409,27 +1304,6 @@
           "label": "Gold Monthly",
           "bdt": 690,
           "duration": "month",
-          "access_type": "personal"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
-    "pandapro": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "monthly-month",
-          "label": "Monthly",
-          "bdt": 299,
-          "duration": "month",
-          "access_type": "personal"
-        },
-        {
-          "plan_id": "6-months-6months",
-          "label": "6 Months",
-          "bdt": 1299,
-          "duration": "6months",
           "access_type": "personal"
         }
       ],

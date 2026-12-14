@@ -6,6 +6,7 @@
   "products": ["grammarly", "canva-pro", "bundle-starter"],
   "guides": ["canva-free-naki-pro-bangladesh-bangla-guide"],
   "directory_tools": ["grammarly", "canva"],
+  "brand_pattern": "grammarly|canva(?!s)|ক্যানভা|গ্রামারলি",
   "redirect_to": {"en": "/all", "bn": "/bn/all"},
   "note": "brand_takedown.py enforces this manifest in every build: the products are dropped from the build catalog before any page is generated, their pages, cards, links, structured data, sitemap and llms.txt entries are removed from _site, the /ai-tools directory keeps factual tool entries but no SaveOnSub price or order button, and the old URLs answer 301 via _redirects (Cloudflare Pages _redirects cannot return 410). The pricebook and the UTSHO export are not edited here; UTSHO should retire rows 1.17, 1.20 and 3.4 at the source."
 }

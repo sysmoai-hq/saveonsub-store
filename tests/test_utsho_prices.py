@@ -30,7 +30,8 @@ class UtshoPrices(unittest.TestCase):
 
     def test_every_store_row_sells_at_exactly_the_approved_price(self):
         rows = 0
-        takedown = set(json.loads((ROOT / "ops" / "BRAND-TAKEDOWN-2026-12-14.json").read_text(encoding="utf-8"))["products"])
+        takedown = {pid for f in (ROOT / "ops").glob("BRAND-TAKEDOWN-*.json")
+                    for pid in json.loads(f.read_text(encoding="utf-8"))["products"]}
         for row in self.export["prices"]:
             for spec in row["store"]:
                 if spec["product"] in takedown:  # brand takedown 2026-12-14: never sold
@@ -54,7 +55,12 @@ class UtshoPrices(unittest.TestCase):
             self.assertFalse(set(ids) & sold, pid)
 
     def test_removed_listings_are_not_sold(self):
+        takedown = {pid for f in (ROOT / "ops").glob("BRAND-TAKEDOWN-*.json")
+                    for pid in json.loads(f.read_text(encoding="utf-8"))["products"]}
         for item in self.export["remove_products"]:
+            if item["product"] in takedown:  # delisted 2026-12-14: no pricebook entry at all
+                self.assertNotIn(item["product"], self.book)
+                continue
             rule = self.book[item["product"]]
             self.assertEqual(rule["plans"], [])
             self.assertEqual(rule["mode"], "inquiry")

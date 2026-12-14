@@ -153,15 +153,14 @@ function resolve(a){
     if(a.budget==="low"){pick="github-copilot"; alt="windsurf"; why="Copilot Personal on YOUR own GitHub. Students get it FREE via Student Pack.";}
     else {pick="bundle-dev"; alt="cursor"; why="Cursor agent-mode + Copilot autocomplete — a common dev pairing.";}
   } else { // fun
-    if(a.budget==="low"){pick="spotify"; alt="youtube-premium"; why="Spotify Premium is sold officially in Bangladesh (Individual ৳219/month, verified 2026-10-23).";}
-    else {pick="netflix"; alt="prime-video"; why="Netflix — confirm the access method and current price in writing before paying.";}
+    pick="netflix"; alt="prime-video"; why="Netflix — confirm the access method and current price in writing before paying.";
   }
   // risk override: own-account → force personal-capable pick
   if(a.risk==="own"){
     const p=byId(pick);
     const hasPersonal=p&&p.plans.some(pl=>pl.type==="personal"||pl.type==="official");
     if(!hasPersonal){
-      const map={"bundle-research":"claude-pro","bundle-creator":"midjourney","bundle-video":"invideo","bundle-starter":"chatgpt-plus","bundle-dev":"github-copilot","spotify":"spotify"};
+      const map={"bundle-research":"claude-pro","bundle-creator":"midjourney","bundle-video":"invideo","bundle-starter":"chatgpt-plus","bundle-dev":"github-copilot"};
       pick=map[pick]||pick;
       why+=" You chose own-account-only — ask support to confirm a customer-specific access method in writing.";
     } else { why+=" Prefer a customer-specific access method to avoid sharing risk."; }
