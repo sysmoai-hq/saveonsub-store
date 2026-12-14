@@ -122,26 +122,6 @@
     "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল Gemini অ্যাপ ব্যবহার করে Google AI Pro-এর উপলব্ধ সুবিধাগুলো ব্যবহার করা যায়। যে যোগ্য Google অ্যাকাউন্টে সাবস্ক্রিপশন রয়েছে, সেই অ্যাকাউন্টে লগইন করতে হবে। চাইলে মোবাইলের সাপোর্টেড ব্রাউজার থেকে gemini.google.com ওয়েবসাইটেও Gemini ব্যবহার করা যায়। ডিভাইস, ভাষা, দেশ ও অ্যাকাউন্টের যোগ্যতা অনুযায়ী কিছু ফিচারের পার্থক্য থাকতে পারে।"
    ]
   ],
-  "canva-pro": [
-   [
-    "What is Canva Pro?",
-    "Canva Pro is a paid subscription plan for Canva, an online visual design platform. It provides premium templates, stock photos, graphics, videos, and extra design tools such as Brand Kit, background removal, and design resizing. It can be used for presentations, social media graphics, posters, and marketing materials. Available features may change over time.",
-    "Canva Pro কী?",
-    "Canva Pro হলো অনলাইন ডিজাইন প্ল্যাটফর্ম Canva-এর একটি পেইড সাবস্ক্রিপশন প্ল্যান। এতে প্রিমিয়াম টেমপ্লেট, স্টক ছবি, গ্রাফিক্স, ভিডিও এবং Brand Kit, ব্যাকগ্রাউন্ড রিমুভার ও ডিজাইনের সাইজ পরিবর্তনের মতো অতিরিক্ত টুল পাওয়া যায়। প্রেজেন্টেশন, সোশ্যাল মিডিয়া পোস্ট, পোস্টার ও মার্কেটিং ম্যাটেরিয়াল তৈরিতে এটি ব্যবহার করা যায়। সময়ের সঙ্গে ফিচার পরিবর্তিত হতে পারে।"
-   ],
-   [
-    "What is the difference between Canva Free and Canva Pro?",
-    "Canva Free provides essential design tools, templates, and a selection of free photos and graphics. Canva Pro adds a larger library of premium templates and assets, plus tools such as Brand Kit, background removal, and design resizing. Both versions let you create and edit designs. Exact features depend on Canva's current plan terms.",
-    "Canva Free এবং Canva Pro-এর মধ্যে পার্থক্য কী?",
-    "Canva Free-তে সাধারণ ডিজাইন টুল, টেমপ্লেট এবং কিছু ফ্রি ছবি ও গ্রাফিক্স ব্যবহার করা যায়। Canva Pro-তে আরও বেশি প্রিমিয়াম টেমপ্লেট ও অ্যাসেট এবং Brand Kit, ব্যাকগ্রাউন্ড সরানো ও ডিজাইনের সাইজ পরিবর্তনের মতো ফিচার পাওয়া যায়। দুটি ভার্সনেই ডিজাইন তৈরি ও এডিট করা যায়। নির্দিষ্ট ফিচার Canva-এর বর্তমান প্ল্যান অনুযায়ী পরিবর্তিত হতে পারে।"
-   ],
-   [
-    "Can I use Canva Pro on an Android phone or iPhone?",
-    "Yes. Canva Pro works on supported Android phones and iPhones through the official Canva app. Sign in with the Canva account that has the Pro subscription. Canva also works in supported browsers. Some editing tools may differ between mobile and desktop.",
-    "Android ফোন বা iPhone-এ কি Canva Pro ব্যবহার করা যায়?",
-    "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল Canva অ্যাপ দিয়ে Canva Pro ব্যবহার করা যায়। যে Canva অ্যাকাউন্টে Pro সাবস্ক্রিপশন রয়েছে, সেই অ্যাকাউন্টে লগইন করলে Pro ফিচারগুলো পাওয়া যাবে। সাপোর্টেড ব্রাউজার দিয়েও Canva ব্যবহার করা যায়। তবে কিছু এডিটিং টুল মোবাইল ও কম্পিউটারে আলাদা হতে পারে।"
-   ]
-  ],
   "netflix": [
    [
     "What is Netflix?",
@@ -250,26 +230,6 @@
     "Start with Pro for regular writing, study and coding. Anthropic says Max gives five times the Pro plan's usage every five hours and every week, so it suits people who often reach the Pro limits (checked 24 Nov 2026).",
     "Claude Pro নাকি Claude Max, কোনটা নেব?",
     "নিয়মিত লেখা, পড়াশোনা ও কোডিংয়ের জন্য Pro দিয়ে শুরু করুন। Anthropic-এর তথ্য অনুযায়ী Max-এ প্রতি পাঁচ ঘণ্টা ও প্রতি সপ্তাহে Pro-র পাঁচ গুণ ব্যবহার মেলে; যারা প্রায়ই Pro-র সীমায় পৌঁছান তাদের জন্য এটি মানানসই (২৪ নভেম্বর ২০২৬-এ দেখা)।"
-   ]
-  ],
-  "grammarly": [
-   [
-    "What is Grammarly Premium?",
-    "Grammarly Premium is a paid writing assistance plan from Grammarly. It helps improve English grammar, spelling, punctuation, clarity and style, with sentence rewrite suggestions, tone adjustments and plagiarism detection. It helps with emails, essays, reports, CVs and professional documents. Features vary by plan and may change over time.",
-    "Grammarly Premium কী?",
-    "Grammarly Premium হলো ইংরেজি লেখার মান উন্নত করার জন্য Grammarly-এর একটি পেইড প্ল্যান। এটি গ্রামার, বানান, যতিচিহ্ন, বাক্যের স্পষ্টতা ও লেখার স্টাইল উন্নত করে; বাক্য নতুনভাবে লেখার সাজেশন, টোন পরিবর্তনের পরামর্শ এবং প্লেজিয়ারিজম চেকের সুবিধা আছে। ইমেইল, প্রবন্ধ, রিপোর্ট, সিভি ও প্রফেশনাল ডকুমেন্টে এটি কাজে লাগে। প্ল্যান অনুযায়ী ফিচার পরিবর্তিত হতে পারে।"
-   ],
-   [
-    "What is the difference between Grammarly Free and Grammarly Premium?",
-    "Grammarly Free covers essential grammar, spelling, punctuation and basic tone feedback. Premium adds full-sentence rewrites, advanced clarity and tone suggestions, and plagiarism detection. Features and limits depend on Grammarly's current subscription terms.",
-    "Grammarly Free এবং Grammarly Premium-এর মধ্যে পার্থক্য কী?",
-    "Grammarly Free-তে গ্রামার, বানান, যতিচিহ্ন ও টোনের সাধারণ সাজেশন পাওয়া যায়। Premium-এ পুরো বাক্য নতুনভাবে লেখার পরামর্শ, উন্নত স্পষ্টতা ও টোন সাজেশন এবং প্লেজিয়ারিজম চেক যোগ হয়। ফিচার ও সীমা Grammarly-এর বর্তমান নিয়ম অনুযায়ী বদলাতে পারে।"
-   ],
-   [
-    "Can I use Grammarly Premium on an Android phone or iPhone?",
-    "Yes. Grammarly has official apps for supported Android phones and iPhones. Sign in with your Grammarly account to get writing suggestions while you type in supported apps. Some advanced features differ between mobile, desktop and web.",
-    "Android ফোন বা iPhone-এ কি Grammarly Premium ব্যবহার করা যায়?",
-    "হ্যাঁ। Android ফোন ও iPhone-এর জন্য Grammarly-এর অফিসিয়াল অ্যাপ আছে। Premium অ্যাকাউন্টে লগইন করলে সাপোর্টেড অ্যাপে ইংরেজি লেখার সময় গ্রামার, বানান ও বাক্যের সাজেশন পাওয়া যায়। মোবাইল, কম্পিউটার ও ওয়েবে কিছু উন্নত ফিচার আলাদা হতে পারে।"
    ]
   ],
   "spotify": [
