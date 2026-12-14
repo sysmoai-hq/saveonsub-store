@@ -2981,7 +2981,7 @@
           "a": "Creator tier includes instant voice cloning — clone YOUR voice for scalable content."
         },
         {
-          "q": "Can I upload AI-generated songs to Spotify/YouTube and monetize?",
+          "q": "Can I upload AI-generated songs to streaming platforms and YouTube and monetize?",
           "a": "Suno and Udio allow commercial use on paid plans, including monetization on YouTube and streaming platforms. However, copyright registration for AI-generated music is still evolving legally. Thousands of creators already monetize AI music — just be transparent about the AI origin."
         },
         {
@@ -3119,7 +3119,7 @@
           "a": "Pro = 500 songs/month worth of credits, shared across the seat pool."
         },
         {
-          "q": "Can I upload AI-generated songs to Spotify/YouTube and monetize?",
+          "q": "Can I upload AI-generated songs to streaming platforms and YouTube and monetize?",
           "a": "Suno and Udio allow commercial use on paid plans, including monetization on YouTube and streaming platforms. However, copyright registration for AI-generated music is still evolving legally. Thousands of creators already monetize AI music — just be transparent about the AI origin."
         },
         {
@@ -3246,7 +3246,7 @@
           "a": "Paid tiers include commercial rights — check per-track licensing in-app."
         },
         {
-          "q": "Can I upload AI-generated songs to Spotify/YouTube and monetize?",
+          "q": "Can I upload AI-generated songs to streaming platforms and YouTube and monetize?",
           "a": "Suno and Udio allow commercial use on paid plans, including monetization on YouTube and streaming platforms. However, copyright registration for AI-generated music is still evolving legally. Thousands of creators already monetize AI music — just be transparent about the AI origin."
         },
         {
@@ -3373,7 +3373,7 @@
           "a": "Primarily English — for Bangla meetings ask us about alternatives."
         },
         {
-          "q": "Can I upload AI-generated songs to Spotify/YouTube and monetize?",
+          "q": "Can I upload AI-generated songs to streaming platforms and YouTube and monetize?",
           "a": "Suno and Udio allow commercial use on paid plans, including monetization on YouTube and streaming platforms. However, copyright registration for AI-generated music is still evolving legally. Thousands of creators already monetize AI music — just be transparent about the AI origin."
         },
         {
@@ -5026,271 +5026,6 @@
       "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact provider tier, access method and availability with SaveOnSub support; no fixed price is published."
     },
     {
-      "id": "spotify",
-      "name": "Spotify Premium",
-      "category": "Entertainment",
-      "icon": "🎧",
-      "official_usd": 2,
-      "official_url": "https://www.spotify.com/bd-en/premium/",
-      "price_source": "verified-jul26",
-      "plans": [],
-      "keywords": [
-        "spotify premium price in bangladesh",
-        "spotify premium bangladesh",
-        "spotify premium bd price",
-        "spotify premium price bd",
-        "buy spotify premium in bangladesh with bkash",
-        "spotify premium subscription price in bangladesh 2026"
-      ],
-      "faq": [
-        {
-          "q": "Why buy from you at ৳129?",
-          "a": "We place YOUR existing account into a Premium Family — you keep playlists, pay less than official ৳219. Honest option: official Individual works fine too."
-        },
-        {
-          "q": "Student?",
-          "a": "Official BD student price is ৳109 — if you have .edu, take that instead. We'll tell you."
-        },
-        {
-          "q": "Can I watch Netflix US library from Bangladesh?",
-          "a": "By default, Netflix shows the BD library which is smaller than US. With a VPN (NordVPN or Surfshark, from ৳249), you can access the US catalog — it's a common combination. We sell both Netflix seats and VPNs; ask on WhatsApp for the setup guide."
-        },
-        {
-          "q": "What's the best entertainment stack for ৳500/month in BD?",
-          "a": "Netflix private profile ৳349 + Spotify family slot ৳129 = ৳478/month for premium streaming and ad-free music. Or YouTube Premium family slot ৳149 which includes YouTube Music — skip Spotify if you mainly use YouTube. The full entertainment guide is on our blog."
-        },
-        {
-          "q": "Is the Spotify family slot different from individual?",
-          "a": "A family slot is YOUR OWN separate Spotify account with YOUR playlists, library, and algorithm — just paid as part of a family plan. Individual is the official ৳219 plan on your own card. We recommend official for zero risk; family slot saves ৳90/month."
-        }
-      ],
-      "bundles": [],
-      "status": "live",
-      "bestseller_rank": 0,
-      "market": {
-        "low": 99,
-        "high": 219,
-        "who": "Slots ৳99–199 around FB/shops · official BD ৳219 (zero-risk option)",
-        "src": "web survey Jul 2026",
-        "surveyed": true
-      },
-      "seo": {
-        "primary": "spotify premium price in bangladesh",
-        "short_tail": [
-          "spotify premium price in bangladesh",
-          "spotify premium bangladesh",
-          "spotify premium bd price",
-          "spotify premium price bd",
-          "buy spotify premium bangladesh",
-          "spotify premium bkash",
-          "spotify premium subscription bangladesh",
-          "spotify premium bd",
-          "spotify premium bangladesh price",
-          "spotify premium nagad"
-        ],
-        "long_tail": [
-          "buy spotify premium in bangladesh with bkash",
-          "spotify premium subscription price in bangladesh 2026",
-          "cheap spotify premium subscription bangladesh",
-          "spotify premium shared account bangladesh",
-          "how to buy spotify premium in bangladesh",
-          "spotify premium price in taka",
-          "spotify premium bangladesh reseller",
-          "is spotify premium available in bangladesh",
-          "spotify premium personal account bangladesh",
-          "spotify premium bkash nagad rocket",
-          "spotify premium without credit card bangladesh",
-          "spotify premium bd subscription bkash"
-        ],
-        "informational": [
-          "is spotify premium worth it bangladesh",
-          "spotify premium vs free tier",
-          "spotify premium review bangladesh",
-          "how much is spotify premium in bangladesh"
-        ],
-        "bangla": [],
-        "transliteration": [
-          "spotify premium dam koto",
-          "spotify premium kivabe kinbo",
-          "spotify premium bd taka"
-        ],
-        "all": [
-          "spotify premium price in bangladesh",
-          "spotify premium bangladesh",
-          "spotify premium bd price",
-          "spotify premium price bd",
-          "buy spotify premium bangladesh",
-          "spotify premium bkash",
-          "spotify premium subscription bangladesh",
-          "spotify premium bd",
-          "spotify premium bangladesh price",
-          "spotify premium nagad",
-          "buy spotify premium in bangladesh with bkash",
-          "spotify premium subscription price in bangladesh 2026",
-          "cheap spotify premium subscription bangladesh",
-          "spotify premium shared account bangladesh",
-          "how to buy spotify premium in bangladesh",
-          "spotify premium price in taka",
-          "spotify premium bangladesh reseller",
-          "is spotify premium available in bangladesh",
-          "spotify premium personal account bangladesh",
-          "spotify premium bkash nagad rocket",
-          "spotify premium without credit card bangladesh",
-          "spotify premium bd subscription bkash",
-          "is spotify premium worth it bangladesh",
-          "spotify premium vs free tier",
-          "spotify premium review bangladesh",
-          "how much is spotify premium in bangladesh",
-          "spotify premium dam koto",
-          "spotify premium kivabe kinbo",
-          "spotify premium bd taka"
-        ]
-      },
-      "pricing_status": "price-review-required",
-      "pricing_revision": "pricing-v2-2026-09-17",
-      "request_price": true,
-      "commercial_hold": "EXEC-010",
-      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact provider tier, access method and availability with SaveOnSub support; no fixed price is published."
-    },
-    {
-      "id": "youtube-premium",
-      "name": "YouTube Premium",
-      "category": "Entertainment",
-      "icon": "▶️",
-      "official_usd": 2.2,
-      "official_url": "https://www.youtube.com/premium",
-      "price_source": "verified-jul26",
-      "plans": [],
-      "keywords": [
-        "youtube premium price in bangladesh",
-        "youtube premium bangladesh",
-        "youtube premium bd price",
-        "youtube premium price bd",
-        "buy youtube premium in bangladesh with bkash",
-        "youtube premium subscription price in bangladesh 2026"
-      ],
-      "faq": [
-        {
-          "q": "What's the official YouTube Premium price in Bangladesh?",
-          "a": "৳239/month individual (verified), Family ৳359 for 5 members at the same household address, YouTube Music alone ৳199. Our family slot at ৳149 sits between the ৳99 market slots and official — with warranty."
-        },
-        {
-          "q": "Is a family slot allowed?",
-          "a": "Google requires same-household; enforcement is light but real. ৳149 slot vs ৳239 official — both honest options, you choose informed."
-        },
-        {
-          "q": "Can I watch Netflix US library from Bangladesh?",
-          "a": "By default, Netflix shows the BD library which is smaller than US. With a VPN (NordVPN or Surfshark, from ৳249), you can access the US catalog — it's a common combination. We sell both Netflix seats and VPNs; ask on WhatsApp for the setup guide."
-        },
-        {
-          "q": "What's the best entertainment stack for ৳500/month in BD?",
-          "a": "Netflix private profile ৳349 + Spotify family slot ৳129 = ৳478/month for premium streaming and ad-free music. Or YouTube Premium family slot ৳149 which includes YouTube Music — skip Spotify if you mainly use YouTube. The full entertainment guide is on our blog."
-        },
-        {
-          "q": "Does YouTube Premium include YouTube Music?",
-          "a": "Yes — Premium includes ad-free YouTube + YouTube Music. If you already pay for both separately, switch to Premium and cancel your music subscription. One ৳149 slot replaces two payments."
-        }
-      ],
-      "bundles": [],
-      "status": "live",
-      "bestseller_rank": 0,
-      "market": {
-        "low": 99,
-        "high": 239,
-        "who": "Slots ৳99 (Tech-Haat) — verify device rules · Official BD ৳239/mo, Family ৳359 (5 members, same household), Music-only ৳199 — confirmed via Daily Star launch coverage",
-        "src": "web survey + Daily Star, Jul 2026",
-        "surveyed": true
-      },
-      "seo": {
-        "primary": "youtube premium price in bangladesh",
-        "short_tail": [
-          "youtube premium price in bangladesh",
-          "youtube premium bangladesh",
-          "youtube premium bd price",
-          "youtube premium price bd",
-          "buy youtube premium bangladesh",
-          "youtube premium bkash",
-          "youtube premium subscription bangladesh",
-          "youtube premium bd",
-          "youtube premium bangladesh price",
-          "youtube premium nagad"
-        ],
-        "long_tail": [
-          "buy youtube premium in bangladesh with bkash",
-          "youtube premium subscription price in bangladesh 2026",
-          "cheap youtube premium subscription bangladesh",
-          "youtube premium shared account bangladesh",
-          "how to buy youtube premium in bangladesh",
-          "youtube premium price in taka",
-          "youtube premium bangladesh reseller",
-          "is youtube premium available in bangladesh",
-          "youtube premium personal account bangladesh",
-          "youtube premium bkash nagad rocket",
-          "youtube premium without credit card bangladesh",
-          "youtube premium bd subscription bkash"
-        ],
-        "informational": [
-          "is youtube premium worth it bangladesh",
-          "youtube premium vs free tier",
-          "youtube premium review bangladesh",
-          "how much is youtube premium in bangladesh"
-        ],
-        "bangla": [
-          "ইউটিউব প্রিমিয়াম দাম বাংলাদেশ",
-          "ইউটিউব প্রিমিয়াম প্রাইস",
-          "ইউটিউব প্রিমিয়াম বিকাশ",
-          "ইউটিউব প্রিমিয়াম সাবস্ক্রিপশন",
-          "ইউটিউব প্রিমিয়াম কিভাবে কিনবো"
-        ],
-        "transliteration": [
-          "youtube premium dam koto",
-          "youtube premium kivabe kinbo",
-          "youtube premium bd taka"
-        ],
-        "all": [
-          "youtube premium price in bangladesh",
-          "youtube premium bangladesh",
-          "youtube premium bd price",
-          "youtube premium price bd",
-          "buy youtube premium bangladesh",
-          "youtube premium bkash",
-          "youtube premium subscription bangladesh",
-          "youtube premium bd",
-          "youtube premium bangladesh price",
-          "youtube premium nagad",
-          "buy youtube premium in bangladesh with bkash",
-          "youtube premium subscription price in bangladesh 2026",
-          "cheap youtube premium subscription bangladesh",
-          "youtube premium shared account bangladesh",
-          "how to buy youtube premium in bangladesh",
-          "youtube premium price in taka",
-          "youtube premium bangladesh reseller",
-          "is youtube premium available in bangladesh",
-          "youtube premium personal account bangladesh",
-          "youtube premium bkash nagad rocket",
-          "youtube premium without credit card bangladesh",
-          "youtube premium bd subscription bkash",
-          "is youtube premium worth it bangladesh",
-          "youtube premium vs free tier",
-          "youtube premium review bangladesh",
-          "how much is youtube premium in bangladesh",
-          "ইউটিউব প্রিমিয়াম দাম বাংলাদেশ",
-          "ইউটিউব প্রিমিয়াম প্রাইস",
-          "ইউটিউব প্রিমিয়াম বিকাশ",
-          "ইউটিউব প্রিমিয়াম সাবস্ক্রিপশন",
-          "ইউটিউব প্রিমিয়াম কিভাবে কিনবো",
-          "youtube premium dam koto",
-          "youtube premium kivabe kinbo",
-          "youtube premium bd taka"
-        ]
-      },
-      "pricing_status": "price-review-required",
-      "pricing_revision": "pricing-v2-2026-09-17",
-      "request_price": true,
-      "commercial_hold": "EXEC-010",
-      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact provider tier, access method and availability with SaveOnSub support; no fixed price is published."
-    },
-    {
       "id": "prime-video",
       "name": "Prime Video",
       "category": "Entertainment",
@@ -5420,144 +5155,6 @@
           "prime video dam koto",
           "prime video kivabe kinbo",
           "prime video bd taka"
-        ]
-      },
-      "pricing_status": "price-review-required",
-      "pricing_revision": "pricing-v2-2026-09-17",
-      "request_price": true,
-      "commercial_hold": "EXEC-010",
-      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact provider tier, access method and availability with SaveOnSub support; no fixed price is published."
-    },
-    {
-      "id": "hoichoi",
-      "name": "Hoichoi",
-      "category": "Entertainment",
-      "icon": "🎭",
-      "official_usd": 5.45,
-      "official_url": "https://www.hoichoi.tv",
-      "price_source": "verified-jul26",
-      "plans": [],
-      "keywords": [
-        "hoichoi price in bangladesh",
-        "hoichoi bangladesh",
-        "hoichoi bd price",
-        "hoichoi price bd",
-        "buy hoichoi in bangladesh with bkash",
-        "hoichoi subscription price in bangladesh 2026"
-      ],
-      "faq": [
-        {
-          "q": "Why via you?",
-          "a": "Same official ৳599/yr — we activate with bKash for people without cards, zero markup on gift activations."
-        },
-        {
-          "q": "Screens?",
-          "a": "Official plan supports 2 devices simultaneously."
-        },
-        {
-          "q": "Can I watch Netflix US library from Bangladesh?",
-          "a": "By default, Netflix shows the BD library which is smaller than US. With a VPN (NordVPN or Surfshark, from ৳249), you can access the US catalog — it's a common combination. We sell both Netflix seats and VPNs; ask on WhatsApp for the setup guide."
-        },
-        {
-          "q": "What's the best entertainment stack for ৳500/month in BD?",
-          "a": "Netflix private profile ৳349 + Spotify family slot ৳129 = ৳478/month for premium streaming and ad-free music. Or YouTube Premium family slot ৳149 which includes YouTube Music — skip Spotify if you mainly use YouTube. The full entertainment guide is on our blog."
-        },
-        {
-          "q": "What is Hoichoi and is it worth it in BD?",
-          "a": "Hoichoi is the largest Bangla-language streaming service — movies, web series, and originals from both West Bengal and Bangladesh. At ৳599/year (official), it is the best value Bangla content option. We help card-less users activate the official plan."
-        }
-      ],
-      "bundles": [],
-      "status": "new",
-      "bestseller_rank": 0,
-      "market": {
-        "low": 599,
-        "high": 899,
-        "who": "Official ৳599/yr — some resellers charge MORE (৳699–899) for the same official plan. Buy official.",
-        "src": "web survey Jul 2026",
-        "surveyed": true
-      },
-      "seo": {
-        "primary": "hoichoi price in bangladesh",
-        "short_tail": [
-          "hoichoi price in bangladesh",
-          "hoichoi bangladesh",
-          "hoichoi bd price",
-          "hoichoi price bd",
-          "buy hoichoi bangladesh",
-          "hoichoi bkash",
-          "hoichoi subscription bangladesh",
-          "hoichoi bd",
-          "hoichoi bangladesh price",
-          "hoichoi nagad"
-        ],
-        "long_tail": [
-          "buy hoichoi in bangladesh with bkash",
-          "hoichoi subscription price in bangladesh 2026",
-          "cheap hoichoi subscription bangladesh",
-          "hoichoi shared account bangladesh",
-          "how to buy hoichoi in bangladesh",
-          "hoichoi price in taka",
-          "hoichoi bangladesh reseller",
-          "is hoichoi available in bangladesh",
-          "hoichoi personal account bangladesh",
-          "hoichoi bkash nagad rocket",
-          "hoichoi without credit card bangladesh",
-          "hoichoi bd subscription bkash"
-        ],
-        "informational": [
-          "is hoichoi worth it bangladesh",
-          "hoichoi vs free tier",
-          "hoichoi review bangladesh",
-          "how much is hoichoi in bangladesh"
-        ],
-        "bangla": [
-          "হইচই দাম বাংলাদেশ",
-          "হইচই প্রাইস",
-          "হইচই বিকাশ",
-          "হইচই সাবস্ক্রিপশন",
-          "হইচই কিভাবে কিনবো"
-        ],
-        "transliteration": [
-          "hoichoi dam koto",
-          "hoichoi kivabe kinbo",
-          "hoichoi bd taka"
-        ],
-        "all": [
-          "hoichoi price in bangladesh",
-          "hoichoi bangladesh",
-          "hoichoi bd price",
-          "hoichoi price bd",
-          "buy hoichoi bangladesh",
-          "hoichoi bkash",
-          "hoichoi subscription bangladesh",
-          "hoichoi bd",
-          "hoichoi bangladesh price",
-          "hoichoi nagad",
-          "buy hoichoi in bangladesh with bkash",
-          "hoichoi subscription price in bangladesh 2026",
-          "cheap hoichoi subscription bangladesh",
-          "hoichoi shared account bangladesh",
-          "how to buy hoichoi in bangladesh",
-          "hoichoi price in taka",
-          "hoichoi bangladesh reseller",
-          "is hoichoi available in bangladesh",
-          "hoichoi personal account bangladesh",
-          "hoichoi bkash nagad rocket",
-          "hoichoi without credit card bangladesh",
-          "hoichoi bd subscription bkash",
-          "is hoichoi worth it bangladesh",
-          "hoichoi vs free tier",
-          "hoichoi review bangladesh",
-          "how much is hoichoi in bangladesh",
-          "হইচই দাম বাংলাদেশ",
-          "হইচই প্রাইস",
-          "হইচই বিকাশ",
-          "হইচই সাবস্ক্রিপশন",
-          "হইচই কিভাবে কিনবো",
-          "hoichoi dam koto",
-          "hoichoi kivabe kinbo",
-          "hoichoi bd taka"
         ]
       },
       "pricing_status": "price-review-required",
@@ -7614,7 +7211,7 @@
           "a": "Yes on paid tiers — safe for client videos and ads."
         },
         {
-          "q": "Can I upload AI-generated songs to Spotify/YouTube and monetize?",
+          "q": "Can I upload AI-generated songs to streaming platforms and YouTube and monetize?",
           "a": "Suno and Udio allow commercial use on paid plans, including monetization on YouTube and streaming platforms. However, copyright registration for AI-generated music is still evolving legally. Thousands of creators already monetize AI music — just be transparent about the AI origin."
         },
         {
@@ -7825,8 +7422,7 @@
       },
       "contains": [
         "chatgpt-plus",
-        "canva-pro",
-        "spotify"
+        "canva-pro"
       ],
       "save_bdt": 0,
       "request_price": true,
@@ -8322,131 +7918,6 @@
       "commercial_hold": "EXEC-010"
     },
     {
-      "id": "chorki",
-      "name": "Chorki",
-      "icon": "🎬",
-      "category": "Entertainment",
-      "plans": [],
-      "official_usd": 5,
-      "official_url": "https://chorki.com/subscribe",
-      "brand": "Chorki",
-      "price_source": "verified-jul26",
-      "keywords": [
-        "chorki subscription bangladesh",
-        "chorki price bd",
-        "chorki bKash",
-        "বাংলা স্ট্রিমিং"
-      ],
-      "bestseller_rank": 0,
-      "faq": [
-        {
-          "q": "What is Chorki and how much does it cost?",
-          "a": "Chorki is Bangladesh's own streaming platform with original Bangla content. Official yearly subscription is ৳599 — we help activate it via bKash if you don't have a card."
-        },
-        {
-          "q": "Is Chorki worth it vs Netflix?",
-          "a": "Different content. Chorki has Bangla originals, dramas and films you won't find on Netflix. Official ৳599/year is already cheap — buy direct, or let us activate it for you via bKash."
-        },
-        {
-          "q": "Can I pay for Chorki with bKash?",
-          "a": "We can activate Chorki on your account via bKash/Nagad — same ৳599 yearly official price. No card needed."
-        }
-      ],
-      "seo": {
-        "short_tail": [
-          "chorki subscription bangladesh",
-          "chorki price bd",
-          "chorki bKash payment"
-        ],
-        "long_tail": [
-          "how to buy chorki without card bangladesh",
-          "chorki vs netflix bd"
-        ],
-        "bangla": [
-          "চরকি সাবস্ক্রিপশন বাংলাদেশ",
-          "চরকি দাম বাংলাদেশে"
-        ],
-        "transliteration": [
-          "chorki kivabe kinbo bangladesh"
-        ]
-      },
-      "market": {
-        "surveyed": true,
-        "low": 599,
-        "high": 599,
-        "who": "Official Chorki pricing (no reseller market — buy direct or we activate for card-less users)",
-        "src": "chorki.com/subscribe"
-      },
-      "status": "gap-fill",
-      "pricing_status": "price-review-required",
-      "pricing_revision": "pricing-v2-2026-09-17",
-      "request_price": true,
-      "commercial_hold": "EXEC-010",
-      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact provider tier, access method and availability with SaveOnSub support; no fixed price is published."
-    },
-    {
-      "id": "bongo-bd",
-      "name": "Bongo BD Premium",
-      "icon": "🎬",
-      "category": "Entertainment",
-      "plans": [],
-      "official_usd": 3,
-      "official_url": "https://bongobd.com/",
-      "brand": "Bongo BD",
-      "price_source": "verified-jul26",
-      "keywords": [
-        "bongo bd subscription",
-        "bongo premium price",
-        "bangla movies streaming bd"
-      ],
-      "bestseller_rank": 0,
-      "faq": [
-        {
-          "q": "What is Bongo BD Premium?",
-          "a": "Bongo BD is Bangladesh's largest Bangla entertainment app — movies, dramas, music videos. Premium removes ads at ৳149/month or ৳999/year."
-        },
-        {
-          "q": "Is Bongo BD worth paying for?",
-          "a": "If you watch Bangla movies and dramas regularly, the ad-free experience at ৳149/month is good value. But the free tier works — if ads don't bother you, save the money."
-        },
-        {
-          "q": "How to pay for Bongo BD with bKash?",
-          "a": "We activate Bongo Premium on your account via bKash/Nagad — same official price, no card needed."
-        }
-      ],
-      "seo": {
-        "short_tail": [
-          "bongo bd premium price",
-          "bongo subscription bd",
-          "bongo bangla movies"
-        ],
-        "long_tail": [
-          "bongo bd premium without card",
-          "bangla streaming app bd"
-        ],
-        "bangla": [
-          "বঙ্গ বিডি প্রিমিয়াম",
-          "বাংলা মুভি স্ট্রিমিং অ্যাপ"
-        ],
-        "transliteration": [
-          "bongo bd kivabe kinbo"
-        ]
-      },
-      "market": {
-        "surveyed": true,
-        "low": 149,
-        "high": 999,
-        "who": "Official Bongo pricing",
-        "src": "bongobd.com"
-      },
-      "status": "gap-fill",
-      "pricing_status": "price-review-required",
-      "pricing_revision": "pricing-v2-2026-09-17",
-      "request_price": true,
-      "commercial_hold": "EXEC-010",
-      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact provider tier, access method and availability with SaveOnSub support; no fixed price is published."
-    },
-    {
       "id": "truecaller-premium",
       "name": "Truecaller Premium",
       "icon": "📞",
@@ -8691,68 +8162,6 @@
         "src": ""
       },
       "status": "new",
-      "pricing_status": "price-review-required",
-      "pricing_revision": "pricing-v2-2026-09-17",
-      "request_price": true,
-      "commercial_hold": "EXEC-010",
-      "commercial_note": "Price on Request — EXEC-010 commercial HOLD. Confirm the exact provider tier, access method and availability with SaveOnSub support; no fixed price is published."
-    },
-    {
-      "id": "pandapro",
-      "name": "Foodpanda pro",
-      "icon": "🛵",
-      "category": "BD Lifestyle",
-      "plans": [],
-      "official_usd": 3.49,
-      "official_url": "https://www.foodpanda.com.bd/",
-      "brand": "Foodpanda",
-      "price_source": "verified-jul26",
-      "keywords": [
-        "foodpanda pro bangladesh",
-        "pandapro price bd",
-        "foodpanda subscription bKash"
-      ],
-      "bestseller_rank": 0,
-      "faq": [
-        {
-          "q": "What is pandapro in Bangladesh?",
-          "a": "pandapro is Foodpanda's subscription that gives free delivery on orders over ৳150, plus extra discounts at selected restaurants. Official price ৳299/month — pays for itself in 3-4 orders."
-        },
-        {
-          "q": "Is pandapro worth it for Dhaka users?",
-          "a": "If you order 4+ times a month: yes, the free delivery alone covers the ৳299 cost. Heavy users save ৳500-1,500/month in delivery fees."
-        },
-        {
-          "q": "How to buy pandapro with bKash?",
-          "a": "We activate pandapro on your Foodpanda account via bKash/Nagad — same ৳299 official monthly price. Especially useful if you don't have a card linked to your Foodpanda account."
-        }
-      ],
-      "seo": {
-        "short_tail": [
-          "pandapro bangladesh",
-          "foodpanda pro price bd",
-          "foodpanda subscription bKash"
-        ],
-        "long_tail": [
-          "is pandapro worth it in dhaka",
-          "foodpanda free delivery subscription bd"
-        ],
-        "bangla": [
-          "পান্ডাপ্রো বাংলাদেশ",
-          "ফুডপান্ডা প্রো দাম"
-        ],
-        "transliteration": [
-          "pandapro kivabe kinbo"
-        ]
-      },
-      "market": {
-        "surveyed": true,
-        "low": 299,
-        "high": 299,
-        "who": "Official Foodpanda BD pricing",
-        "src": "foodpanda.com.bd app"
-      },
-      "status": "gap-fill",
       "pricing_status": "price-review-required",
       "pricing_revision": "pricing-v2-2026-09-17",
       "request_price": true,

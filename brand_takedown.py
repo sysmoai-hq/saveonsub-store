@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Brand takedown (CEO 2026-12-14): SaveOnSub no longer offers Grammarly or Canva.
+"""Brand takedowns (CEO 2026-12-14): brands SaveOnSub no longer offers.
 
-Manifest: ops/BRAND-TAKEDOWN-2026-12-14.json (products, guides, directory tools).
-The committed catalog, pricebook and UTSHO export are not edited; the build enforces
-the manifest the same way it enforces the price HOLD, so a later catalog change
-cannot bring the pages back.
+Manifests: ops/BRAND-TAKEDOWN-*.json, one per CEO decision (products, guides, directory
+tools, brand_pattern, redirect targets):
+  ops/BRAND-TAKEDOWN-2026-12-14.json                Grammarly and Canva (brand complaints)
+  ops/BRAND-TAKEDOWN-2026-12-14-LOCAL-PAYABLE.json  Hoichoi, Chorki, Bongo, Foodpanda pro,
+                                                    Spotify, YouTube Premium / Music (payable
+                                                    in Bangladesh without an international card)
+The build enforces every manifest the same way it enforces the price HOLD, so a later
+catalog, pricebook or copy change cannot bring the pages back.
 
 Three build steps:
   python brand_takedown.py --catalog
@@ -22,10 +26,11 @@ Three build steps:
   python brand_takedown.py --check
       Re-verifies _site without writing.
 
-Only the /ai-tools directory may still name the tools, as plain facts with no
+Only the /ai-tools directory may still name the brands, as plain facts with no
 SaveOnSub price or order button (ai_tools_directory.py drops those price rows).
-Old URLs answer 301 to /all or /bn/all through _redirects: Cloudflare Pages
-_redirects supports only redirects and 200 proxies, not 410.
+Old URLs answer 301 (to /all or /bn/all, or a manifest's guide_redirects target)
+through _redirects: Cloudflare Pages _redirects supports only redirects and 200
+proxies, not 410.
 """
 from __future__ import annotations
 
@@ -37,8 +42,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 CATALOG = ROOT / "catalog.json"
-MANIFEST = ROOT / "ops" / "BRAND-TAKEDOWN-2026-12-14.json"
-BRAND = re.compile(r"grammarly|canva(?!s)|ক্যানভা|গ্রামারলি", re.I)
+MANIFESTS = sorted((ROOT / "ops").glob("BRAND-TAKEDOWN-*.json"), key=lambda p: (len(p.name), p.name))
 TEXT_SUFFIX = {".html", ".js", ".txt", ".xml", ".json", ".webmanifest"}
 
 
@@ -47,15 +51,26 @@ def in_directory(rel: str) -> bool:
     return rel == "ai-tools.html" or rel.startswith("ai-tools/")
 
 
-def manifest() -> dict:
-    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    for key in ("products", "guides", "directory_tools"):
-        if not isinstance(data.get(key), list) or not all(isinstance(v, str) and v for v in data[key]):
-            raise SystemExit(f"[brand-takedown] manifest: {key} must be a list of ids")
-    return data
+def manifests() -> list[dict]:
+    out = []
+    for path in MANIFESTS:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for key in ("products", "guides", "directory_tools"):
+            if not isinstance(data.get(key), list) or not all(isinstance(v, str) and v for v in data[key]):
+                raise SystemExit(f"[brand-takedown] {path.name}: {key} must be a list of ids")
+        if not isinstance(data.get("brand_pattern"), str) or not data["brand_pattern"]:
+            raise SystemExit(f"[brand-takedown] {path.name}: brand_pattern missing")
+        re.compile(data["brand_pattern"])
+        out.append(data)
+    if not out:
+        raise SystemExit("[brand-takedown] no ops/BRAND-TAKEDOWN-*.json manifest")
+    return out
 
 
-M = manifest()
+MANIFEST_LIST = manifests()
+M = {key: [v for m in MANIFEST_LIST for v in m[key]] for key in ("products", "guides", "directory_tools")}
+PATTERN = "|".join(f"(?:{m['brand_pattern']})" for m in MANIFEST_LIST)
+BRAND = re.compile(PATTERN, re.I)
 IDS = M["products"] + M["guides"]
 _ID = "|".join(re.escape(i) for i in sorted(IDS, key=len, reverse=True))
 # Any href/url to a removed page: absolute or relative, with or without /bn, p/, modes/, blog/, .html.
@@ -67,11 +82,11 @@ BLOCKS = [
     # whole cards / rows / list items that carry a link to a removed page or name a brand
     re.compile(rf'<div class="pcard"[^>]*>(?:(?!<div class="pcard").)*?{HREF}.*?</div></div>', re.S),
     re.compile(rf'<div class="tcard">(?:(?!<div class="tcard">).)*?{HREF}[^>]*>.*?</a></div>', re.S),
-    re.compile(r'<div class="pcard"[^>]*>\s*<span class="icon">[^<]*</span>\s*<h3>[^<]*(?:Canva|Grammarly)[^<]*</h3>'
-               r'.*?</div></div>', re.S),
-    re.compile(r'<tr>(?:(?!</tr>).)*?(?:' + HREF + r'|Canva(?!s)|Grammarly)(?:(?!<tr>).)*?</tr>', re.S | re.I),
-    re.compile(r'<li>(?:(?!</li>).)*?(?:' + HREF + r'|Canva(?!s)|Grammarly)(?:(?!<li>).)*?</li>', re.S | re.I),
-    re.compile(r'<details>(?:(?!</details>).)*?(?:Canva(?!s)|Grammarly)(?:(?!<details>).)*?</details>', re.S | re.I),
+    re.compile(r'<div class="pcard"[^>]*>\s*<span class="icon">[^<]*</span>\s*<h3>[^<]*(?:' + PATTERN + r')[^<]*</h3>'
+               r'.*?</div></div>', re.S | re.I),
+    re.compile(r'<tr>(?:(?!</tr>).)*?(?:' + HREF + r'|' + PATTERN + r')(?:(?!<tr>).)*?</tr>', re.S | re.I),
+    re.compile(r'<li>(?:(?!</li>).)*?(?:' + HREF + r'|' + PATTERN + r')(?:(?!<li>).)*?</li>', re.S | re.I),
+    re.compile(r'<details>(?:(?!</details>).)*?(?:' + PATTERN + r')(?:(?!<details>).)*?</details>', re.S | re.I),
     re.compile(rf'<a\b[^>]*{HREF}[^>]*>.*?</a>', re.S),
 ]
 
@@ -107,11 +122,21 @@ PROSE = [
     (r"আমার ক্যানভা লাগবে", "আমার নেটফ্লিক্স লাগবে"),
     (r", ক্যানভা এডু,", ","),
     (r"\['canva-pro',\s*'perplexity-pro',\s*'spotify'\]", "['perplexity-pro','spotify']"),
+    (r"\['canva-pro',\s*'perplexity-pro'\]", "['perplexity-pro']"),
     (r'alt="bundle-starter"; why="ChatGPT writes scripts/captions; add Canva later via the Starter Bundle\.";',
      'alt="bundle-research"; why="ChatGPT writes scripts/captions; add Perplexity later for research.";'),
     (r'alt="bundle-starter"; why="ChatGPT স্ক্রিপ্ট ও ক্যাপশন লিখে দেয়; পরে স্টার্টার বান্ডেল থেকে Canva যোগ করতে পারেন।";',
      'alt="bundle-research"; why="ChatGPT স্ক্রিপ্ট ও ক্যাপশন লিখে দেয়; পরে রিসার্চের জন্য Perplexity যোগ করতে পারেন।";'),
     (r'alt="canva-pro";', 'alt="chatgpt-plus";'),
+    # Local-payable delist (2026-12-14): Spotify / YouTube Premium wording on pages that stay.
+    # Runs after the Canva rules above, so it matches the text those rules leave behind.
+    (r"Copilot for students, Spotify student", "Copilot for students"),
+    (r"\s*· <b>Spotify Student</b> — official BD ৳109/mo\.", ""),
+    (r" Spotify's official BD student price is ৳109/month\.", ""),
+    (r"free tiers, GitHub Copilot \(free for students via Student Pack\), and Spotify's free ad-supported tier\.",
+     "free tiers and GitHub Copilot (free for students via Student Pack)."),
+    (r"\['perplexity-pro',\s*'spotify'\]", "['perplexity-pro']"),
+    (r"\['spotify', 'স্পটিফাই'\],\s*", ""),
 ]
 PROSE_RE = [(re.compile(a), b) for a, b in PROSE]
 LDJSON = re.compile(r'(<script[^>]+application/ld\+json[^>]*>)(.*?)(</script>)', re.S)
@@ -281,12 +306,15 @@ def taken_down_row(row: dict) -> bool:
 
 def redirect_rules() -> list[str]:
     rules = []
-    for pid in M["products"]:
-        rules += [f"/p/{pid} /all 301", f"/p/{pid}.html /all 301",
-                  f"/bn/p/{pid} /bn/all 301", f"/bn/p/{pid}.html /bn/all 301",
-                  f"/modes/{pid} /all 301", f"/modes/{pid}.html /all 301"]
-    for g in M["guides"]:
-        rules += [f"/blog/{g} /all 301", f"/blog/{g}.html /all 301"]
+    for m in MANIFEST_LIST:
+        en, bn = m["redirect_to"]["en"], m["redirect_to"]["bn"]
+        for pid in m["products"]:
+            rules += [f"/p/{pid} {en} 301", f"/p/{pid}.html {en} 301",
+                      f"/bn/p/{pid} {bn} 301", f"/bn/p/{pid}.html {bn} 301",
+                      f"/modes/{pid} {en} 301", f"/modes/{pid}.html {en} 301"]
+        for g in m["guides"]:
+            to = (m.get("guide_redirects") or {}).get(g, en)
+            rules += [f"/blog/{g} {to} 301", f"/blog/{g}.html {to} 301"]
     return rules
 
 
@@ -299,16 +327,16 @@ def main(argv: list[str]) -> int:
         raise SystemExit("[brand-takedown] _site missing; run the build first")
     if "--early" in argv:
         stage(SITE, delete=False)
-        print("[brand-takedown] early pass: Grammarly/Canva cards, links and offers removed from staged pages")
+        print("[brand-takedown] early pass: taken-down brand cards, links and offers removed from staged pages")
         return 0
     if "--check" not in argv:
         n = stage(SITE)
-        print(f"[brand-takedown] removed {n} page(s) and every Grammarly/Canva card, link and offer from _site")
+        print(f"[brand-takedown] removed {n} page(s) and every taken-down brand card, link and offer from _site")
     errors = check(SITE)
     if errors:
         print("\n".join(errors[:60]), file=sys.stderr)
         raise SystemExit(f"[brand-takedown] FAIL — {len(errors)} issue(s)")
-    print("[brand-takedown] PASS — no Grammarly/Canva page, link, price or offer in _site; old URLs 301")
+    print(f"[brand-takedown] PASS — {len(M['products'])} taken-down products: no page, link, price or offer in _site; old URLs 301")
     return 0
 
 
