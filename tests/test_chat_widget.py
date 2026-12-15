@@ -74,6 +74,13 @@ class ChatWidget(unittest.TestCase):
         for banned in ("innerHTML", "insertAdjacentHTML", "document.write", "eval(", "document.cookie"):
             self.assertNotIn(banned, src)
 
+    def test_script_follows_the_agreed_api(self):
+        src = JS.read_text(encoding="utf-8")
+        for needed in ("/web/v1/", "call('chat'", "call('erase'", "d.replies", "d.handoff", "'saveonsub'"):
+            self.assertIn(needed, src)
+        for gone in ("consent", "localStorage", "d.reply.", "handover:"):
+            self.assertNotIn(gone, src)
+
     def test_links_and_secret_guard(self):
         probe = r"""
 const w = require(process.argv[1]), wa = '8801305869242';
