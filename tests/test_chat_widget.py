@@ -65,7 +65,7 @@ class ChatWidget(unittest.TestCase):
     def test_on_needs_honest_pages(self):
         self.assertEqual(cw.copy_errors(self.site), [])
         (self.site / "contact.html").write_text("No bots, no ticket maze.", encoding="utf-8")
-        (self.site / "privacy.html").write_text("nothing", encoding="utf-8")
+        (self.site / "privacy.html").write_text('<a href="c/ai-assistants">AI Assistants</a>', encoding="utf-8")
         self.assertEqual(len(cw.copy_errors(self.site)), 2)
 
     def test_script_is_small_and_never_writes_html(self):

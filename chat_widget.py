@@ -28,7 +28,8 @@ SKIP = {f"{d}{n}.html" for d in ("", "bn/") for n in ("checkout", "order")} | {"
 APP_JS = re.compile(r'<script src="[^"]*assets/app\.js[^"]*"></script>')
 TAG = re.compile(r'\n?<script src="/assets/chat-widget\.js[^>]*></script>')
 ORIGIN = re.compile(r"https://[a-z0-9-]+(?:\.[a-z0-9-]+)+")
-AI_NAMED = re.compile(r"AI assistant|AI সহকারী", re.I)
+# Not "AI Assistants": that is a product category in every page's menu.
+AI_NAMED = re.compile(r"AI assistant(?!s)|AI সহকারী", re.I)
 
 
 def switch_errors(cfg: dict) -> list[str]:
