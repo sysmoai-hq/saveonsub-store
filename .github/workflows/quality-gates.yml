@@ -149,6 +149,7 @@ jobs:
           python -m unittest -v tests.test_brand_takedown 2>&1 | tee /tmp/brand_takedown_tests.log
           ! grep -q "skipped" /tmp/brand_takedown_tests.log || exit 1  # bash ignores set -e for '!' commands
           python fab_polish.py --check
+          python chat_widget.py --check
           python mobile_policy_tables.py --check
           python coverage_disclosure.py --check
           python -m unittest -v tests.test_coverage_disclosure
