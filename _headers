@@ -45,3 +45,13 @@
   Cache-Control: public, max-age=0, must-revalidate
 /assets/*.css
   Cache-Control: public, max-age=0, must-revalidate
+
+# Mirror hosts: the Pages project also answers on saveonsub.pages.dev and on
+# per-deploy preview hosts (<hash>.saveonsub.pages.dev). Those copies must not
+# be indexed or compete with https://saveonsub.com in search or AI answers.
+# Host-scoped rules apply only to those hosts; saveonsub.com is unaffected.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
