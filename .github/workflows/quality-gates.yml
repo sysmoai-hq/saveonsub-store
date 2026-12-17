@@ -71,6 +71,12 @@ jobs:
       - name: Verify every unlicensed shared SKU against the exact staged artifact
         run: python verify_production_shared_skus.py --site-dir _site
 
+      - name: Descript and ElevenLabs Bangla buyer guides (dated official facts, no store price)
+        run: |
+          set -euo pipefail
+          python -m unittest -v tests.test_descript_elevenlabs_guides 2>&1 | tee /tmp/de_guides_tests.log
+          ! grep -q "skipped" /tmp/de_guides_tests.log || exit 1  # bash ignores set -e for '!' commands
+
       - name: Mandatory post-build held-plan and server-catalog acceptance (no skips)
         run: |
           set -euo pipefail
