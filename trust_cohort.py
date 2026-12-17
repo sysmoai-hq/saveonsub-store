@@ -12,6 +12,11 @@ import sys
 
 SITE = Path("_site")
 VERIFIED = "2026-09-09"
+# One source for the FAQ answer that appears both on the page and in its JSON-LD.
+SHARED_RISK_ANSWER = (
+    "Shared access can carry privacy, continuity, sign-in and provider-policy risk. "
+    "Replacement, warranty and refund terms vary by product and the written terms shown before payment control."
+)
 
 if not SITE.is_dir():
     raise SystemExit("TRUST COHORT ERROR — _site missing")
@@ -58,7 +63,7 @@ def harden_transparency():
     )
     t = re.sub(
         r'"name": "What is the risk of a shared subscription\?", "acceptedAnswer": \{"@type": "Answer", "text": "[^"]*"\}',
-        '"name": "What is the risk of a shared subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Risk depends on the provider and access method. Shared credentials or seats can create privacy, continuity, sign-in and provider-policy risk. Any SaveOnSub warranty, replacement or refund terms are product-specific and the written terms shown before payment control."}',
+        '"name": "What is the risk of a shared subscription?", "acceptedAnswer": {"@type": "Answer", "text": "' + SHARED_RISK_ANSWER + '"}',
         t,
         count=1,
     )
@@ -87,7 +92,7 @@ def harden_transparency():
         "Three ways: official (you pay the provider, we activate), personal (a real plan on your own account via regional pricing), and shared seats on multi-user plans — each honestly risk-labeled.":
             "SaveOnSub distinguishes provider-billed/official access paths where available, personal/customer-specific access, and shared/multi-user access. The exact credential, invite, billing and support method must be confirmed for the selected offer before payment.",
         "A seat can occasionally be reset because sharing violates provider ToS. That is why it is cheapest, and why SAVEONSUB covers it with a 1-hour replacement warranty.":
-            "Shared access can carry privacy, continuity, sign-in and provider-policy risk. Replacement, warranty and refund terms vary by product and the written terms shown before payment control.",
+            SHARED_RISK_ANSWER,
     }
     for old, new in replacements.items():
         t = t.replace(old, new)
