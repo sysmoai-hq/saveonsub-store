@@ -36,7 +36,9 @@ class BnGuideHub(unittest.TestCase):
 
     def test_hub_lists_every_guide_and_is_self_canonical(self):
         out = hub.render(SHELL, self.items)
-        self.assertGreaterEqual(len(self.items), 18)
+        # 18 Bangla guides when the hub was written; the 16 Dec takedowns and
+        # delistings (#264, #265) removed some, so keep a floor, not the old count.
+        self.assertGreaterEqual(len(self.items), 15)
         for g in self.items:
             self.assertIn(f'href="../blog/{g["slug"]}"', out)
         self.assertIn('<link rel="canonical" href="https://saveonsub.com/bn/blog">', out)
