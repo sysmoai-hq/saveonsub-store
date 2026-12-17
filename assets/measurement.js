@@ -56,6 +56,15 @@
     return m ? m[1].replace(/[^A-Za-z0-9._-]/g, '') : '';
   }
 
+  // Same rule as meta-pixel.js: GPC / Do Not Track always win, and the privacy
+  // page's opt-out applies. Read at call time: the visitor can opt out mid-page,
+  // and the cookies set earlier are still in the browser afterwards.
+  function metaIdsAllowed(){
+    const nav = window.navigator || {};
+    if(nav.globalPrivacyControl === true || nav.doNotTrack === '1' || window.doNotTrack === '1') return false;
+    try { return localStorage.getItem('sos_ads_consent_v1') !== 'denied'; } catch(e){ return true; }
+  }
+
   function attributionLine(){
     const parts = ['source=' + clean(location.pathname || '/')];
     if(ATTR.landing && ATTR.landing !== location.pathname) parts.push('landing=' + ATTR.landing);
@@ -63,9 +72,10 @@
     if(ATTR.utm_source) parts.push('utm_source=' + ATTR.utm_source);
     if(ATTR.utm_medium) parts.push('utm_medium=' + ATTR.utm_medium);
     if(ATTR.utm_campaign) parts.push('utm_campaign=' + ATTR.utm_campaign);
-    // Meta click/browser ids exist only if the visitor accepted the Meta Pixel.
+    // Meta click/browser ids are added only while ads measurement is allowed.
     // They let a confirmed bKash order be reported back to Meta (marketing/meta_capi.py).
-    const fbc = cookie('_fbc'), fbp = cookie('_fbp');
+    const ok = metaIdsAllowed();
+    const fbc = ok ? cookie('_fbc') : '', fbp = ok ? cookie('_fbp') : '';
     if(fbc) parts.push('fbc=' + fbc);
     if(fbp) parts.push('fbp=' + fbp);
     return '[SOS attribution: ' + parts.join(' | ') + ']';
@@ -80,6 +90,11 @@
       if(!text.includes('[SOS attribution:')){
         text = text ? (text + '\n\n' + line) : line;
         u.searchParams.set('text', text);
+      } else if(!metaIdsAllowed()){
+        // A link filled in before the opt-out still carries the ids.
+        u.searchParams.set('text', text.replace(/\[SOS attribution:[^\]]*\]/, function(s){
+          return s.replace(/ \| fb[cp]=[A-Za-z0-9._-]*/g, '');
+        }));
       }
       return u.toString();
     } catch(e){ return href; }
