@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 MARK = "guide-links-2026-11-17"
 BLOCK = re.compile(rf'<section[^>]*data-sos="{MARK}"[^>]*>.*?</section>\s*', re.S)
-GUIDE_LINK = re.compile(r'href="(?:https://saveonsub\.com)?(?:\.\./|/)blog/[a-z0-9]')
+GUIDE_SLUG = re.compile(r'href="(?:https://saveonsub\.com)?(?:(?:\.\./)+|/)blog/([a-z0-9-]+)')
 
 # topic -> keywords found in the guide slug
 TOPICS = {
@@ -62,14 +62,36 @@ def guides() -> dict[str, str]:
     return out
 
 
+def languages() -> dict[str, str]:
+    """Guide slug -> "bn" or "en", from the guide's own <html lang>."""
+    out = {}
+    for f in sorted((SITE / "blog").glob("*.html")):
+        m = re.search(r'<html lang="([a-z]+)', f.read_text(encoding="utf-8"))
+        out[f.stem] = "bn" if m and m.group(1) == "bn" else "en"
+    return out
+
+
+def same_language(g: dict[str, str], langs: dict[str, str], lang: str) -> dict[str, str]:
+    return {s: h for s, h in g.items() if langs.get(s, "en") == lang}
+
+
+def has_guide_in(t: str, langs: dict[str, str], lang: str) -> bool:
+    """True if the page already links at least one guide written in `lang`."""
+    return any(langs.get(s) == lang for s in GUIDE_SLUG.findall(t))
+
+
 def topics_of(slug: str) -> set[str]:
     return {t for t, keys in TOPICS.items() if any(k in slug for k in keys)}
 
 
+def topical(want: set[str], exclude: str, g: dict[str, str]) -> list[str]:
+    """Guides sharing a topic with `want`, best overlap first."""
+    return sorted((s for s in g if s != exclude and want & topics_of(s)),
+                  key=lambda s: (-len(want & topics_of(s)), s))
+
+
 def pick(want: set[str], exclude: str, g: dict[str, str], n: int, seed: str = "") -> list[str]:
-    ranked = sorted((s for s in g if s != exclude and want & topics_of(s)),
-                    key=lambda s: (-len(want & topics_of(s)), s))
-    chosen = ranked[:n]
+    chosen = topical(want, exclude, g)[:n]
     off = zlib.crc32((seed or exclude).encode()) % len(GENERIC)
     for s in GENERIC[off:] + GENERIC[:off]:
         if len(chosen) >= n:
@@ -79,9 +101,14 @@ def pick(want: set[str], exclude: str, g: dict[str, str], n: int, seed: str = ""
     return chosen
 
 
-def section(slugs: list[str], g: dict[str, str], bn: bool) -> str:
+def section(slugs: list[str], g: dict[str, str], bn: bool, langs: dict[str, str] | None = None) -> str:
     head = "আরও গাইড" if bn else "Related guides"
-    items = "".join(f'<li><a href="/blog/{s}">{html.escape(g[s])}</a></li>' for s in slugs)
+    page_lang = "bn" if bn else "en"
+    items = "".join(
+        f'<li><a href="/blog/{s}"'
+        + (f' lang="{langs[s]}"' if langs and langs.get(s, page_lang) != page_lang else "")
+        + f'>{html.escape(g[s])}</a></li>'
+        for s in slugs)
     return (f'<section data-sos="{MARK}" class="related-guides"><h2 class="mt3" style="font-size:22px">{head}</h2>'
             f'<ul style="line-height:1.9;padding-left:20px">{items}</ul></section>\n')
 
@@ -95,6 +122,7 @@ def insert(t: str, sec: str) -> str:
 
 def run() -> int:
     g = guides()
+    langs = languages()
     n_blog = n_prod = 0
     for f in sorted((SITE / "blog").glob("*.html")):
         if f.stem == "index":
@@ -103,23 +131,36 @@ def run() -> int:
         have = {m.split("/")[-1].removesuffix(".html") for m in re.findall(r'href="([^"#?]+)"', t)} & set(g)
         if len(have - {f.stem}) >= 2:
             continue
-        slugs = pick(topics_of(f.stem), f.stem, g, 4)
+        lang = langs.get(f.stem, "en")
+        # Topic beats language: same-topic guides (own language first, then the
+        # other language) come before generic guides, so a Bangla Netflix guide
+        # links the English Netflix guide before general AI-subscription guides.
+        want, same = topics_of(f.stem), same_language(g, langs, lang)
+        slugs: list[str] = []
+        for s in (topical(want, f.stem, same) + topical(want, f.stem, g)
+                  + pick(want, f.stem, same, 4) + pick(want, f.stem, g, 4)):
+            if s not in slugs and len(slugs) < 4:
+                slugs.append(s)
         if slugs:
-            f.write_text(insert(t, section(slugs, g, False)), encoding="utf-8")
+            f.write_text(insert(t, section(slugs, g, lang == "bn", langs)), encoding="utf-8")
             n_blog += 1
     for base, bn in ((SITE / "p", False), (SITE / "bn" / "p", True)):
         for f in sorted(base.glob("*.html")):
             t = BLOCK.sub("", f.read_text(encoding="utf-8"))
-            if GUIDE_LINK.search(t):
+            lang = "bn" if bn else "en"
+            # A page that already links a guide in its own language keeps its links.
+            # (EN product pages used to carry only Bangla guide lists, and BN pages
+            # only English ones, so the reader's own-language guide was missing.)
+            if has_guide_in(t, langs, lang):
                 f.write_text(t, encoding="utf-8")
                 continue
             want = set()
             for frag, tops in PRODUCT_TOPICS:
                 if frag in f.stem:
                     want |= set(tops)
-            slugs = pick(want, "", g, 3, f.stem)
+            slugs = pick(want, "", same_language(g, langs, lang), 3, f.stem)
             if slugs:
-                f.write_text(insert(t, section(slugs, g, bn)), encoding="utf-8")
+                f.write_text(insert(t, section(slugs, g, bn, langs)), encoding="utf-8")
                 n_prod += 1
     print(f"[guide-links] PASS — related-guide blocks on {n_blog} guides and {n_prod} product pages")
     return 0
