@@ -29,7 +29,7 @@ MARK = "seo-hygiene-2026-11-06"
 LEFTOVER = "current price on the product page"
 TITLE_MAX = 60
 DESC_MAX = 160
-SITEMAP_ADD = ("bn/about", "bn/contact", "bn/offers", "bn/quiz", "bn/students")
+SITEMAP_ADD = ("bn/about", "bn/contact", "bn/offers", "bn/quiz", "bn/students", "bn/all", "bn/sitemap")
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍]+")
 CARD = re.compile(r'<a class="pcard" href="(?:\.\./|/)?(?:bn/)?p/([a-z0-9-]+)"[^>]*>.*?<h3>(.*?)</h3>', re.S)
 

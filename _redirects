@@ -1,7 +1,9 @@
-/home /index.html 301
-/shop /all.html 301
-/products /all.html 301
-/subscriptions.html /all.html 301
+# Vanity URLs go straight to the clean URL (one hop). Cloudflare Pages already
+# redirects /index.html -> / and /all.html -> /all, so a .html target cost a second hop.
+/home / 301
+/shop /all 301
+/products /all 301
+/subscriptions.html /all 301
 
 # SOS-CEO-20261214-TAKEDOWN (CEO 2026-12-14): Grammarly and Canva pages removed after
 # brand-owner complaints. Cloudflare Pages _redirects cannot answer 410, so they 301 to /all.
