@@ -1584,3 +1584,8 @@ section > .wrap > .pill { border-color: rgba(46, 240, 210, .35); color: var(--gr
 @keyframes hvLit { 0% { border-color: rgba(52, 195, 178, .6); background: rgba(52, 195, 178, .08); } 24% { border-color: rgba(52, 195, 178, .6); background: rgba(52, 195, 178, .08); } 28%, 100% { border-color: var(--line); background: rgba(255, 255, 255, .025); } }
 @keyframes hvBreath { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
 @keyframes hvPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+
+/* /all product grid is filled by script after first paint. Reserve one screen
+   while it is still empty so the category links and A–Z index below it do not
+   jump (mobile CLS on /all measured 0.61 without this, 0.001 with it). */
+#grid:empty { min-height: 100vh; }
