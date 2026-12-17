@@ -1,0 +1,2 @@
+<div class="byline"><span class="byline__mark" aria-hidden="true">S</span><div><b>{{t.guide.by}} {{t.guide.author_role}}</b><br><span class="muted">{{t.guide.reviewed}}</span></div></div>
+<template data-v2="author-schema">{"@context":"https://schema.org","@type":"Person","name":"{{OWNER_NAME}}","jobTitle":"{{OWNER_ROLE}}","worksFor":{"@type":"Organization","name":"SaveOnSub"},"address":{"@type":"PostalAddress","addressLocality":"{{CITY}}","addressCountry":"BD"}}</template>

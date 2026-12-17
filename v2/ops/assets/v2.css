@@ -1,0 +1,138 @@
+/* SaveOnSub v2 preview: "Plain Label" design system. Part 1 of 2: tokens, fonts, base, layout.
+   Colours come from assets/brand/tokens.css (brand kit v1.0). Two derived tones are marked DERIVED (owner decision D-palette).
+   One radius, one accent, logical properties, 44px targets, visible focus, reduced motion honoured. */
+@font-face{font-family:"Inter V2";font-style:normal;font-weight:100 900;font-display:optional;src:url(/assets/v2/fonts/inter-latin-wght-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Taka V2";font-style:normal;font-weight:400;font-display:optional;src:url(/assets/v2/fonts/noto-sans-bengali-taka-400.woff2) format("woff2");unicode-range:U+09F3}
+@font-face{font-family:"Taka V2";font-style:normal;font-weight:700;font-display:optional;src:url(/assets/v2/fonts/noto-sans-bengali-taka-700.woff2) format("woff2");unicode-range:U+09F3}
+@font-face{font-family:"Noto Bengali V2";font-style:normal;font-weight:400;font-display:optional;src:url(/assets/v2/fonts/noto-sans-bengali-bengali-400-normal.woff2) format("woff2");
+  unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Bengali V2";font-style:normal;font-weight:700;font-display:optional;src:url(/assets/v2/fonts/noto-sans-bengali-bengali-700-normal.woff2) format("woff2");
+  unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+
+:root{
+  color-scheme:light dark;
+  /* brand kit */
+  --navy:#082034; --teal:#018379; --teal-on-dark:#34C3B2; --white:#fff; --surface:#F5F7F8; --line:#DDE3E8; --ink-muted:#4A5A68; --border:#7A8894; --danger:#9B2318;
+  /* DERIVED tones (same hues, contrast-safe) */
+  --teal-ink:#016B63; --navy-2:#0E2C45;
+  /* roles (light) */
+  --bg:var(--surface); --card:var(--white); --ink:var(--navy); --muted:var(--ink-muted); --rule:var(--line); --edge:var(--border);
+  --accent:var(--teal); --accent-ink:var(--teal-ink); --on-accent:var(--white); --band:var(--navy); --on-band:var(--white); --on-band-muted:#B9C7D3; --band-accent:var(--teal-on-dark);
+  --radius:6px;
+  --font:"Inter V2","Taka V2",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  --font-bn:"Noto Bengali V2","Inter V2","Noto Sans Bengali","Hind Siliguri","Nirmala UI","Vrinda",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","Roboto Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
+  --measure:68ch; --wrap:72rem;
+  --t-fast:140ms; --t-slow:320ms; --ease:cubic-bezier(.2,.7,.2,1);
+  --lh:1.55; --lh-tight:1.12; --track-tight:-.022em;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#06182A; --card:var(--navy-2); --ink:#F2F6F9; --muted:#A9B8C5; --rule:#1F3B55; --edge:#5F7386;
+    --accent:var(--teal-on-dark); --accent-ink:var(--teal-on-dark); --on-accent:var(--navy); --band:#041320; --on-band-muted:#A9B8C5}
+}
+:lang(bn){--font:var(--font-bn); --lh:1.75; --lh-tight:1.4; --track-tight:0}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block-start:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/var(--lh) var(--font);font-synthesis-weight:none;overflow-wrap:break-word;padding-block-end:4.5rem}
+@media (min-width:56rem){body{padding-block-end:0}}
+h1,h2,h3,h4{line-height:var(--lh-tight);letter-spacing:var(--track-tight);margin-block:0 var(--s3);font-weight:800;text-wrap:balance}
+:lang(bn) :is(h1,h2,h3,h4){font-weight:700}
+h1{font-size:clamp(1.9rem,1.2rem + 3.6vw,3.6rem)}
+h2{font-size:clamp(1.4rem,1.1rem + 1.4vw,2.1rem)}
+h3{font-size:1.125rem}
+p,ul,ol,dl,table,figure{margin-block:0 var(--s4)}
+ul,ol{padding-inline-start:1.25rem}
+a{color:var(--accent-ink);text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.14em}
+img,svg{max-inline-size:100%;block-size:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:2px}
+.band :focus-visible{outline-color:var(--on-band)}
+.vh{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:var(--s3);inset-block-start:-4rem;background:var(--ink);color:var(--bg);padding:var(--s3) var(--s4);border-radius:var(--radius);z-index:20}
+.skip:focus{inset-block-start:var(--s3)}
+
+/* layout */
+.wrap{inline-size:min(100% - 2rem,var(--wrap));margin-inline:auto}
+.section{padding-block:var(--s7)}
+.section--tight{padding-block:var(--s6)}
+.band{background:var(--band);color:var(--on-band)}
+.band a{color:var(--band-accent)}
+.band .muted{color:var(--on-band-muted)}
+.muted{color:var(--muted)}
+.lead{font-size:clamp(1.05rem,1rem + .4vw,1.25rem);max-inline-size:var(--measure)}
+.eyebrow{font:600 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-block-end:var(--s3);display:block}
+:lang(bn) .eyebrow{font-family:var(--font-bn);letter-spacing:0;font-size:.85rem}
+.band .eyebrow{color:var(--band-accent)}
+.grid{display:grid;gap:var(--s4)}
+.grid--cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr))}
+.grid--2{grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--s6)}
+.cluster{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.stack>*+*{margin-block-start:var(--s4)}
+.mt{margin-block-start:var(--s4)}
+.rule{border:0;border-block-start:1px solid var(--rule);margin-block:var(--s6)}
+
+/* header */
+.hdr{background:var(--card);border-block-end:1px solid var(--rule);position:sticky;inset-block-start:0;z-index:10}
+.hdr__in{display:flex;align-items:center;gap:var(--s3);min-block-size:3.75rem}
+.logo{display:inline-flex;align-items:center;min-block-size:2.75rem;padding-block:var(--s2);margin-inline-end:auto}
+.logo{flex:none}
+.logo img{block-size:2.75rem;inline-size:auto;display:block;max-inline-size:none}
+.nav{display:none}
+.nav ul{display:flex;gap:var(--s1);list-style:none;margin:0;padding:0}
+.nav a,.hdr__lang,.menu-btn{display:inline-flex;align-items:center;min-block-size:2.75rem;min-inline-size:2.75rem;padding-inline:var(--s3);color:var(--ink);text-decoration:none;font-weight:600;border-radius:var(--radius);justify-content:center}
+.nav a:hover,.hdr__lang:hover{background:var(--bg)}
+.nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--accent)}
+.hdr__lang{border:1px solid var(--edge)}
+[lang=bn]{font-family:var(--font-bn)}
+[lang=en]{font-family:var(--font)}
+/* the switch is one word in the other script: use a system face so the page does not download a web font for it */
+html[lang=en] .hdr__lang{font-family:"Noto Sans Bengali","Nirmala UI","Vrinda",system-ui,sans-serif}
+html[lang=bn] .hdr__lang{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.menu-btn{background:none;border:1px solid var(--edge);font-weight:600;cursor:pointer;gap:var(--s2);list-style:none}
+.menu-btn::-webkit-details-marker{display:none}
+.hdr .hdr__wa{display:none}
+.drawer{position:absolute;inset-inline:0;inset-block-start:100%;background:var(--card);border-block:1px solid var(--rule);padding-block:var(--s3) var(--s5);max-block-size:calc(100dvh - 4rem);overflow-y:auto}
+.drawer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:var(--s1)}
+.drawer a{display:flex;align-items:center;min-block-size:2.75rem;padding-inline:var(--s3);color:var(--ink);text-decoration:none;font-weight:600;border-radius:var(--radius)}
+.drawer a:hover{background:var(--bg)}
+@media (min-width:56rem){
+  .nav{display:block}.menu{display:none}.hdr .hdr__wa{display:inline-flex}
+}
+
+/* persistent action bar on phones (replaces floating buttons) */
+.actionbar{position:fixed;inset-inline:0;inset-block-end:0;z-index:10;background:var(--card);border-block-start:1px solid var(--rule);display:grid;grid-template-columns:1fr 2fr;gap:var(--s2);padding:var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom))}
+.actionbar .btn{padding-inline:var(--s3);min-inline-size:0;font-size:.95rem}
+@media (min-width:56rem){.actionbar{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-block-size:2.75rem;padding:var(--s2) var(--s5);border-radius:var(--radius);border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 1rem/1.2 var(--font);text-decoration:none;cursor:pointer;text-align:center;transition:transform var(--t-fast) var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--accent{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.band .btn{background:var(--band-accent);border-color:var(--band-accent);color:var(--navy)}
+.band .btn--ghost{background:transparent;color:var(--on-band);border-color:var(--on-band)}
+.btn svg{inline-size:1.25rem;block-size:1.25rem;flex:none}
+
+/* breadcrumb */
+.crumbs{font-size:.875rem;padding-block:var(--s4) 0}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);margin:0;padding:0}
+.crumbs li+li::before{content:"/";margin-inline-end:var(--s2);color:var(--muted)}
+.crumbs li{display:inline-flex;align-items:center;min-block-size:2.75rem}
+.crumbs a{color:var(--muted);display:inline-flex;align-items:center;min-block-size:2.75rem;min-inline-size:2.75rem}
+
+/* footer */
+.ftr{background:var(--band);color:var(--on-band);padding-block:var(--s7) var(--s6);margin-block-start:var(--s7)}
+.ftr a{color:var(--on-band);display:inline-flex;align-items:center;min-block-size:2.75rem;min-inline-size:2.75rem}
+.ftr h2{font-size:.8rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--band-accent)}
+:lang(bn) .ftr h2{font-family:var(--font-bn);letter-spacing:0;font-size:.95rem}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr__grid{display:grid;gap:var(--s6);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
+.ftr__note{border-block-start:1px solid #24405a;margin-block-start:var(--s6);padding-block-start:var(--s5);color:var(--on-band-muted);font-size:.875rem;max-inline-size:var(--measure)}
+.preview-flag{background:var(--ink);color:var(--bg);font:600 .75rem/1.3 var(--mono);text-align:center;padding:var(--s1) var(--s3)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.hdr,.actionbar,.ftr,.preview-flag{display:none}body{background:#fff;padding:0}}
