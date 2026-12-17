@@ -34,6 +34,8 @@ def restricted_inventory() -> dict[str, set[str]]:
                   if p.get("access_type") == "shared"}
         if not shared:
             continue
+        if governed[pid].get("withdrawn") and not governed[pid].get("plans"):
+            continue  # no longer sold and has no page (UTSHO removal or brand takedown)
         if not re.fullmatch(r"[a-z0-9-]+", pid) or pid not in existing:
             raise ValueError(f"Unmapped shared SKU product: {pid}")
         effective_rule = governed[pid]

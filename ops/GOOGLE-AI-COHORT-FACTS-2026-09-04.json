@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-02",
+  "verified_on": "2026-12-08",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -41,6 +41,13 @@
       "source": "gemini.google/bd/subscriptions/?hl=bn ; gemini.google/bd/students/?hl=bn ; one.google.com/intl/bn_bd/about/ ; one.google.com/intl/bn_bd/about/google-ai-plans/ (all HTTP 200)",
       "findings": "Re-read and confirmed in BDT for Bangladesh: AI Plus 600/month, 400 GB, 2x free usage, 200 Flow credits; AI Pro 2,500/month, 5 TB, 4x, 1,000 Flow credits; Ultra from 8,100 (5x Pro) and 25,000 (20x Pro). Availability wording unchanged (AI Plus card says 160+ countries; footnote says 150+ countries and regions for Plus, Pro and Ultra). Student offer unchanged: 1 year of AI Plus free for eligible college students aged 18+, redeem before 2026-12-31, eligibility verified yearly, then BDT 600/month if not cancelled. No fact changed.",
       "not_reverified": "bd_competitor_snapshot (third-party sellers, not a provider page). Note: the one.google.com plan comparison table lists Plus storage as '400 GB or 2 TB'; the Gemini subscriptions page, which is this file's official_source, says 400 GB, so the file is left as it is."
+    },
+    {
+      "date": "2026-12-08",
+      "method": "plain HTTP GET of each listed official page, one request per second, generic named user agent; no sign-in, no retry; 2026-12-08 about 02:30 Dhaka (2026-12-07 20:30 UTC)",
+      "source": "gemini.google/bd/subscriptions/?hl=bn ; gemini.google/bd/students/?hl=bn ; one.google.com/intl/bn_bd/about/ ; one.google.com/intl/bn_bd/about/google-ai-plans/ (all HTTP 200)",
+      "findings": "Re-read and confirmed in BDT for Bangladesh, no fact changed: AI Plus 600/month, 400 GB, 2x the free plan's usage, 200 Google Flow credits; AI Pro 2,500/month, 5 TB, 4x, 1,000 Flow credits; Ultra from 8,100 (5x Pro) and 25,000 (20x Pro). Availability: the subscriptions page footnote says Plus, Pro and Ultra are available in 150+ countries and regions; the Google One plans FAQ says AI Plus 160+ countries and AI Pro 150+ countries. Student offer: 1 year of AI Plus free for eligible students aged 18+, redeem before 31 December 2026, valid payment method required, eligibility checked every year, then BDT 600/month unless cancelled.",
+      "not_reverified": "bd_competitor_snapshot (third-party sellers, not a provider page). The one.google.com comparison table still lists Plus storage as '400 GB or 2 TB'; the Gemini subscriptions page, which is this file's official_source, says 400 GB, so the file is left as it is. student_offer.claim_deadline is 2026-12-31: the student block will need a new read on or after 2027-01-01."
     }
   ],
   "market": "Bangladesh",

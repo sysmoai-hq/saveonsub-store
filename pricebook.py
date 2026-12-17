@@ -154,6 +154,11 @@ def apply_utsho_prices(policy: dict, path: Path) -> None:
             })
             dates[pid] = max(dates.get(pid, ""), str(row.get("approvedOn") or ""))
     removed = {item["product"]: item for item in data.get("remove_products") or []}
+    # Brand takedowns (CEO 2026-12-14, ops/BRAND-TAKEDOWN-*.json): never sold, no page.
+    for takedown in sorted(path.parent.parent.glob("BRAND-TAKEDOWN-*.json")):
+        for pid in json.loads(takedown.read_text(encoding="utf-8")).get("products") or []:
+            if pid in book:
+                removed[pid] = {"product": pid, "reason_en": "SaveOnSub no longer offers this product."}
     for pid, rule in book.items():
         if pid.startswith("aips-"):
             continue  # other business unit: stays Price on Request

@@ -9,7 +9,7 @@
     "authority": "Founder & CEO Md. Emon Hossain — written approval \"APPROVED ALL\" (2026-11-01 23:14 UTC / 2026-11-02 05:14 Asia/Dhaka, Claude project thread message cmsg_01TSmi8NsZ1znxuFP4UZMMwK9b46czYDvYWbkipfv5SvGu) of the itemized 67-product / 133-plan BDT price list sent to him in the same thread.",
     "rule": "Only plans listed in approved_products with mode=fixed may be published. Every other product stays Price on Request. Prices must match this file exactly; shared plans must be labelled as shared access.",
     "supersedes": "EXEC-010 HOLD (D1 google-ai-pro, D2 chatgpt-plus) for the approved plans only, by the same founder.",
-    "approved_sku_count": 132,
+    "approved_sku_count": 120,
     "excluded": "aips-* products (other business unit) remain Price on Request."
   },
   "positioning": {
@@ -953,48 +953,6 @@
       "approved_by": "CEO Emon Hossain",
       "approved_on": "2026-11-02"
     },
-    "spotify": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "family-slot-your-account-1-month",
-          "label": "Family slot (your account)",
-          "bdt": 129,
-          "duration": "1 month",
-          "access_type": "shared"
-        },
-        {
-          "plan_id": "official-bd-individual-guide-1-month",
-          "label": "Official BD Individual (guide)",
-          "bdt": 219,
-          "duration": "1 month",
-          "access_type": "official"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
-    "youtube-premium": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "family-slot-your-gmail-1-month",
-          "label": "Family slot (your Gmail)",
-          "bdt": 149,
-          "duration": "1 month",
-          "access_type": "shared"
-        },
-        {
-          "plan_id": "official-bd-individual-guide-1-month",
-          "label": "Official BD Individual (guide)",
-          "bdt": 239,
-          "duration": "1 month",
-          "access_type": "official"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
     "prime-video": {
       "mode": "fixed",
       "plans": [
@@ -1011,27 +969,6 @@
           "bdt": 899,
           "duration": "1 month",
           "access_type": "personal"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
-    "hoichoi": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "starter-shared-budget-1-month",
-          "label": "Starter Shared (budget)",
-          "bdt": 299,
-          "duration": "1 month",
-          "access_type": "shared"
-        },
-        {
-          "plan_id": "official-yearly-guide-gift-1-year",
-          "label": "Official Yearly (guide/gift)",
-          "bdt": 599,
-          "duration": "1 year",
-          "access_type": "official"
         }
       ],
       "approved_by": "CEO Emon Hossain",
@@ -1289,48 +1226,6 @@
       "approved_by": "CEO Emon Hossain",
       "approved_on": "2026-11-02"
     },
-    "chorki": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "yearly-official-year",
-          "label": "Yearly (official)",
-          "bdt": 599,
-          "duration": "year",
-          "access_type": "personal"
-        },
-        {
-          "plan_id": "monthly-activation-month",
-          "label": "Monthly activation",
-          "bdt": 99,
-          "duration": "month",
-          "access_type": "personal"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
-    "bongo-bd": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "monthly-premium-month",
-          "label": "Monthly Premium",
-          "bdt": 149,
-          "duration": "month",
-          "access_type": "personal"
-        },
-        {
-          "plan_id": "yearly-premium-year",
-          "label": "Yearly Premium",
-          "bdt": 999,
-          "duration": "year",
-          "access_type": "personal"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
     "truecaller-premium": {
       "mode": "fixed",
       "plans": [
@@ -1415,27 +1310,6 @@
       "approved_by": "CEO Emon Hossain",
       "approved_on": "2026-11-02"
     },
-    "pandapro": {
-      "mode": "fixed",
-      "plans": [
-        {
-          "plan_id": "monthly-month",
-          "label": "Monthly",
-          "bdt": 299,
-          "duration": "month",
-          "access_type": "personal"
-        },
-        {
-          "plan_id": "6-months-6months",
-          "label": "6 Months",
-          "bdt": 1299,
-          "duration": "6months",
-          "access_type": "personal"
-        }
-      ],
-      "approved_by": "CEO Emon Hossain",
-      "approved_on": "2026-11-02"
-    },
     "pubg-royale-pass": {
       "mode": "fixed",
       "plans": [
@@ -1481,6 +1355,944 @@
       "mode": "inquiry",
       "plans": [],
       "note": "Price on Request — EXEC-010 commercial HOLD. Another business unit's package; not part of the CEO-approved SaveOnSub pricebook. No fixed price is published."
+    },
+    "3d-ai-studio": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "abacus-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "adcreative": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "adobe-express": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "ahrefs": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "aippt": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "airtable": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "aiva": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "akool": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "alibaba-cloud-model-studio": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "animoto": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "answerthepublic": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "anyspeech": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "anyword": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "argil": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "artbreeder": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "arthize": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "arvow": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "augment": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "auphonic": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "autogpt": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "bardeen": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "base44": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "beautiful-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "bolt": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "boomy": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "brain-fm": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "captions": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "cartesia": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "cascadeur": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "chatbase": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "chathub": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "choppity": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "civitai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "claid-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "cleanvoice": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "clickup": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "clipdrop": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "colossyan": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "consensus": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "copy-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "copyleaks": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "d-id": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "decktopus": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "deepl": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "deepmotion": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "designs-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "devin": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "dify": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "docsbot": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "dubverse": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "elai-io": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "elicit": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "fathom": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "figma": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "filmora": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "fireflies": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "fliki": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "fotor": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "frase": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "genspark": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "google-ai-ultra": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "google-workspace": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "granola": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "gumloop": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "hailuo": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "higgsfield": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "hootsuite": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "hubspot": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "hyperwrite": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "jenni": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "jetbrains-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "julius": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "kagi": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "kimi": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "krea": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "krisp": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "lalal-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "lightroom": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "lindy": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "lm-studio": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "loom": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "lovable": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "ltx-studio": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "luma": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "magnific-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "mailchimp": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "make": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "meetgeek": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "meta-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "miro": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "monica": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "moz": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "musicgpt": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "n8n": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "napkin": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "ocoya": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "ollama": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "paperguide": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "photoroom": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "pictory": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "pitch": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "pixlr": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "pixverse": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "plus-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "poe": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "polymer": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "predis": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "qodo": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "quizlet": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "read-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "recraft": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "relevance-ai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "rytr": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "scispace": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "scite": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "se-ranking": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "simplified": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "slidesai": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "soundraw": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "speechify": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "stable-audio": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "sudowrite": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "surfer-seo": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "tavus": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "timeos": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "tldv": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "veed": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "vidu": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "vizard": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "wolfram-alpha": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "wordtune": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "yoodli": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
+    },
+    "zapier": {
+      "mode": "inquiry",
+      "plans": [],
+      "approved_by": "CEO Emon Hossain",
+      "approved_on": "2026-12-14",
+      "note": "Price on request: ask SaveOnSub on WhatsApp for the current plan, access method and price before you pay."
     }
   }
 }

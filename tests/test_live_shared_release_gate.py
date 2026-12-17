@@ -48,8 +48,10 @@ class LiveSharedReleaseGate(unittest.TestCase):
 
     def test_current_inventory_all_shared_are_held_by_effective_policy(self):
         inventory = gate.restricted_inventory()
-        self.assertEqual(43, len(inventory))
-        self.assertEqual(57, sum(map(len, inventory.values())))
+        # 43 groups / 57 SKUs before the 2026-12-14 brand takedown withdrew grammarly and canva-pro;
+        # 41 / 55 before the 2026-12-14 local-payable delist removed spotify, youtube-premium and their kin
+        self.assertEqual(38, len(inventory))
+        self.assertEqual(52, sum(map(len, inventory.values())))
 
     def test_approved_personal_card_with_held_notice_passes(self):
         html = '<link rel="canonical" href="https://saveonsub.com/p/demo">' + \
