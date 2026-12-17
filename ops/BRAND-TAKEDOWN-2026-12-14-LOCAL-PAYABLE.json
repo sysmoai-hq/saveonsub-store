@@ -1,0 +1,14 @@
+{
+  "decision": "SOS-CEO-20261214-DELIST-LOCAL-PAYABLE",
+  "approved_by": "CEO Emon Hossain",
+  "approved_on": "2026-12-14",
+  "reason": "CEO rule of 2026-12-14: no business lists a subscription that a Bangladeshi can pay for directly with bKash, Nagad, a local card or mobile-operator billing; only products that need an international payment method stay. Named: Hoichoi, Chorki, Bongo, Foodpanda pro, Spotify Premium, YouTube Premium and YouTube Music Premium.",
+  "products": ["hoichoi", "chorki", "bongo-bd", "pandapro", "spotify", "youtube-premium"],
+  "guides": ["netflix-spotify-youtube-premium-price-bd"],
+  "directory_tools": ["hoichoi", "spotify-premium", "youtube-premium"],
+  "brand_pattern": "hoichoi|chorki|\\bbongo\\b|pandapro|foodpanda|spotify|(?<!TB\\+, )youtube[ -]premium(?! lite)|youtube music|হইচই|চরকি|বঙ্গ বিডি|ফুডপান্ডা|স্পটিফাই|ইউটিউব প্রিমিয়াম|ইউটিউব মিউজিক",
+  "redirect_to": {"en": "/all", "bn": "/bn/all"},
+  "guide_redirects": {"netflix-spotify-youtube-premium-price-bd": "/p/netflix"},
+  "pattern_note": "YouTube Premium Lite (a Google AI Pro extra) and YouTube Premium listed as a Google AI Ultra benefit ('20 TB+, YouTube Premium') are provider facts about Google plans, not offers, so the pattern leaves them alone.",
+  "note": "Same enforcement as ops/BRAND-TAKEDOWN-2026-12-14.json. These products are also removed from catalog.json, the pricebook, the UTSHO export (sos-prices.json rows 2.1, 2.2, 3.18, 3.19, 4.2, 5.1 and 6.1) and the /ai-tools directory export; brand_takedown.py fails the build if any page, link, price, search entry or offer comes back. The Netflix/Spotify/YouTube price guide is removed and 301s to /p/netflix, the only product it still covered. UTSHO should retire the same rows (and 20.1) at the source so the next export does not bring them back."
+}

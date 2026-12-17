@@ -88,11 +88,19 @@ def load() -> dict:
     if index.get("business_id") != "sos":
         raise SystemExit("[ai-tools] UTSHO directory export is not SaveOnSub's")
     prices = json.loads((SRC / "sos-prices.json").read_text(encoding="utf-8"))
+    # Brand takedown (CEO 2026-12-14): no SaveOnSub price or order button for Grammarly/Canva;
+    # the directory keeps only the plain tool facts.
+    from brand_takedown import taken_down_row
+    gone = {r["ref"] for r in prices["prices"] if taken_down_row(r)}
+    prices["prices"] = [r for r in prices["prices"] if r["ref"] not in gone]
+    for t in index["tools"]:
+        t["sos"] = [ref for ref in t.get("sos") or [] if ref not in gone]
     full = {}
     for c in index["categories"]:
         for t in json.loads((SRC / "directory" / "tools" / f"{c['key']}.json").read_text(encoding="utf-8"))["tools"]:
+            t["sos"] = [ref for ref in t.get("sos") or [] if ref not in gone]
             full[t["slug"]] = t
-    rows = {r["ref"]: r for r in prices["prices"]}
+    rows ={r["ref"]: r for r in prices["prices"]}
     for t in index["tools"]:
         t["what"] = {k: v if safe(v) else "" for k, v in t["what"].items()}
     for t in full.values():

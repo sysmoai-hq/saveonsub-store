@@ -99,7 +99,7 @@ def kinds_of(plans: list[dict]) -> list[str]:
 #   canva-pro:        Bangladesh checkout bills BDT; USD reference unconfirmed
 #   netflix, spotify, google-ai-pro: Bangladesh facts differ from the USD shown
 UNVERIFIED_PROVIDER_USD = frozenset({
-    "chatgpt-business", "canva-pro", "netflix", "spotify", "google-ai-pro",
+    "chatgpt-business", "canva-pro", "netflix", "google-ai-pro",
 })
 
 
