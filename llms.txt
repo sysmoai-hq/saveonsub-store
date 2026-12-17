@@ -13,7 +13,6 @@
 
 ## Official provider prices in Bangladesh (provider facts, not SaveOnSub prices)
 - Google AI Pro: ৳2,500/month and Google AI Plus: ৳600/month on Google's Bangladesh page — https://gemini.google/bd/subscriptions/?hl=bn (verified 2026-10-23).
-- Spotify Premium Bangladesh: Individual ৳219/month, Student ৳109, Duo ৳299, Family ৳379 — https://www.spotify.com/bd-en/premium/ (verified 2026-10-23).
 - For every other provider, check the provider's own pricing page linked from the SaveOnSub product page; checkout currency and tax can differ.
 
 ## Catalog (Price on Request)
@@ -55,10 +54,7 @@
 - Notion Business + AI (Workspace & Productivity): price on request — https://saveonsub.com/p/notion-ai.html
 - Gamma Pro (Workspace & Productivity): price on request — https://saveonsub.com/p/gamma.html
 - Netflix (Entertainment): price on request — https://saveonsub.com/p/netflix.html
-- Spotify Premium (Entertainment): price on request — https://saveonsub.com/p/spotify.html
-- YouTube Premium (Entertainment): price on request — https://saveonsub.com/p/youtube-premium.html
 - Prime Video (Entertainment): price on request — https://saveonsub.com/p/prime-video.html
-- Hoichoi (Entertainment): price on request — https://saveonsub.com/p/hoichoi.html
 - Coursera Plus (Education & Career): price on request — https://saveonsub.com/p/coursera-plus.html
 - LinkedIn Premium Career (Education & Career): price on request — https://saveonsub.com/p/linkedin-premium.html
 - NordVPN (VPN & Security): price on request — https://saveonsub.com/p/nordvpn.html
@@ -81,14 +77,145 @@
 - 🎁 Freelancer Bundle (3 tools) (Bundles): price on request — https://saveonsub.com/p/aips-freelancer-bundle.html
 - 🏢 Business AI Package (Bundles): price on request — https://saveonsub.com/p/aips-business-package.html
 - 🏢 B2B AI Implementation Service (Bundles): price on request — https://saveonsub.com/p/aips-b2b-implementation.html
-- Chorki (Entertainment): price on request — https://saveonsub.com/p/chorki.html
-- Bongo BD Premium (Entertainment): price on request — https://saveonsub.com/p/bongo-bd.html
 - Truecaller Premium (VPN & Security): price on request — https://saveonsub.com/p/truecaller-premium.html
 - DeepSeek (AI Assistants): price on request — https://saveonsub.com/p/deepseek.html
 - Adobe Creative Cloud (AI Image & Design): price on request — https://saveonsub.com/p/adobe-creative-cloud.html
 - Tinder Plus (BD Lifestyle): price on request — https://saveonsub.com/p/tinder-plus.html
-- Foodpanda pro (BD Lifestyle): price on request — https://saveonsub.com/p/pandapro.html
 - PUBG Mobile Royal Pass (Gaming): price on request — https://saveonsub.com/p/pubg-royale-pass.html
+- 3D AI Studio (AI Image & Design): price on request — https://saveonsub.com/p/3d-ai-studio.html
+- Abacus.AI ChatLLM (AI Assistants): price on request — https://saveonsub.com/p/abacus-ai.html
+- AdCreative.ai (Workspace & Productivity): price on request — https://saveonsub.com/p/adcreative.html
+- Adobe Express (AI Image & Design): price on request — https://saveonsub.com/p/adobe-express.html
+- Ahrefs (Workspace & Productivity): price on request — https://saveonsub.com/p/ahrefs.html
+- AiPPT (Workspace & Productivity): price on request — https://saveonsub.com/p/aippt.html
+- Airtable (Workspace & Productivity): price on request — https://saveonsub.com/p/airtable.html
+- AIVA (AI Voice & Music): price on request — https://saveonsub.com/p/aiva.html
+- Akool (AI Video): price on request — https://saveonsub.com/p/akool.html
+- Alibaba Cloud Model Studio (AI Assistants): price on request — https://saveonsub.com/p/alibaba-cloud-model-studio.html
+- Animoto (AI Video): price on request — https://saveonsub.com/p/animoto.html
+- AnswerThePublic (Workspace & Productivity): price on request — https://saveonsub.com/p/answerthepublic.html
+- AnySpeech (AI Voice & Music): price on request — https://saveonsub.com/p/anyspeech.html
+- Anyword (Workspace & Productivity): price on request — https://saveonsub.com/p/anyword.html
+- Argil (AI Video): price on request — https://saveonsub.com/p/argil.html
+- Artbreeder (AI Image & Design): price on request — https://saveonsub.com/p/artbreeder.html
+- Arthize (Workspace & Productivity): price on request — https://saveonsub.com/p/arthize.html
+- Arvow (AI Writing): price on request — https://saveonsub.com/p/arvow.html
+- Augment (AI Code & Dev): price on request — https://saveonsub.com/p/augment.html
+- Auphonic (AI Voice & Music): price on request — https://saveonsub.com/p/auphonic.html
+- AutoGPT (Workspace & Productivity): price on request — https://saveonsub.com/p/autogpt.html
+- Bardeen (Workspace & Productivity): price on request — https://saveonsub.com/p/bardeen.html
+- Base44 (AI Code & Dev): price on request — https://saveonsub.com/p/base44.html
+- Beautiful.ai (Workspace & Productivity): price on request — https://saveonsub.com/p/beautiful-ai.html
+- Bolt.new (AI Code & Dev): price on request — https://saveonsub.com/p/bolt.html
+- Boomy (AI Voice & Music): price on request — https://saveonsub.com/p/boomy.html
+- Brain.fm (AI Voice & Music): price on request — https://saveonsub.com/p/brain-fm.html
+- Captions (AI Video): price on request — https://saveonsub.com/p/captions.html
+- Cartesia (AI Voice & Music): price on request — https://saveonsub.com/p/cartesia.html
+- Cascadeur (AI Image & Design): price on request — https://saveonsub.com/p/cascadeur.html
+- Chatbase (Workspace & Productivity): price on request — https://saveonsub.com/p/chatbase.html
+- ChatHub (AI Assistants): price on request — https://saveonsub.com/p/chathub.html
+- Choppity (AI Video): price on request — https://saveonsub.com/p/choppity.html
+- Civitai (AI Image & Design): price on request — https://saveonsub.com/p/civitai.html
+- Claid.ai (AI Image & Design): price on request — https://saveonsub.com/p/claid-ai.html
+- Cleanvoice AI (AI Voice & Music): price on request — https://saveonsub.com/p/cleanvoice.html
+- ClickUp (Workspace & Productivity): price on request — https://saveonsub.com/p/clickup.html
+- Clipdrop (AI Image & Design): price on request — https://saveonsub.com/p/clipdrop.html
+- Colossyan (AI Video): price on request — https://saveonsub.com/p/colossyan.html
+- Consensus (AI Assistants): price on request — https://saveonsub.com/p/consensus.html
+- Copy.ai (AI Writing): price on request — https://saveonsub.com/p/copy-ai.html
+- Copyleaks (AI Assistants): price on request — https://saveonsub.com/p/copyleaks.html
+- D-ID (AI Video): price on request — https://saveonsub.com/p/d-id.html
+- Decktopus (Workspace & Productivity): price on request — https://saveonsub.com/p/decktopus.html
+- DeepL (AI Writing): price on request — https://saveonsub.com/p/deepl.html
+- DeepMotion (AI Image & Design): price on request — https://saveonsub.com/p/deepmotion.html
+- Designs.ai (AI Image & Design): price on request — https://saveonsub.com/p/designs-ai.html
+- Devin (AI Code & Dev): price on request — https://saveonsub.com/p/devin.html
+- Dify AI (Workspace & Productivity): price on request — https://saveonsub.com/p/dify.html
+- DocsBot AI (Workspace & Productivity): price on request — https://saveonsub.com/p/docsbot.html
+- Dubverse (AI Voice & Music): price on request — https://saveonsub.com/p/dubverse.html
+- Elai.io (AI Video): price on request — https://saveonsub.com/p/elai-io.html
+- Elicit (AI Assistants): price on request — https://saveonsub.com/p/elicit.html
+- Fathom (Workspace & Productivity): price on request — https://saveonsub.com/p/fathom.html
+- Figma (AI Image & Design): price on request — https://saveonsub.com/p/figma.html
+- Filmora AI (AI Video): price on request — https://saveonsub.com/p/filmora.html
+- Fireflies.ai (Workspace & Productivity): price on request — https://saveonsub.com/p/fireflies.html
+- Fliki (AI Video): price on request — https://saveonsub.com/p/fliki.html
+- Fotor (AI Image & Design): price on request — https://saveonsub.com/p/fotor.html
+- Frase (Workspace & Productivity): price on request — https://saveonsub.com/p/frase.html
+- Genspark (AI Assistants): price on request — https://saveonsub.com/p/genspark.html
+- Google AI Ultra (AI Assistants): price on request — https://saveonsub.com/p/google-ai-ultra.html
+- Google Workspace + Gemini (Workspace & Productivity): price on request — https://saveonsub.com/p/google-workspace.html
+- Granola (Workspace & Productivity): price on request — https://saveonsub.com/p/granola.html
+- Gumloop (Workspace & Productivity): price on request — https://saveonsub.com/p/gumloop.html
+- Hailuo (AI Image & Design): price on request — https://saveonsub.com/p/hailuo.html
+- Higgsfield (AI Video): price on request — https://saveonsub.com/p/higgsfield.html
+- Hootsuite (Workspace & Productivity): price on request — https://saveonsub.com/p/hootsuite.html
+- HubSpot (Workspace & Productivity): price on request — https://saveonsub.com/p/hubspot.html
+- HyperWrite (AI Writing): price on request — https://saveonsub.com/p/hyperwrite.html
+- Jenni (AI Writing): price on request — https://saveonsub.com/p/jenni.html
+- JetBrains AI (AI Code & Dev): price on request — https://saveonsub.com/p/jetbrains-ai.html
+- Julius AI (Workspace & Productivity): price on request — https://saveonsub.com/p/julius.html
+- Kagi (AI Assistants): price on request — https://saveonsub.com/p/kagi.html
+- Kimi (AI Assistants): price on request — https://saveonsub.com/p/kimi.html
+- Krea (AI Image & Design): price on request — https://saveonsub.com/p/krea.html
+- Krisp (Workspace & Productivity): price on request — https://saveonsub.com/p/krisp.html
+- LALAL.AI (AI Voice & Music): price on request — https://saveonsub.com/p/lalal-ai.html
+- Adobe Lightroom (AI Image & Design): price on request — https://saveonsub.com/p/lightroom.html
+- Lindy (Workspace & Productivity): price on request — https://saveonsub.com/p/lindy.html
+- LM Studio (AI Assistants): price on request — https://saveonsub.com/p/lm-studio.html
+- Loom (AI Video): price on request — https://saveonsub.com/p/loom.html
+- Lovable (AI Code & Dev): price on request — https://saveonsub.com/p/lovable.html
+- LTX Studio (AI Video): price on request — https://saveonsub.com/p/ltx-studio.html
+- Luma Dream Machine (AI Video): price on request — https://saveonsub.com/p/luma.html
+- Magnific AI (AI Image & Design): price on request — https://saveonsub.com/p/magnific-ai.html
+- Mailchimp (Workspace & Productivity): price on request — https://saveonsub.com/p/mailchimp.html
+- Make (Workspace & Productivity): price on request — https://saveonsub.com/p/make.html
+- MeetGeek (Workspace & Productivity): price on request — https://saveonsub.com/p/meetgeek.html
+- Meta AI (AI Assistants): price on request — https://saveonsub.com/p/meta-ai.html
+- Miro (Workspace & Productivity): price on request — https://saveonsub.com/p/miro.html
+- Monica (AI Assistants): price on request — https://saveonsub.com/p/monica.html
+- Moz (Workspace & Productivity): price on request — https://saveonsub.com/p/moz.html
+- MusicGPT (AI Voice & Music): price on request — https://saveonsub.com/p/musicgpt.html
+- n8n (Workspace & Productivity): price on request — https://saveonsub.com/p/n8n.html
+- Napkin (Workspace & Productivity): price on request — https://saveonsub.com/p/napkin.html
+- Ocoya (Workspace & Productivity): price on request — https://saveonsub.com/p/ocoya.html
+- Ollama (AI Assistants): price on request — https://saveonsub.com/p/ollama.html
+- Paperguide (AI Assistants): price on request — https://saveonsub.com/p/paperguide.html
+- Photoroom (AI Image & Design): price on request — https://saveonsub.com/p/photoroom.html
+- Pictory (AI Video): price on request — https://saveonsub.com/p/pictory.html
+- Pitch (Workspace & Productivity): price on request — https://saveonsub.com/p/pitch.html
+- Pixlr (AI Image & Design): price on request — https://saveonsub.com/p/pixlr.html
+- PixVerse (AI Video): price on request — https://saveonsub.com/p/pixverse.html
+- Plus AI (Workspace & Productivity): price on request — https://saveonsub.com/p/plus-ai.html
+- Poe (AI Assistants): price on request — https://saveonsub.com/p/poe.html
+- Polymer (Workspace & Productivity): price on request — https://saveonsub.com/p/polymer.html
+- Predis.ai (Workspace & Productivity): price on request — https://saveonsub.com/p/predis.html
+- Qodo (AI Code & Dev): price on request — https://saveonsub.com/p/qodo.html
+- Quizlet (Education & Career): price on request — https://saveonsub.com/p/quizlet.html
+- Read.ai (Workspace & Productivity): price on request — https://saveonsub.com/p/read-ai.html
+- Recraft (AI Image & Design): price on request — https://saveonsub.com/p/recraft.html
+- Relevance AI (Workspace & Productivity): price on request — https://saveonsub.com/p/relevance-ai.html
+- Rytr (AI Writing): price on request — https://saveonsub.com/p/rytr.html
+- SciSpace (AI Assistants): price on request — https://saveonsub.com/p/scispace.html
+- Scite.ai (AI Assistants): price on request — https://saveonsub.com/p/scite.html
+- SE Ranking (Workspace & Productivity): price on request — https://saveonsub.com/p/se-ranking.html
+- Simplified (AI Image & Design): price on request — https://saveonsub.com/p/simplified.html
+- SlidesAI (Workspace & Productivity): price on request — https://saveonsub.com/p/slidesai.html
+- Soundraw (AI Voice & Music): price on request — https://saveonsub.com/p/soundraw.html
+- Speechify (AI Voice & Music): price on request — https://saveonsub.com/p/speechify.html
+- Stable Audio (AI Voice & Music): price on request — https://saveonsub.com/p/stable-audio.html
+- Sudowrite (AI Writing): price on request — https://saveonsub.com/p/sudowrite.html
+- Surfer SEO (Workspace & Productivity): price on request — https://saveonsub.com/p/surfer-seo.html
+- Tavus (AI Video): price on request — https://saveonsub.com/p/tavus.html
+- timeOS (Workspace & Productivity): price on request — https://saveonsub.com/p/timeos.html
+- tl;dv (Workspace & Productivity): price on request — https://saveonsub.com/p/tldv.html
+- Veed.io (AI Video): price on request — https://saveonsub.com/p/veed.html
+- Vidu (AI Video): price on request — https://saveonsub.com/p/vidu.html
+- Vizard (AI Video): price on request — https://saveonsub.com/p/vizard.html
+- Wolfram Alpha Pro (Education & Career): price on request — https://saveonsub.com/p/wolfram-alpha.html
+- Wordtune (AI Writing): price on request — https://saveonsub.com/p/wordtune.html
+- Yoodli (AI Assistants): price on request — https://saveonsub.com/p/yoodli.html
+- Zapier (Workspace & Productivity): price on request — https://saveonsub.com/p/zapier.html
 
 ## Pages
 - Full catalog: https://saveonsub.com/all.html
@@ -105,9 +232,6 @@ A: SaveOnSub is on a commercial HOLD and publishes no fixed prices. Every produc
 
 Q: What is the official Google AI Pro price in Bangladesh?
 A: Google lists Google AI Pro at ৳2,500/month and Google AI Plus at ৳600/month on its Bangladesh page (https://gemini.google/bd/subscriptions/?hl=bn, verified 2026-10-23). Buying directly from Google is an option if you have a supported payment method. SaveOnSub lists Google AI Pro as Price on Request with no checkout.
-
-Q: What is the official Spotify price in Bangladesh?
-A: Spotify lists Premium Individual at ৳219/month, Student ৳109, Duo ৳299 and Family ৳379 for Bangladesh (https://www.spotify.com/bd-en/premium/, verified 2026-10-23).
 
 Q: How can I pay for AI tools or subscriptions in Bangladesh with bKash?
 A: Many providers do not accept bKash directly. Local stores such as SaveOnSub take bKash/Nagad/Rocket after confirming the exact plan and access method in writing. Pay only after you know the access method, the price and the terms.

@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-02",
+  "verified_on": "2026-12-08",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -21,7 +21,7 @@
       "source": "https://runway.com/pricing",
       "findings": "Standard $15/mo ($12 annual-effective, 625 credits), Pro $35/mo ($28, 2250 credits), Max $95/mo ($76, 9500 credits; credits roll over up to 1 month). Unchanged. No price change made.",
       "not_reverified": "The pricing page no longer mentions the Unlimited plan or its switch to Max, so the legacy-extension date (2026-11-30) and the account-sharing policy page were not re-confirmed; carried forward from 2026-09-09. Legacy Unlimited is not sold, so no public price depends on it."
-    },
+    },
     {
       "date": "2026-11-23",
       "method": "direct fetch of runway.com/pricing; WebSearch snippet (help.runwayml.com domain only) for the Unlimited transition page; the 3 help-center pages returned HTTP 403 to automated fetch",
@@ -50,6 +50,13 @@
       "method": "Owner decision on the change seen in the entry above; no new provider read.",
       "findings": "unlimited.legacy_extended_until ('2026-11-30') replaced by unlimited.legacy_transition: Runway's help article says it is moving every Unlimited subscriber to Max in stages starting December 1, 2026 (monthly plans: next three renewals free, then $95 a month; annual plans: unused part refunded, three free months on Max). runway_cohort.py now says the same on the Runway pages (EN and BN) and no longer mentions November 30, 2026. Top-level verified_on advanced to 2026-12-02: every Runway fact the pages publish (plan prices, credits, rollover, Unlimited sales end, transition, credential-sharing policy) was re-read on 2026-12-02.",
       "not_reverified": "unlimited.legacy_monthly_usd (95) and policy.new_individual_plans ('single-user'): not stated on the pages read (the pricing-page plan data carries maxSeats 3/5/10/10 and the article says adding members needs Max, which points the other way); neither is published on any page by runway_cohort.py. They stay as last recorded."
+    },
+    {
+      "date": "2026-12-08",
+      "method": "plain HTTP GET of each listed official page, one request per second, generic named user agent; no sign-in, no retry; 2026-12-08 about 02:30 Dhaka (2026-12-07 20:30 UTC)",
+      "source": "runway.com/pricing ; help.runwayml.com articles 15124877443219, 52068047744019, 18053095835795 (all HTTP 200)",
+      "findings": "Re-read and confirmed, no fact changed. Pricing-page plan data: Free $0 with 125 one-time credits; Standard $15 monthly, $144 billed yearly ($12/month); Pro $35, $336 yearly ($28/month); Max $95, $912 yearly ($76/month). Credits help page: Free 125 one-time credits that do not expire; Standard 625, Pro 2250, Max 9500 a month; Standard and Pro credits expire on the billing date, Max rolls over up to one month. Transition article: Unlimited no longer offered as of June 1, 2026; every Unlimited subscriber moves to Max in stages starting December 1, 2026 (monthly: next three renewals free, then Max at $95 a month; annual: unused part refunded and three free months on Max). Legacy Unlimited FAQ: sharing account credentials violates the Terms of Use and may result in termination.",
+      "not_reverified": "unlimited.legacy_monthly_usd (95) and policy.new_individual_plans ('single-user'): not stated on the pages read, as on 2026-12-02; neither is published on any page by runway_cohort.py. The maxSeats values noted on 2026-12-02 were not found in today's pricing-page data."
     }
   ],
   "official_sources": {

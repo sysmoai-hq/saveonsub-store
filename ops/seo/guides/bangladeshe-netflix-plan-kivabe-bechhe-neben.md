@@ -3,7 +3,7 @@ slug: bangladeshe-netflix-plan-kivabe-bechhe-neben
 lang: bn
 title: বাংলাদেশে Netflix প্ল্যান কীভাবে বেছে নেবেন
 description: Netflix Mobile, Basic, Standard ও Premium প্ল্যানের পার্থক্য, ভিডিও কোয়ালিটি, ডিভাইস ও ইন্টারনেট স্পিড — পরিবারের জন্য কোনটা ভালো, জেনে নিন।
-related: [netflix, prime-video, youtube-premium]
+related: [netflix, prime-video]
 source: Drafted with ChatGPT in the CEO's SaveOnSub project 2026-11-01; reviewed by Claude. Plan specifics are Netflix's published general tiers; readers are told to verify on netflix.com.
 ---
 

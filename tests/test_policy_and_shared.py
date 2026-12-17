@@ -68,7 +68,7 @@ class PolicyAuditTest(unittest.TestCase):
 class SharedOfferTest(unittest.TestCase):
     def test_shared_labels_and_types_are_detected(self):
         products = [product("envato", [{"label": "Shared", "bdt": 1}]),
-                    product("spotify", [{"label": "Family slot (your account)", "bdt": 1}]),
+                    product("family-plan-sample", [{"label": "Family slot (your account)", "bdt": 1}]),
                     product("netflix", [{"label": "1 Screen (private profile)", "bdt": 1}]),
                     product("x", [{"label": "Plan", "bdt": 1, "type": "shared-low"}]),
                     product("ok", [{"label": "Pro — 1 Month", "bdt": 1, "type": "personal"}])]

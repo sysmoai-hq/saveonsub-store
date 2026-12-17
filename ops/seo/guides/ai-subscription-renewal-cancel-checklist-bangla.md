@@ -3,7 +3,7 @@ slug: ai-subscription-renewal-cancel-checklist-bangla
 lang: bn
 title: AI সাবস্ক্রিপশন রিনিউ ও বাতিল — মাস শেষে ঝামেলা এড়ানোর চেকলিস্ট
 description: সাবস্ক্রিপশন কবে শেষ হবে মনে রাখার উপায়, অটো-রিনিউ বন্ধ করা, বাতিলের আগে ডেটা সেভ করা এবং রিনিউ করবেন কি না ঠিক করার সহজ চেকলিস্ট।
-related: [chatgpt-plus, claude-pro, canva-pro]
+related: [chatgpt-plus, claude-pro]
 source: Written by Claude for SaveOnSub 2026-11-17; general checklist with no provider-specific menu steps or prices.
 ---
 
