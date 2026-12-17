@@ -113,6 +113,12 @@ jobs:
       - name: Verify order receipt is a pending request in both languages
         run: python -m unittest -v tests.test_receipt_sequence_truth
 
+      - name: QuillBot, Coursera Plus and Envato Bangla buyer guides (dated official facts, no store price)
+        run: |
+          set -euo pipefail
+          python -m unittest -v tests.test_writing_learning_asset_guides 2>&1 | tee /tmp/wla_guides_tests.log
+          ! grep -q "skipped" /tmp/wla_guides_tests.log || exit 1  # bash ignores set -e for '!' commands
+
       - name: Product SEO staged gate (post-build, same _site artifact)
         run: |
           set -euo pipefail
