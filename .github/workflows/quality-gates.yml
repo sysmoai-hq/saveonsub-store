@@ -71,6 +71,12 @@ jobs:
       - name: Verify every unlicensed shared SKU against the exact staged artifact
         run: python verify_production_shared_skus.py --site-dir _site
 
+      - name: Descript and ElevenLabs Bangla buyer guides (dated official facts, no store price)
+        run: |
+          set -euo pipefail
+          python -m unittest -v tests.test_descript_elevenlabs_guides 2>&1 | tee /tmp/de_guides_tests.log
+          ! grep -q "skipped" /tmp/de_guides_tests.log || exit 1  # bash ignores set -e for '!' commands
+
       - name: Mandatory post-build held-plan and server-catalog acceptance (no skips)
         run: |
           set -euo pipefail
@@ -113,6 +119,12 @@ jobs:
       - name: Verify order receipt is a pending request in both languages
         run: python -m unittest -v tests.test_receipt_sequence_truth
 
+      - name: QuillBot, Coursera Plus and Envato Bangla buyer guides (dated official facts, no store price)
+        run: |
+          set -euo pipefail
+          python -m unittest -v tests.test_writing_learning_asset_guides 2>&1 | tee /tmp/wla_guides_tests.log
+          ! grep -q "skipped" /tmp/wla_guides_tests.log || exit 1  # bash ignores set -e for '!' commands
+
       - name: Product SEO staged gate (post-build, same _site artifact)
         run: |
           set -euo pipefail
@@ -132,17 +144,27 @@ jobs:
       - name: Brand kit pinned files match staged output
         run: python -m unittest -v tests.test_brand_kit_integration
 
+      - name: CapCut Bangla buyer guide (dated official facts, no store price)
+        run: |
+          set -euo pipefail
+          python -m unittest -v tests.test_capcut_guide 2>&1 | tee /tmp/capcut_guide_tests.log
+          ! grep -q "skipped" /tmp/capcut_guide_tests.log || exit 1  # bash ignores set -e for '!' commands
+
       - name: Only CEO-approved prices in staged HTML (EXEC-010 selective unlock)
         run: |
           python hold_content_price_guard.py --check
           python ai_tools_directory.py --check
           python site_seo_hygiene.py --check
           python link_hygiene.py --check
+          python hreflang_integrity.py --check
           python a11y_polish.py --check
           python motion_polish.py --check
+          python bn_guide_hub.py --check
           python tech_motion.py --check
           python category_copy_polish.py --check
           python blog_copy_polish.py --check
+          python guide_article_dates.py --check
+          python -m unittest -v tests.test_guide_article_dates
           python buyer_intent_polish.py --check
           python cross_unit_quarantine.py --check
           python brand_takedown.py --check
