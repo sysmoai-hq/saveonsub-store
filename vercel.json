@@ -5,10 +5,10 @@
   "outputDirectory": "_site",
   "cleanUrls": true,
   "redirects": [
-    { "source": "/subscriptions.html", "destination": "/all.html", "permanent": true },
+    { "source": "/subscriptions.html", "destination": "/all", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/shop", "destination": "/all.html", "permanent": true },
-    { "source": "/products", "destination": "/all.html", "permanent": true }
+    { "source": "/shop", "destination": "/all", "permanent": true },
+    { "source": "/products", "destination": "/all", "permanent": true }
   ],
   "headers": [
     {
