@@ -49,6 +49,7 @@ STEPS = [
     "hreflang_integrity.py",
     "a11y_polish.py",
     "motion_polish.py",
+    "bn_guide_hub.py",
     "tech_motion.py",
     "category_copy_polish.py",
     "buyer_intent_polish.py",
