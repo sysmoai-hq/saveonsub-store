@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-08",
+  "verified_on": "2026-12-21",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -53,6 +53,13 @@
       "source": "chatgpt.com/pricing/ ; help.openai.com articles 6950777, 10421635, 10471989 ; openai.com/index/introducing-chatgpt-go ; openai.com/policies/terms-of-use (all HTTP 200)",
       "findings": "Re-read and confirmed, no fact changed. Help 6950777: Plus $20/month, billed monthly, API usage separate. Go launch article: Go $8/month in the US, pricing localized in some markets. Multi-currency article: BDT listed for Bangladesh; all countries pay by credit and debit cards; bKash not listed. Account-sharing policy (page shows it was updated within the last day; the text read still says the account is for the individual who created it and that sharing login credentials is not allowed) and Terms of Use (may not share account credentials or make the account available to anyone else). Pricing page in Chrome, USD: Free 'Best for trying out ChatGPT'; Go $8/month, may include ads; Plus $20/month with expanded Codex usage, expanded memory and context, projects, scheduled tasks and early access to new features; Pro 'From $100/month', 'Your choice of 3 usage tiers' (Pro 100, Pro 200, Pro 500 named in the comparison table); Business Standard seat $20/month billed annually or $25/month billed monthly; Premium seat $100/month billed annually or $125/month billed monthly; 'For teams of 2–200 employees'. This is the first read since 2026-10-23 that shows the Business Standard and Premium seat USD amounts on OpenAI's own page; they match this file.",
       "not_reverified": "The subscription price of Pro 200 and Pro 500 (the page shows only 'From $100' for Pro and names the tiers; $200 for Pro appears in the older Go launch article). business.max_seats_effective_date (2026-08-24) and business.price_change_note (the 2026-04-02 price cut): not on the pages read. The Business sign-up promotion on the pricing page (sign up by Dec 7, 2x usage through Dec 31) is not recorded as a fact. bd_serp_snapshot and saveonsub_offer_snapshot are not provider pages and were not checked."
+    },
+    {
+      "date": "2026-12-21",
+      "method": "read-only web fetch of the OpenAI help and policy pages, no sign-in, 2026-12-21 (Dhaka); the Go launch article and Terms came back as the fetcher's copies taken 2026-12-20 (UTC). chatgpt.com/pricing cannot be opened in this environment; only the fetcher's copy of 2026-12-15 was available.",
+      "source": "help.openai.com 6950777 and 10421635 ; openai.com/index/introducing-chatgpt-go ; openai.com/policies/terms-of-use ; help.openai.com 10471989 (failed: client error) ; chatgpt.com/pricing (copy of 2026-12-15 only)",
+      "findings": "Published facts re-confirmed: Plus $20/month, API billed separately (help 6950777); Go $8/month US price, localized in some markets, Plus $20, Pro $200 (Go launch article); BDT listed for Bangladesh, all countries pay by credit and debit card, bKash not listed (multi-currency article); Terms of Use: you may not share account credentials or make the account available to anyone else. Pricing copy of 2026-12-15: Go may include ads; Pro offers 3 usage tiers; Business workspaces support up to 200 seats.",
+      "not_reverified": "All dollar amounts on chatgpt.com/pricing (drawn by script; not visible in the copy). Business minimum seats: the 2026-12-15 copy says 'Each Business workspace supports 1–200 seats' while the file says 2; recorded, not applied, until a live read. The copy's Free tagline is 'Intelligence for everyday tasks' and the Plus card no longer names ChatGPT Work; not applied. The account-sharing help article did not load. business.max_seats_effective_date and business.price_change_note are not on any page read."
     }
   ],
   "market": "Bangladesh",

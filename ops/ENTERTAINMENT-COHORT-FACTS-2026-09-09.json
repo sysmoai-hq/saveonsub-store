@@ -62,6 +62,13 @@
       "source": "netflix.com/bd/ ; spotify.com/bd-en/premium/ ; support.google.com/youtube answers 6307365, 12156000, 10239146 (all HTTP 200; the Netflix page was received whole this time, about 2.1 MB)",
       "findings": "No fact changed. Netflix BD (plan data embedded in netflix.com/bd): Mobile USD 2.99, Basic USD 3.99, Standard USD 7.99, Premium USD 9.99; 'Plans range from USD 2.99 to USD 9.99/month'; quality wording SD (480p) on phone or tablet only, HD (720p), 1080p (Full HD), 4K (Ultra HD) + HDR; simultaneous devices 4 with Premium, 2 with Standard, 1 with Basic. Spotify BD: Individual 219, Duo 299 (couples at the same address), Family 379 (up to 6 members at the same address), Student 109; new Individual users 3 months for BDT 0, offer ends 31 December 2026. YouTube help: Bangladesh is in the Premium country list and on the payment page; family members must live at the same residential address as the manager, with an electronic check-in every 30 days; no BDT price is published on these pages.",
       "not_reverified": "Netflix 'does not bill Bangladesh in BDT': no page says this in words; it is an inference from the USD-only price display. Mobile '1 screen' is not stated as a number in the strings read (the page says phone or tablet only). The actual YouTube BDT checkout price is not published here and was not checked. spotify.promo.ends is 2026-12-31: the promo block will need a new read on or after 2027-01-01."
+    },
+    {
+      "date": "2026-12-21",
+      "method": "Spotify and the three YouTube help pages read once in a cloud browser, not signed in, 2026-12-21 (Dhaka). netflix.com/bd was opened in the same browser but redirected to the US site.",
+      "source": "spotify.com/bd-en/premium ; support.google.com/youtube answers 6307365, 12156000, 10239146 ; netflix.com/bd (redirected to netflix.com, US)",
+      "findings": "Spotify BD, no change: Individual BDT 219/month (new users 3 months for BDT 0, offer ends 31 December 2026), Duo BDT 299 for couples at the same address, Family BDT 379 for up to 6 members at the same address, Student BDT 109/month (now shown as 2 months for BDT 109, then BDT 109). YouTube, no change: Bangladesh is in the Premium locations list and on the payment-methods country list; family members must live at the same residential address as the manager, with an electronic check-in every 30 days.",
+      "not_reverified": "All Netflix facts: the browser was sent to the US Netflix site (US$8.99 ad-supported plan), so the Bangladesh plan names, USD prices, quality and screen counts could not be seen. verified_on intentionally NOT bumped: Netflix BD prices are published on p/netflix.html and need a read from a Bangladesh location."
     }
   ],
   "netflix": {
