@@ -52,6 +52,8 @@ def homepage_price_issues(products, html, policy):
             issues.append(f'{prefix}: malformed plans; expected a list')
             continue
         rule = policy.get('approved_products', {}).get(pid, {})
+        if rule.get('withdrawn'):
+            continue  # no longer sold (UTSHO removal or brand takedown); the build drops its card
         inquiry = (product.get('request_price') is True
                    and product.get('pricing_status') == 'price-review-required'
                    and ((rule.get('mode') == 'inquiry' and not rule.get('plans'))

@@ -122,26 +122,6 @@
     "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল Gemini অ্যাপ ব্যবহার করে Google AI Pro-এর উপলব্ধ সুবিধাগুলো ব্যবহার করা যায়। যে যোগ্য Google অ্যাকাউন্টে সাবস্ক্রিপশন রয়েছে, সেই অ্যাকাউন্টে লগইন করতে হবে। চাইলে মোবাইলের সাপোর্টেড ব্রাউজার থেকে gemini.google.com ওয়েবসাইটেও Gemini ব্যবহার করা যায়। ডিভাইস, ভাষা, দেশ ও অ্যাকাউন্টের যোগ্যতা অনুযায়ী কিছু ফিচারের পার্থক্য থাকতে পারে।"
    ]
   ],
-  "canva-pro": [
-   [
-    "What is Canva Pro?",
-    "Canva Pro is a paid subscription plan for Canva, an online visual design platform. It provides premium templates, stock photos, graphics, videos, and extra design tools such as Brand Kit, background removal, and design resizing. It can be used for presentations, social media graphics, posters, and marketing materials. Available features may change over time.",
-    "Canva Pro কী?",
-    "Canva Pro হলো অনলাইন ডিজাইন প্ল্যাটফর্ম Canva-এর একটি পেইড সাবস্ক্রিপশন প্ল্যান। এতে প্রিমিয়াম টেমপ্লেট, স্টক ছবি, গ্রাফিক্স, ভিডিও এবং Brand Kit, ব্যাকগ্রাউন্ড রিমুভার ও ডিজাইনের সাইজ পরিবর্তনের মতো অতিরিক্ত টুল পাওয়া যায়। প্রেজেন্টেশন, সোশ্যাল মিডিয়া পোস্ট, পোস্টার ও মার্কেটিং ম্যাটেরিয়াল তৈরিতে এটি ব্যবহার করা যায়। সময়ের সঙ্গে ফিচার পরিবর্তিত হতে পারে।"
-   ],
-   [
-    "What is the difference between Canva Free and Canva Pro?",
-    "Canva Free provides essential design tools, templates, and a selection of free photos and graphics. Canva Pro adds a larger library of premium templates and assets, plus tools such as Brand Kit, background removal, and design resizing. Both versions let you create and edit designs. Exact features depend on Canva's current plan terms.",
-    "Canva Free এবং Canva Pro-এর মধ্যে পার্থক্য কী?",
-    "Canva Free-তে সাধারণ ডিজাইন টুল, টেমপ্লেট এবং কিছু ফ্রি ছবি ও গ্রাফিক্স ব্যবহার করা যায়। Canva Pro-তে আরও বেশি প্রিমিয়াম টেমপ্লেট ও অ্যাসেট এবং Brand Kit, ব্যাকগ্রাউন্ড সরানো ও ডিজাইনের সাইজ পরিবর্তনের মতো ফিচার পাওয়া যায়। দুটি ভার্সনেই ডিজাইন তৈরি ও এডিট করা যায়। নির্দিষ্ট ফিচার Canva-এর বর্তমান প্ল্যান অনুযায়ী পরিবর্তিত হতে পারে।"
-   ],
-   [
-    "Can I use Canva Pro on an Android phone or iPhone?",
-    "Yes. Canva Pro works on supported Android phones and iPhones through the official Canva app. Sign in with the Canva account that has the Pro subscription. Canva also works in supported browsers. Some editing tools may differ between mobile and desktop.",
-    "Android ফোন বা iPhone-এ কি Canva Pro ব্যবহার করা যায়?",
-    "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল Canva অ্যাপ দিয়ে Canva Pro ব্যবহার করা যায়। যে Canva অ্যাকাউন্টে Pro সাবস্ক্রিপশন রয়েছে, সেই অ্যাকাউন্টে লগইন করলে Pro ফিচারগুলো পাওয়া যাবে। সাপোর্টেড ব্রাউজার দিয়েও Canva ব্যবহার করা যায়। তবে কিছু এডিটিং টুল মোবাইল ও কম্পিউটারে আলাদা হতে পারে।"
-   ]
-  ],
   "netflix": [
    [
     "What is Netflix?",
@@ -160,26 +140,6 @@
     "Yes. Netflix works on supported Android phones and iPhones through the official Netflix app. Sign in with an active membership to stream over the internet. Selected titles can be downloaded for offline viewing on supported devices and plans, depending on content licensing.",
     "Android ফোন বা iPhone-এ কি Netflix দেখা যায়?",
     "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল Netflix অ্যাপ দিয়ে সিনেমা ও সিরিজ দেখা যায়। সক্রিয় সাবস্ক্রিপশন দিয়ে লগইন করে ইন্টারনেটে স্ট্রিম করতে পারবেন। সাপোর্টেড ডিভাইস ও প্ল্যানে নির্দিষ্ট কিছু কনটেন্ট ডাউনলোড করে অফলাইনেও দেখা যায়, যা কনটেন্টের লাইসেন্সের ওপর নির্ভর করে।"
-   ]
-  ],
-  "youtube-premium": [
-   [
-    "What is YouTube Premium?",
-    "YouTube Premium is YouTube's paid membership. It lets you watch most videos without ads, download supported videos for offline viewing, and play videos in the background on mobile. It includes YouTube Music Premium. Creator-embedded promotions can still appear. Features may change over time.",
-    "YouTube Premium কী?",
-    "YouTube Premium হলো YouTube-এর একটি পেইড মেম্বারশিপ। এতে বেশিরভাগ ভিডিও বিজ্ঞাপন ছাড়া দেখা, সাপোর্টেড ভিডিও ডাউনলোড করে অফলাইনে দেখা এবং মোবাইলে ব্যাকগ্রাউন্ডে ভিডিও চালানো যায়। এর সঙ্গে YouTube Music Premium-ও থাকে। তবে ভিডিওর ভেতরে ক্রিয়েটরের নিজস্ব প্রচারণা থাকতে পারে। সময় অনুযায়ী ফিচার পরিবর্তিত হতে পারে।"
-   ],
-   [
-    "What is the difference between YouTube Free and YouTube Premium?",
-    "Free YouTube lets you watch, search, subscribe and make playlists, generally with ads. Premium adds ad-free viewing for most videos, offline downloads of supported content, background play on mobile, and YouTube Music Premium. Some features vary by device, region, and content.",
-    "YouTube Free এবং YouTube Premium-এর মধ্যে পার্থক্য কী?",
-    "ফ্রি YouTube-এ ভিডিও দেখা, খোঁজা, চ্যানেল সাবস্ক্রাইব ও প্লেলিস্ট তৈরি করা যায়, তবে সাধারণত বিজ্ঞাপন আসে। Premium-এ বেশিরভাগ ভিডিও বিজ্ঞাপন ছাড়া দেখা, সাপোর্টেড ভিডিও অফলাইনে ডাউনলোড, মোবাইলে Background Play এবং YouTube Music Premium পাওয়া যায়। ডিভাইস, দেশ ও কনটেন্ট অনুযায়ী কিছু পার্থক্য থাকতে পারে।"
-   ],
-   [
-    "Can I use YouTube Premium on an Android phone or iPhone?",
-    "Yes. YouTube Premium works in the official YouTube app on supported Android phones and iPhones. Sign in with the Google Account that has the membership to watch ad-free, download supported videos, and use background play. Music Premium benefits are in the YouTube Music app.",
-    "Android ফোন বা iPhone-এ কি YouTube Premium ব্যবহার করা যায়?",
-    "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল YouTube অ্যাপে YouTube Premium ব্যবহার করা যায়। যে Google অ্যাকাউন্টে মেম্বারশিপ আছে সেটিতে লগইন করলে বিজ্ঞাপন ছাড়া দেখা, সাপোর্টেড ভিডিও ডাউনলোড এবং Background Play ব্যবহার করা যায়। Music Premium-এর সুবিধা YouTube Music অ্যাপে পাওয়া যায়।"
    ]
   ],
   "capcut-pro": [
@@ -250,46 +210,6 @@
     "Start with Pro for regular writing, study and coding. Anthropic says Max gives five times the Pro plan's usage every five hours and every week, so it suits people who often reach the Pro limits (checked 24 Nov 2026).",
     "Claude Pro নাকি Claude Max, কোনটা নেব?",
     "নিয়মিত লেখা, পড়াশোনা ও কোডিংয়ের জন্য Pro দিয়ে শুরু করুন। Anthropic-এর তথ্য অনুযায়ী Max-এ প্রতি পাঁচ ঘণ্টা ও প্রতি সপ্তাহে Pro-র পাঁচ গুণ ব্যবহার মেলে; যারা প্রায়ই Pro-র সীমায় পৌঁছান তাদের জন্য এটি মানানসই (২৪ নভেম্বর ২০২৬-এ দেখা)।"
-   ]
-  ],
-  "grammarly": [
-   [
-    "What is Grammarly Premium?",
-    "Grammarly Premium is a paid writing assistance plan from Grammarly. It helps improve English grammar, spelling, punctuation, clarity and style, with sentence rewrite suggestions, tone adjustments and plagiarism detection. It helps with emails, essays, reports, CVs and professional documents. Features vary by plan and may change over time.",
-    "Grammarly Premium কী?",
-    "Grammarly Premium হলো ইংরেজি লেখার মান উন্নত করার জন্য Grammarly-এর একটি পেইড প্ল্যান। এটি গ্রামার, বানান, যতিচিহ্ন, বাক্যের স্পষ্টতা ও লেখার স্টাইল উন্নত করে; বাক্য নতুনভাবে লেখার সাজেশন, টোন পরিবর্তনের পরামর্শ এবং প্লেজিয়ারিজম চেকের সুবিধা আছে। ইমেইল, প্রবন্ধ, রিপোর্ট, সিভি ও প্রফেশনাল ডকুমেন্টে এটি কাজে লাগে। প্ল্যান অনুযায়ী ফিচার পরিবর্তিত হতে পারে।"
-   ],
-   [
-    "What is the difference between Grammarly Free and Grammarly Premium?",
-    "Grammarly Free covers essential grammar, spelling, punctuation and basic tone feedback. Premium adds full-sentence rewrites, advanced clarity and tone suggestions, and plagiarism detection. Features and limits depend on Grammarly's current subscription terms.",
-    "Grammarly Free এবং Grammarly Premium-এর মধ্যে পার্থক্য কী?",
-    "Grammarly Free-তে গ্রামার, বানান, যতিচিহ্ন ও টোনের সাধারণ সাজেশন পাওয়া যায়। Premium-এ পুরো বাক্য নতুনভাবে লেখার পরামর্শ, উন্নত স্পষ্টতা ও টোন সাজেশন এবং প্লেজিয়ারিজম চেক যোগ হয়। ফিচার ও সীমা Grammarly-এর বর্তমান নিয়ম অনুযায়ী বদলাতে পারে।"
-   ],
-   [
-    "Can I use Grammarly Premium on an Android phone or iPhone?",
-    "Yes. Grammarly has official apps for supported Android phones and iPhones. Sign in with your Grammarly account to get writing suggestions while you type in supported apps. Some advanced features differ between mobile, desktop and web.",
-    "Android ফোন বা iPhone-এ কি Grammarly Premium ব্যবহার করা যায়?",
-    "হ্যাঁ। Android ফোন ও iPhone-এর জন্য Grammarly-এর অফিসিয়াল অ্যাপ আছে। Premium অ্যাকাউন্টে লগইন করলে সাপোর্টেড অ্যাপে ইংরেজি লেখার সময় গ্রামার, বানান ও বাক্যের সাজেশন পাওয়া যায়। মোবাইল, কম্পিউটার ও ওয়েবে কিছু উন্নত ফিচার আলাদা হতে পারে।"
-   ]
-  ],
-  "spotify": [
-   [
-    "What is Spotify Premium?",
-    "Spotify Premium is Spotify's paid plan. It lets you listen to music without ad interruptions, download songs, albums and playlists for offline listening, play songs in any order, and choose higher audio quality. Features vary by device, region and plan.",
-    "Spotify Premium কী?",
-    "Spotify Premium হলো Spotify-এর পেইড প্ল্যান। এতে বিজ্ঞাপনের বাধা ছাড়া গান শোনা, গান-অ্যালবাম-প্লেলিস্ট ডাউনলোড করে অফলাইনে শোনা, পছন্দমতো গান চালানো এবং উন্নত অডিও কোয়ালিটির সুবিধা পাওয়া যায়। ডিভাইস, দেশ ও প্ল্যান অনুযায়ী ফিচার আলাদা হতে পারে।"
-   ],
-   [
-    "What is the difference between Spotify Free and Spotify Premium?",
-    "Spotify Free lets you stream music, create playlists and listen to podcasts, generally with ads and some playback limits. Premium adds ad-free music, offline downloads, full playback control and higher audio quality. Some podcasts may still include ads.",
-    "Spotify Free এবং Spotify Premium-এর মধ্যে পার্থক্য কী?",
-    "Spotify Free দিয়ে গান শোনা, প্লেলিস্ট তৈরি ও পডকাস্ট শোনা যায়, তবে সাধারণত বিজ্ঞাপন আসে এবং গান চালানোয় কিছু সীমা থাকে। Premium-এ বিজ্ঞাপনমুক্ত মিউজিক, অফলাইন ডাউনলোড, পুরো প্লেব্যাক নিয়ন্ত্রণ ও উন্নত অডিও কোয়ালিটি পাওয়া যায়। কিছু পডকাস্টে তবুও বিজ্ঞাপন থাকতে পারে।"
-   ],
-   [
-    "Can I use Spotify Premium on an Android phone or iPhone?",
-    "Yes. Spotify Premium works in the official Spotify app on supported Android phones and iPhones. Sign in with the Premium account to stream, make playlists and download music for offline listening; downloads play inside the app and need an active subscription.",
-    "Android ফোন বা iPhone-এ কি Spotify Premium ব্যবহার করা যায়?",
-    "হ্যাঁ। Android ফোন ও iPhone-এ অফিসিয়াল Spotify অ্যাপে Spotify Premium ব্যবহার করা যায়। Premium অ্যাকাউন্টে লগইন করে গান শোনা, প্লেলিস্ট তৈরি ও অফলাইনে শোনার জন্য ডাউনলোড করা যায়; ডাউনলোড করা গান অ্যাপের ভেতরেই চলে এবং সক্রিয় সাবস্ক্রিপশন লাগে।"
    ]
   ],
   "quillbot": [

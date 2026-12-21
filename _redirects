@@ -1,7 +1,74 @@
-/home /index.html 301
-/shop /all.html 301
-/products /all.html 301
-/subscriptions.html /all.html 301
+# Vanity URLs go straight to the clean URL (one hop). Cloudflare Pages already
+# redirects /index.html -> / and /all.html -> /all, so a .html target cost a second hop.
+/home / 301
+/shop /all 301
+/products /all 301
+/subscriptions.html /all 301
+
+# SOS-CEO-20261214-TAKEDOWN (CEO 2026-12-14): Grammarly and Canva pages removed after
+# brand-owner complaints. Cloudflare Pages _redirects cannot answer 410, so they 301 to /all.
+/p/grammarly /all 301
+/p/grammarly.html /all 301
+/bn/p/grammarly /bn/all 301
+/bn/p/grammarly.html /bn/all 301
+/modes/grammarly /all 301
+/modes/grammarly.html /all 301
+/p/canva-pro /all 301
+/p/canva-pro.html /all 301
+/bn/p/canva-pro /bn/all 301
+/bn/p/canva-pro.html /bn/all 301
+/modes/canva-pro /all 301
+/modes/canva-pro.html /all 301
+/p/bundle-starter /all 301
+/p/bundle-starter.html /all 301
+/bn/p/bundle-starter /bn/all 301
+/bn/p/bundle-starter.html /bn/all 301
+/modes/bundle-starter /all 301
+/modes/bundle-starter.html /all 301
+/blog/canva-free-naki-pro-bangladesh-bangla-guide /all 301
+/blog/canva-free-naki-pro-bangladesh-bangla-guide.html /all 301
+
+# SOS-CEO-20261214-DELIST-LOCAL-PAYABLE (CEO 2026-12-14): subscriptions a Bangladeshi can pay for
+# directly (bKash, Nagad, local card or operator billing) are no longer listed. The price guide that
+# covered Spotify and YouTube Premium 301s to Netflix, the only product it still covered.
+/p/hoichoi /all 301
+/p/hoichoi.html /all 301
+/bn/p/hoichoi /bn/all 301
+/bn/p/hoichoi.html /bn/all 301
+/modes/hoichoi /all 301
+/modes/hoichoi.html /all 301
+/p/chorki /all 301
+/p/chorki.html /all 301
+/bn/p/chorki /bn/all 301
+/bn/p/chorki.html /bn/all 301
+/modes/chorki /all 301
+/modes/chorki.html /all 301
+/p/bongo-bd /all 301
+/p/bongo-bd.html /all 301
+/bn/p/bongo-bd /bn/all 301
+/bn/p/bongo-bd.html /bn/all 301
+/modes/bongo-bd /all 301
+/modes/bongo-bd.html /all 301
+/p/pandapro /all 301
+/p/pandapro.html /all 301
+/bn/p/pandapro /bn/all 301
+/bn/p/pandapro.html /bn/all 301
+/modes/pandapro /all 301
+/modes/pandapro.html /all 301
+/p/spotify /all 301
+/p/spotify.html /all 301
+/bn/p/spotify /bn/all 301
+/bn/p/spotify.html /bn/all 301
+/modes/spotify /all 301
+/modes/spotify.html /all 301
+/p/youtube-premium /all 301
+/p/youtube-premium.html /all 301
+/bn/p/youtube-premium /bn/all 301
+/bn/p/youtube-premium.html /bn/all 301
+/modes/youtube-premium /all 301
+/modes/youtube-premium.html /all 301
+/blog/netflix-spotify-youtube-premium-price-bd /p/netflix 301
+/blog/netflix-spotify-youtube-premium-price-bd.html /p/netflix 301
 
 # SOS-P0-003 (CEO 2026-11-11): other business units' pages are not part of SaveOnSub
 /p/aips-* /all 301

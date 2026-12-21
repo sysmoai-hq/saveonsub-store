@@ -13,9 +13,11 @@ STEPS = [
     "provider_fact_freshness.py",
     "catalog_source_hardening.py",
     "apply_pricing_v2.py",
+    "brand_takedown.py --catalog",
     "build_public_catalog.py",
     "catalog_hold_gate.py",
     "stage_deploy.py",
+    "brand_takedown.py --early",
     "release_hardening.py",
     "google_ai_cohort.py",
     "chatgpt_cohort.py",
@@ -41,11 +43,14 @@ STEPS = [
     "sanitize_pricing_v2_legacy.py",
     "hold_content_price_guard.py",
     "blog_copy_polish.py",
+    "guide_article_dates.py",
     "guide_internal_links.py",
     "site_seo_hygiene.py",
     "link_hygiene.py",
+    "hreflang_integrity.py",
     "a11y_polish.py",
     "motion_polish.py",
+    "bn_guide_hub.py",
     "tech_motion.py",
     "category_copy_polish.py",
     "buyer_intent_polish.py",
@@ -59,19 +64,21 @@ STEPS = [
     "bn_buyer_copy.py",
     "store_ux_polish.py",
     "home_visuals.py",
+    "brand_takedown.py",
     "audit_commercial_truth_v2.py",
     "exec003_claims_guard.py",
     "shared_copy_check.py",
     "audit_policy.py",
     "catalog_reconcile.py",
     "cross_unit_quarantine.py",
+    "brand_takedown.py",
 ]
 
 
 def main():
     for script in STEPS:
         print(f"BUILD STEP — {script}", flush=True)
-        subprocess.run([sys.executable, script], check=True)
+        subprocess.run([sys.executable, *script.split()], check=True)
     print("Canonical site build OK", flush=True)
     return 0
 

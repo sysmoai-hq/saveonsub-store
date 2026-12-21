@@ -59,7 +59,7 @@
   // Query-side aliases: Bangla-script brand names and common short forms.
   var SYN = {};
   [['chatgpt', 'gpt chatgpt চ্যাটজিপিটি জিপিটি'], ['gemini', 'জেমিনি'], ['claude', 'ক্লড'],
-   ['canva', 'ক্যানভা'], ['netflix', 'নেটফ্লিক্স'], ['youtube', 'yt ইউটিউব'], ['spotify', 'স্পটিফাই'],
+   ['canva', 'ক্যানভা'], ['netflix', 'নেটফ্লিক্স'], ['youtube', 'yt ইউটিউব'],
    ['grok', 'গ্রক'], ['perplexity', 'পারপ্লেক্সিটি'], ['midjourney', 'mj মিডজার্নি'], ['capcut', 'ক্যাপকাট'],
    ['copilot', 'কোপাইলট'], ['notion', 'নোশন'], ['adobe', 'অ্যাডোবি'], ['google', 'গুগল']]
     .forEach(function (pair) { rawTokens(pair[1]).forEach(function (a) { (SYN[a] = SYN[a] || []).push(pair[0]); }); });

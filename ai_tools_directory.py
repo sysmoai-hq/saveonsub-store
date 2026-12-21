@@ -88,11 +88,19 @@ def load() -> dict:
     if index.get("business_id") != "sos":
         raise SystemExit("[ai-tools] UTSHO directory export is not SaveOnSub's")
     prices = json.loads((SRC / "sos-prices.json").read_text(encoding="utf-8"))
+    # Brand takedown (CEO 2026-12-14): no SaveOnSub price or order button for Grammarly/Canva;
+    # the directory keeps only the plain tool facts.
+    from brand_takedown import taken_down_row
+    gone = {r["ref"] for r in prices["prices"] if taken_down_row(r)}
+    prices["prices"] = [r for r in prices["prices"] if r["ref"] not in gone]
+    for t in index["tools"]:
+        t["sos"] = [ref for ref in t.get("sos") or [] if ref not in gone]
     full = {}
     for c in index["categories"]:
         for t in json.loads((SRC / "directory" / "tools" / f"{c['key']}.json").read_text(encoding="utf-8"))["tools"]:
+            t["sos"] = [ref for ref in t.get("sos") or [] if ref not in gone]
             full[t["slug"]] = t
-    rows = {r["ref"]: r for r in prices["prices"]}
+    rows ={r["ref"]: r for r in prices["prices"]}
     for t in index["tools"]:
         t["what"] = {k: v if safe(v) else "" for k, v in t["what"].items()}
     for t in full.values():
@@ -304,10 +312,12 @@ def category_page(d: dict, c: dict) -> tuple[str, str, str]:
 
 def need_page(d: dict, n: dict) -> tuple[str, str, str]:
     tools = [t for t in d["index"]["tools"] if n["key"] in t["needs"]]
-    intro = (f"Tools that help you {n['en'][0].lower() + n['en'][1:]}. Start with the first few: they are the ones "
+    # A need label is a verb phrase ("Write & debug code") or a noun phrase ("VPN, privacy & safety"),
+    # and may start with an acronym. Keep it whole and unchanged: do not splice it into a sentence.
+    intro = (f"AI tools for this need: {n['en']}. Start with the first few: they are the ones "
              "people ask about most. Compare what each does and its limits, and ask a person on WhatsApp if you are "
              "not sure which one fits your work or budget.")
-    title = f"AI tools to {n['en'][0].lower() + n['en'][1:]} | SAVEONSUB"[:90]
+    title = f"{n['en']}: AI tools compared | SAVEONSUB"[:90]
     desc = f"{len(tools)} AI tools for '{n['en']}', with uses, limits and taka prices, compared for buyers in Bangladesh."
     return title, desc, listing(d, n["en"], n["bn"], intro, tools, n["en"])
 

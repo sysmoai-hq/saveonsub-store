@@ -31,7 +31,7 @@ A_LINK = re.compile(r'<a href="[^"]*aips-[^"]*"[^>]*>.*?</a>', re.S)
 LDJSON = re.compile(r'(<script[^>]+application/ld\+json[^>]*>)(.*?)(</script>)', re.S)
 SITEMAP_URL = re.compile(r"\s*<url>(?:(?!</url>).)*?aips-.*?</url>", re.S)
 # The /modes picker pointed at aips-* bundles; SaveOnSub bundles of similar intent.
-MODE_SWAP = {"aips-student-essentials": "bundle-starter", "aips-freelancer-bundle": "bundle-creator",
+MODE_SWAP = {"aips-student-essentials": "bundle-research", "aips-freelancer-bundle": "bundle-creator",
              "aips-university-pro": "bundle-research", "aips-business-package": "bundle-dev"}
 TEXT_SUFFIX = {".html", ".js", ".txt", ".xml", ".json", ".webmanifest"}
 
@@ -105,6 +105,17 @@ def stage(site: Path) -> int:
     new_js, old_n, new_n = clean_catalog(cat_js.read_text(encoding="utf-8"))
     cat_js.write_text(new_js, encoding="utf-8", newline="\n")
     fix_counts(site, old_n, new_n)
+    # fix_counts only replaces old_n→new_n; a stale source count left by an
+    # earlier catalog change (e.g. 200 when the catalog now has 192) is missed.
+    for allf in (site / "all.html", site / "bn" / "all.html"):
+        if not allf.exists():
+            continue
+        t = allf.read_text(encoding="utf-8")
+        for stale in re.findall(r'"numberOfItems":(\d+),"itemListOrder"', t):
+            if int(stale) != new_n:
+                for a, b in zip(count_patterns(int(stale)), count_patterns(new_n)):
+                    t = t.replace(a, b)
+                allf.write_text(t, encoding="utf-8")
     for f in sorted(site.rglob(f"{TOKEN}*")):
         if f.is_file():
             f.unlink()
