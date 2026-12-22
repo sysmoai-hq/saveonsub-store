@@ -1,3 +1,12 @@
+# Checkpoint — 2026-12-23 (supersedes 2026-11-17 below, kept as history)
+
+- main af56d3a (#273 entertainment facts re-verified 23 Dec). Live: Cloudflare c1386e9d = main af56d3a, deployed 2026-12-22 22:15 UTC; rollback 587b88ad (main 35992e5, 14 Dec).
+- Sitemap truth: 543 URLs; all 543 answered 200 on saveonsub.com after the release.
+- How this release ran: the `production` secret `CLOUDFLARE_API_TOKEN` is invalid (HTTP 401 since at least 2 Dec), so with the CEO's approval the workflow's own gate, build, preflight, publish and verify steps were run from a cloud session with a one-hour scoped Pages token, which was deleted afterwards. `canonical-deploy-manual.yml` itself still cannot deploy until that secret is replaced.
+- Freshness: every `ops/*COHORT-FACTS*.json` must be re-verified within 14 days or `build_site.py` stops. Entertainment is due again by 6 Jan 2027, and the Spotify new-user offer in it ends 31 Dec 2026. The other four cohort files were verified 21 Dec.
+- Always re-read git/PR/Cloudflare state before acting; this file is a pointer, not authority.
+
+---
 # Checkpoint — 2026-11-17 (supersedes cycle 5 below, kept as history)
 
 - main 247265c (#186 Product JSON-LD image fix). Live: Cloudflare b62a3ed7 = main ce942b4; rollback 7b3758b8. 247265c is merged but not yet deployed.
