@@ -65,6 +65,7 @@ STEPS = [
     "store_ux_polish.py",
     "home_visuals.py",
     "brand_takedown.py",
+    "language_annotations.py",
     "audit_commercial_truth_v2.py",
     "exec003_claims_guard.py",
     "shared_copy_check.py",
