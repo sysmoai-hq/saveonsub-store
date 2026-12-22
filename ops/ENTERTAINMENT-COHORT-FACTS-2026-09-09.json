@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-08",
+  "verified_on": "2026-12-23",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -69,12 +69,19 @@
       "source": "spotify.com/bd-en/premium ; support.google.com/youtube answers 6307365, 12156000, 10239146 ; netflix.com/bd (redirected to netflix.com, US)",
       "findings": "Spotify BD, no change: Individual BDT 219/month (new users 3 months for BDT 0, offer ends 31 December 2026), Duo BDT 299 for couples at the same address, Family BDT 379 for up to 6 members at the same address, Student BDT 109/month (now shown as 2 months for BDT 109, then BDT 109). YouTube, no change: Bangladesh is in the Premium locations list and on the payment-methods country list; family members must live at the same residential address as the manager, with an electronic check-in every 30 days.",
       "not_reverified": "All Netflix facts: the browser was sent to the US Netflix site (US$8.99 ad-supported plan), so the Bangladesh plan names, USD prices, quality and screen counts could not be seen. verified_on intentionally NOT bumped: Netflix BD prices are published on p/netflix.html and need a read from a Bangladesh location."
+    },
+    {
+      "date": "2026-12-23",
+      "method": "plain HTTP GET of each listed official page, one request each, one second apart, generic user agent; no browser, no sign-in, no retry; 2026-12-23 about 03:17 Dhaka (2026-12-22 21:16 UTC), from a cloud machine outside Bangladesh",
+      "source": "netflix.com/bd/ ; spotify.com/bd-en/premium/ ; support.google.com/youtube answers 6307365, 12156000, 10239146 (all HTTP 200, no redirect; the Netflix page was received whole, about 2.1 MB, and identified itself as country BD, locale en-BD)",
+      "findings": "No fact changed. Netflix BD: the page's own plan list has four ad-free prices, USD 2.99, 3.99, 7.99 and 9.99; hero line 'Starts at USD 2.99'; FAQ line 'Plans range from USD 2.99 to USD 9.99/month'; quality labels 480p, 720p, 1080p, 4K + HDR; 'For your phone or tablet'; simultaneous devices 4 with Premium, 2 with Standard, 1 with Basic. Spotify BD: Individual 219 (new users 3 months for BDT 0, offer ends 31 December 2026), Duo 299 (couples at the same address), Family 379 (up to 6 family members at the same address), Student 109 (2 months for BDT 109, then BDT 109 a month). YouTube help: Bangladesh is in the Premium locations list and on the payment-methods country list; family members must live at the same residential address as the family manager, with an electronic check-in every 30 days; no BDT price is published on these pages.",
+      "not_reverified": "Netflix plan names are not attached to the four prices in the plan list read (prices and quality labels are separate strings), so the Mobile/Basic/Standard/Premium mapping rests on the ascending order and the earlier reads. The same response also carried sign-up data for the requesting machine's own country (Standard with ads USD 8.99, Standard 19.99, Premium 26.99); those are not Bangladesh prices and were not used. Netflix 'does not bill Bangladesh in BDT' remains an inference from the USD-only display. The Spotify page also shows an e-wallet variant of the new-user offer (BDT 109.50 for 3 months); it is not a published fact here. The Spotify new-user offer ends 31 December 2026 and must be re-read after that date. The actual YouTube BDT checkout price is not published on these pages and was not checked."
     }
   ],
   "netflix": {
     "official_source": "https://www.netflix.com/bd/",
     "currency": "USD",
-    "verified_on": "2026-12-08",
+    "verified_on": "2026-12-23",
     "plans": {
       "Mobile": {
         "price_month": 2.99,
@@ -114,7 +121,7 @@
       "price_bdt": 0,
       "ends": "2026-12-31"
     },
-    "verified_on": "2026-12-08"
+    "verified_on": "2026-12-23"
   },
   "youtube": {
     "availability_source": "https://support.google.com/youtube/answer/6307365?hl=en-EN",
@@ -124,6 +131,6 @@
     "family_same_residential_address": true,
     "family_electronic_check_days": 30,
     "price_policy": "Use live YouTube checkout as authority; verified official help confirms Bangladesh availability and household rules but this cohort does not publish an unverified exact BDT checkout price.",
-    "verified_on": "2026-12-08"
+    "verified_on": "2026-12-23"
   }
 }
