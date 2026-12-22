@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-08",
+  "verified_on": "2026-12-21",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -57,6 +57,13 @@
       "source": "runway.com/pricing ; help.runwayml.com articles 15124877443219, 52068047744019, 18053095835795 (all HTTP 200)",
       "findings": "Re-read and confirmed, no fact changed. Pricing-page plan data: Free $0 with 125 one-time credits; Standard $15 monthly, $144 billed yearly ($12/month); Pro $35, $336 yearly ($28/month); Max $95, $912 yearly ($76/month). Credits help page: Free 125 one-time credits that do not expire; Standard 625, Pro 2250, Max 9500 a month; Standard and Pro credits expire on the billing date, Max rolls over up to one month. Transition article: Unlimited no longer offered as of June 1, 2026; every Unlimited subscriber moves to Max in stages starting December 1, 2026 (monthly: next three renewals free, then Max at $95 a month; annual: unused part refunded and three free months on Max). Legacy Unlimited FAQ: sharing account credentials violates the Terms of Use and may result in termination.",
       "not_reverified": "unlimited.legacy_monthly_usd (95) and policy.new_individual_plans ('single-user'): not stated on the pages read, as on 2026-12-02; neither is published on any page by runway_cohort.py. The maxSeats values noted on 2026-12-02 were not found in today's pricing-page data."
+    },
+    {
+      "date": "2026-12-21",
+      "method": "read-only web fetch of each listed official page, no sign-in, 2026-12-21 (Dhaka); the pricing page and both help articles that loaded came back as the fetcher's copies taken 2026-12-20 (UTC).",
+      "source": "runway.com/pricing ; help.runwayml.com articles 15124877443219 and 18053095835795 (loaded) ; 52068047744019 (failed: client error)",
+      "findings": "No fact changed. Pricing page: Free 125 one-time credits; Standard $15/month or $12/month billed annually, 625 credits/month; Pro $35 or $28, 2,250 credits/month; Max $95 or $76, 9,500 credits/month, credits roll over 1 month; Unlimited is not offered as a plan. Credits article: Free 125 one-time credits that do not expire; Standard and Pro monthly credits expire on the billing date; Max may roll over up to one month. Legacy Unlimited FAQ: sharing account credentials violates the Terms of Use and may end the account.",
+      "not_reverified": "unlimited.new_sales_ended, unlimited.legacy_transition and unlimited.replacement: the transition article did not load today and no other page states them. unlimited.legacy_monthly_usd: no page read states it. policy.new_individual_plans ('single-user'): not stated in these words. Yearly totals ($144, $336, $912) are not printed; only the per-month annual figures are."
     }
   ],
   "official_sources": {
