@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 import sys
 from pricebook import load_policy
+from robots_rules import disallow_cdn_cgi, groups_missing_cdn_cgi
 
 SITE = Path("_site")
 MIGRATION_LASTMOD = "2026-09-09"
@@ -114,8 +115,12 @@ if not robots.is_file():
     raise SystemExit("TECH SEO ERROR — robots.txt missing")
 r = robots.read_text(encoding="utf-8", errors="strict")
 r = re.sub(r"(?m)^Disallow:\s*/(?:checkout|order|track|offline)(?:\.html)?\s*$\n?", "", r)
+r = disallow_cdn_cgi(r)
 r = re.sub(r"\n{3,}", "\n\n", r).strip() + "\n"
 robots.write_text(r, encoding="utf-8")
+open_groups = groups_missing_cdn_cgi(r)
+if open_groups:
+    raise SystemExit(f"TECH SEO ERROR — robots.txt lets {', '.join(open_groups)} crawl /cdn-cgi/")
 
 errors: list[str] = []
 for page in SITE.rglob("*.html"):
