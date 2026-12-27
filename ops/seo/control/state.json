@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-17",
+ "updated": "2026-12-23",
  "last_cycle": 5,
- "main_sha": "247265c",
- "live_deployment": "b62a3ed7 (main ce942b4, 2026-11-17); rollback 7b3758b8; never roll back to f7f1e404 or 1c6b91b9",
+ "main_sha": "af56d3a",
+ "live_deployment": "c1386e9d (main af56d3a, 2026-12-22 22:15 UTC); rollback 587b88ad (main 35992e5); never roll back to f7f1e404 or 1c6b91b9",
  "pricebook_pr": {
   "number": 91,
   "state": "merged long ago; historical"
