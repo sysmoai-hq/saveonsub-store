@@ -6,6 +6,7 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/subscriptions.html", "destination": "/all", "permanent": true },
+    { "source": "/subscriptions", "destination": "/all", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/shop", "destination": "/all", "permanent": true },
     { "source": "/products", "destination": "/all", "permanent": true }

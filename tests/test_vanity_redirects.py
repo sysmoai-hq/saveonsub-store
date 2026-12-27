@@ -20,7 +20,7 @@ class VanityRedirects(unittest.TestCase):
     def test_vanity_urls_go_straight_to_the_clean_url(self):
         got = first_match(RULES)
         self.assertEqual(got["/home"], ["/", "301"])
-        for src in ("/shop", "/products", "/subscriptions.html"):
+        for src in ("/shop", "/products", "/subscriptions.html", "/subscriptions"):
             self.assertEqual(got[src], ["/all", "301"], src)
 
     def test_no_permanent_redirect_targets_a_html_url(self):
@@ -34,7 +34,7 @@ class VanityRedirects(unittest.TestCase):
     def test_vercel_preview_redirects_say_the_same(self):
         got = {r["source"]: r["destination"] for r in json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["redirects"]}
         self.assertEqual(got["/home"], "/")
-        for src in ("/shop", "/products", "/subscriptions.html"):
+        for src in ("/shop", "/products", "/subscriptions.html", "/subscriptions"):
             self.assertEqual(got[src], "/all", src)
 
     def test_targets_exist_as_pages(self):
