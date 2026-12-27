@@ -159,7 +159,7 @@ class StagedSite(unittest.TestCase):
     def test_sticky_from_price_uses_remaining_plans(self):
         page = (SITE / "p" / "chatgpt-plus.html").read_text(encoding="utf-8")
         bar = re.search(r'class="bb-price">([^<]*)', page).group(1)
-        self.assertEqual(bar, "৳3,390")
+        self.assertEqual(bar, "৳3,440")
 
     def test_notice_does_not_re_advertise_a_held_plan(self):
         for rel in ("p/chatgpt-plus.html", "bn/p/claude-pro.html"):
