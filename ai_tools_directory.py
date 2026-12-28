@@ -671,7 +671,27 @@ def build() -> int:
 
 # ------------------------------------------------------------------ check
 
-def check() -> list[str]:
+def check_crosslinks(d: dict) -> list[str]:
+    errors = []
+    for rel, keys in crosslink_targets(d).items():
+        page = SITE / f"{rel}.html"
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        block = re.search(rf"<p {CROSS}[^>]*>.*?</p>", text, re.S)
+        if not block or text.count(CROSS) != 1:
+            errors.append(f"{rel}: link to its AI Tools Directory category missing")
+            continue
+        up = "../" * rel.count("/")
+        if re.findall(r'href="([^"]+)"', block.group(0)) != [f"{up}{SLUG}/c/{k}" for k in keys]:
+            errors.append(f"{rel}: AI Tools Directory category links do not match the source data")
+        for k in keys:
+            if not (SITE / SLUG / "c" / f"{k}.html").exists():
+                errors.append(f"{rel}: links a directory category page that is not staged: {k}")
+    return errors
+
+
+def check(crosslinks: bool = True) -> list[str]:
     errors = []
     d = load()
     expected = pages(d)
@@ -721,21 +741,8 @@ def check() -> list[str]:
                     errors.append(f"{prefix}p/{item['product']}: removed listing without its notice")
                 if "cartAdd(" in text:
                     errors.append(f"{prefix}p/{item['product']}: removed listing still has a cart action")
-    for rel, keys in crosslink_targets(d).items():
-        page = SITE / f"{rel}.html"
-        if not page.exists():
-            continue
-        text = page.read_text(encoding="utf-8")
-        block = re.search(rf"<p {CROSS}[^>]*>.*?</p>", text, re.S)
-        if not block or text.count(CROSS) != 1:
-            errors.append(f"{rel}: link to its AI Tools Directory category missing")
-            continue
-        up = "../" * rel.count("/")
-        if re.findall(r'href="([^"]+)"', block.group(0)) != [f"{up}{SLUG}/c/{k}" for k in keys]:
-            errors.append(f"{rel}: AI Tools Directory category links do not match the source data")
-        for k in keys:
-            if not (SITE / SLUG / "c" / f"{k}.html").exists():
-                errors.append(f"{rel}: links a directory category page that is not staged: {k}")
+    if crosslinks:
+        errors += check_crosslinks(d)
     for name in ("search.json", "prices.json", "tool.js"):
         if not (SITE / SLUG / "data" / name).exists():
             errors.append(f"data/{name} missing")
@@ -749,13 +756,18 @@ def main(argv: list[str]) -> int:
     if not (SRC / "directory" / "index.json").exists():
         raise SystemExit("[ai-tools] ops/utsho/directory missing: run UTSHO scripts/export_sos_site.py")
     if "--crosslinks" in argv:
-        n = cross_link(load())
+        d = load()
+        n = cross_link(d)
+        errors = check_crosslinks(d)
+        for e in errors:
+            print("[ai-tools] FAIL " + e)
         print(f"[ai-tools] linked {n} store page(s) to their directory category")
-        return 0
+        return 1 if errors else 0
     if "--check" not in argv:
         n = build()
         print(f"[ai-tools] staged {n} indexable directory page(s) + 1 noindex tool page")
-    errors = check()
+    # The build step runs before `--crosslinks`, so only `--check` looks for those links.
+    errors = check(crosslinks="--check" in argv)
     for e in errors:
         print("[ai-tools] FAIL " + e)
     if errors:
