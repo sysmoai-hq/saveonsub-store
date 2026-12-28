@@ -20,6 +20,9 @@ Rules kept here:
 - A provider price is shown only for a tool UTSHO marks verified or cross-checked, with its date.
 - A text line that a repository claims guard would reject is dropped, never rewritten.
 - No other business unit's name, link or data. `--check` re-verifies the staged artifact.
+- Store pages link the directory category that covers the same job: each /c/<category> page by the
+  STORE_TO_DIRECTORY table, each /p/<product> page by the category of the tools its approved price
+  rows name. A page with no match gets no link.
 """
 from __future__ import annotations
 
@@ -45,6 +48,22 @@ SHELL_FROM = "all.html"
 OTHER_UNITS = re.compile(r"aipremium|ai premium (shop|tools)|softsuper|aiteampremium|ai team premium|sysmoai|\baips\b", re.I)
 PERIOD = {"month": ("/ month", "/ মাস"), "year": ("/ year", "/ বছর"), "one-time": ("one-time", "এককালীন")}
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+CROSS = "data-ai-tools-crosslink"
+CROSS_MAX = 3
+# Store category page (/c/<slug>) -> directory categories (/ai-tools/c/<key>) for the same job.
+STORE_TO_DIRECTORY = {
+    "ai-assistants": ("assistants", "research", "agents"),
+    "ai-code-dev": ("code", "builders", "api"),
+    "ai-image-design": ("image", "design", "enhance"),
+    "ai-video": ("video", "avatar", "editing"),
+    "ai-voice-music": ("voice", "music", "meetings"),
+    "ai-writing": ("writing", "marketing", "translation"),
+    "workspace-productivity": ("productivity", "slides", "data"),
+    "education-career": ("education",),
+    "entertainment": ("entertainment",),
+    "vpn-security": ("security",),
+    "bd-lifestyle": ("lifestyle",),
+}
 
 
 def esc(v) -> str:
@@ -545,6 +564,51 @@ def link_in(d: dict) -> None:
         page.write_text(text, encoding="utf-8")
 
 
+def product_categories(d: dict) -> dict[str, list[str]]:
+    """Store product id -> directory categories of the tools its approved price rows name."""
+    order = [c["key"] for c in d["index"]["categories"]]
+    category = {t["slug"]: t["category"] for t in d["index"]["tools"]}
+    found: dict[str, set[str]] = {}
+    for row in d["prices"]["prices"]:
+        keys = {category[s] for s in row.get("tools") or [] if category.get(s) in order}
+        for store in row.get("store") or []:
+            found.setdefault(store["product"], set()).update(keys)
+    return {p: sorted(keys, key=order.index)[:CROSS_MAX] for p, keys in found.items() if keys}
+
+
+def crosslink_targets(d: dict) -> dict[str, list[str]]:
+    """Staged store page (rel path, no .html) -> directory category keys it links, English and Bangla."""
+    known = {c["key"] for c in d["index"]["categories"]}
+    pages_ = {f"c/{slug}": [k for k in keys if k in known][:CROSS_MAX] for slug, keys in STORE_TO_DIRECTORY.items()}
+    pages_.update({f"p/{product}": keys for product, keys in product_categories(d).items()})
+    return {f"{prefix}{rel}": keys for rel, keys in pages_.items() if keys for prefix in ("", "bn/")}
+
+
+def crosslink_html(d: dict, rel: str, keys: list[str]) -> str:
+    bn = rel.startswith("bn/")
+    up = "../" * rel.count("/")
+    names = {c["key"]: c["bn" if bn else "en"] for c in d["index"]["categories"]}
+    links = " · ".join(f'<a href="{up}{SLUG}/c/{k}">{esc(names[k])}</a>' for k in keys)
+    lead = ("একই কাজের আরও টুল দেখুন AI টুল ডিরেক্টরিতে:" if bn
+            else "See more tools for the same job in the AI Tools Directory:")
+    return f'<p class="sub" {CROSS} style="margin:18px 0 0">{lead} {links}</p>'
+
+
+def cross_link(d: dict) -> int:
+    """One short line at the end of <main> on matching /c and /p pages (both languages)."""
+    done = 0
+    for rel, keys in crosslink_targets(d).items():
+        page = SITE / f"{rel}.html"
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        if CROSS in text or text.count("</main>") != 1:
+            continue
+        page.write_text(text.replace("</main>", crosslink_html(d, rel, keys) + "\n</main>", 1), encoding="utf-8")
+        done += 1
+    return done
+
+
 def mark_withdrawn(d: dict) -> int:
     """Removed listings keep their URL but say plainly that SaveOnSub no longer sells them."""
     done = 0
@@ -590,6 +654,7 @@ def build() -> int:
             indexed.append(url)
     write_data(d)
     link_in(d)
+    cross_link(d)
     mark_withdrawn(d)
     add_to_sitemap(indexed, d["index"]["updated"])
     return len(indexed)
@@ -647,6 +712,25 @@ def check() -> list[str]:
                     errors.append(f"{prefix}p/{item['product']}: removed listing without its notice")
                 if "cartAdd(" in text:
                     errors.append(f"{prefix}p/{item['product']}: removed listing still has a cart action")
+    known = {c["key"] for c in d["index"]["categories"]}
+    for slug, keys in STORE_TO_DIRECTORY.items():
+        for k in keys:
+            if k not in known:
+                errors.append(f"STORE_TO_DIRECTORY: c/{slug} names a directory category that no longer exists: {k}")
+    for rel, keys in crosslink_targets(d).items():
+        page = SITE / f"{rel}.html"
+        if not page.exists():
+            continue
+        block = re.search(rf'<p class="sub" {CROSS}[^>]*>.*?</p>', page.read_text(encoding="utf-8"), re.S)
+        if not block:
+            errors.append(f"{rel}: link to its AI Tools Directory category missing")
+            continue
+        up = "../" * rel.count("/")
+        if re.findall(r'href="([^"]+)"', block.group(0)) != [f"{up}{SLUG}/c/{k}" for k in keys]:
+            errors.append(f"{rel}: AI Tools Directory category links do not match the source data")
+        for k in keys:
+            if not (SITE / SLUG / "c" / f"{k}.html").exists():
+                errors.append(f"{rel}: links a directory category page that is not staged: {k}")
     for name in ("search.json", "prices.json", "tool.js"):
         if not (SITE / SLUG / "data" / name).exists():
             errors.append(f"data/{name} missing")
