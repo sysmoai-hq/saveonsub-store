@@ -64,6 +64,7 @@ STEPS = [
     "bn_buyer_copy.py",
     "store_ux_polish.py",
     "home_visuals.py",
+    "ai_tools_directory.py --crosslinks",
     "brand_takedown.py",
     "language_annotations.py",
     "audit_commercial_truth_v2.py",

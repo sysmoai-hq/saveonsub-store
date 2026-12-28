@@ -1,8 +1,9 @@
 """Store pages link the AI Tools Directory category that covers the same job.
 
-/c/<category> pages follow the STORE_TO_DIRECTORY table; /p/<product> pages follow the category
-of the tools named by that product's approved price rows. The staged check lives in
-`ai_tools_directory.py --check`; these tests cover the mapping and the markup.
+/p/<product> pages follow the category of the tools named by that product's approved price
+rows; /c/<category> pages follow the categories most of their listed products fall in. The
+staged check lives in `ai_tools_directory.py --check`; these tests cover the mapping, the
+markup, and that the line leaves the end of <main> as the other build steps expect it.
 """
 from __future__ import annotations
 
@@ -24,18 +25,6 @@ class CrossLinkMapping(unittest.TestCase):
         cls.d = atd.load()
         cls.known = {c["key"] for c in cls.d["index"]["categories"]}
 
-    def test_every_mapped_directory_category_exists(self):
-        for slug, keys in atd.STORE_TO_DIRECTORY.items():
-            with self.subTest(store_category=slug):
-                self.assertTrue(keys)
-                self.assertLessEqual(len(keys), atd.CROSS_MAX)
-                self.assertFalse(set(keys) - self.known, f"unknown directory category in {keys}")
-
-    def test_every_mapped_store_category_page_exists(self):
-        for slug in atd.STORE_TO_DIRECTORY:
-            with self.subTest(store_category=slug):
-                self.assertTrue((ROOT / "c" / f"{slug}.html").is_file())
-
     def test_product_categories_come_from_price_rows(self):
         cats = atd.product_categories(self.d)
         self.assertGreater(len(cats), 0)
@@ -52,15 +41,15 @@ class CrossLinkMapping(unittest.TestCase):
                 self.assertFalse(set(keys) - self.known)
                 self.assertFalse(set(keys) - allowed[product])
 
-    def test_targets_cover_both_languages(self):
-        targets = atd.crosslink_targets(self.d)
-        for rel, keys in targets.items():
-            if rel.startswith("bn/"):
-                continue
-            with self.subTest(page=rel):
-                self.assertEqual(targets.get("bn/" + rel), keys)
-        self.assertIn("c/ai-video", targets)
-        self.assertNotIn("c/bundles", targets)
+    def test_store_category_follows_its_listed_products(self):
+        products = {"a": ["video"], "b": ["video", "editing"], "c": ["editing"], "d": ["avatar"]}
+        page = "".join(f'<a class="pcard" href="../p/{p}">x</a>' for p in ("a", "b", "c", "d", "a", "zz"))
+        keys = atd.store_category_keys(self.d, page, products)
+        order = [c["key"] for c in self.d["index"]["categories"]]
+        self.assertEqual(set(keys), {"video", "editing", "avatar"})
+        self.assertEqual(keys[:2], sorted(["video", "editing"], key=order.index))  # 2 products each
+        self.assertEqual(keys[2], "avatar")
+        self.assertEqual(atd.store_category_keys(self.d, "<p>no products</p>", products), [])
 
     def test_markup_uses_relative_links_and_the_page_language(self):
         en = atd.crosslink_html(self.d, "c/ai-video", ["video", "editing"])
@@ -77,30 +66,72 @@ class CrossLinkMapping(unittest.TestCase):
             self.assertFalse(re.search(r"cheapest|best|#1", block, re.I))
 
 
+PRODUCT_TAIL = '<section class="mt3"><a href="https://wa.me/x">Ask</a></section>\n  </div></main>'
+CATEGORY_TAIL = '<div class="notice mt3">Not sure which one?</div>\n</div></main>'
+
+
 class CrossLinkWriter(unittest.TestCase):
     def setUp(self):
         self.d = atd.load()
+        self.product = next(iter(atd.product_categories(self.d)))
         self._site = atd.SITE
         self.tmp = tempfile.TemporaryDirectory()
         atd.SITE = Path(self.tmp.name)
-        for rel in ("c/ai-video", "bn/c/ai-video", "c/bundles"):
+        cards = f'<a class="pcard" href="../p/{self.product}">x</a>'
+        pages = {
+            f"p/{self.product}": PRODUCT_TAIL, f"bn/p/{self.product}": PRODUCT_TAIL,
+            "c/some-category": cards + CATEGORY_TAIL, "bn/c/some-category": cards + CATEGORY_TAIL,
+            "c/empty-category": CATEGORY_TAIL, "p/not-in-price-rows": PRODUCT_TAIL,
+        }
+        for rel, tail in pages.items():
             page = atd.SITE / f"{rel}.html"
             page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text("<html><body><main><h1>x</h1></main></body></html>", encoding="utf-8")
+            page.write_text(f'<html><body><main id="main"><div class="wrap"><h1>x</h1>{tail}</body></html>',
+                            encoding="utf-8")
 
     def tearDown(self):
         atd.SITE = self._site
         self.tmp.cleanup()
 
-    def test_writes_once_at_the_end_of_main_and_skips_unmapped_pages(self):
-        self.assertEqual(atd.cross_link(self.d), 2)
+    def read(self, rel: str) -> str:
+        return (atd.SITE / f"{rel}.html").read_text(encoding="utf-8")
+
+    def test_targets_cover_both_languages_and_skip_pages_without_a_match(self):
+        targets = atd.crosslink_targets(self.d)
+        keys = atd.product_categories(self.d)[self.product]
+        for rel in (f"p/{self.product}", "c/some-category"):
+            self.assertEqual(targets[rel], keys)
+            self.assertEqual(targets["bn/" + rel], keys)
+        self.assertNotIn("c/empty-category", targets)
+        self.assertNotIn("p/not-in-price-rows", targets)
+
+    def test_writes_once_inside_the_container_and_keeps_the_end_of_main(self):
+        self.assertEqual(atd.cross_link(self.d), 4)
         self.assertEqual(atd.cross_link(self.d), 0)  # second run changes nothing
-        en = (atd.SITE / "c/ai-video.html").read_text(encoding="utf-8")
-        self.assertEqual(en.count(atd.CROSS), 1)
-        self.assertRegex(en, r"</p>\n</main>")
-        self.assertIn('href="../ai-tools/c/video"', en)
-        self.assertIn('href="../../ai-tools/c/video"', (atd.SITE / "bn/c/ai-video.html").read_text(encoding="utf-8"))
-        self.assertNotIn(atd.CROSS, (atd.SITE / "c/bundles.html").read_text(encoding="utf-8"))
+        key = atd.product_categories(self.d)[self.product][0]
+        for rel, up in ((f"p/{self.product}", "../"), ("c/some-category", "../"),
+                        (f"bn/p/{self.product}", "../../"), ("bn/c/some-category", "../../")):
+            text = self.read(rel)
+            with self.subTest(page=rel):
+                self.assertEqual(text.count(atd.CROSS), 1)
+                self.assertIn(f'href="{up}ai-tools/c/{key}"', text)
+                # Other build steps and tests match "</div></main>" at the end of the page body.
+                self.assertRegex(text, r"</a></p>\n?\s*</div></main>")
+                self.assertEqual(text.count("</div></main>"), 1)
+        for rel in ("c/empty-category", "p/not-in-price-rows"):
+            self.assertNotIn(atd.CROSS, self.read(rel))
+
+    def test_staged_check_block_accepts_the_written_pages(self):
+        atd.cross_link(self.d)
+        staged = {rel: keys for rel, keys in atd.crosslink_targets(self.d).items()
+                  if (atd.SITE / f"{rel}.html").exists()}  # check() skips pages that are not staged
+        self.assertEqual(len(staged), 4)
+        for rel, keys in staged.items():
+            text = self.read(rel)
+            block = re.search(rf"<p {atd.CROSS}[^>]*>.*?</p>", text, re.S)
+            self.assertIsNotNone(block)
+            up = "../" * rel.count("/")
+            self.assertEqual(re.findall(r'href="([^"]+)"', block.group(0)), [f"{up}ai-tools/c/{k}" for k in keys])
 
 
 if __name__ == "__main__":
