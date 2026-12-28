@@ -121,17 +121,27 @@ class CrossLinkWriter(unittest.TestCase):
         for rel in ("c/empty-category", "p/not-in-price-rows"):
             self.assertNotIn(atd.CROSS, self.read(rel))
 
-    def test_staged_check_block_accepts_the_written_pages(self):
+    def test_staged_check_passes_after_writing_and_names_a_page_that_lost_its_line(self):
+        for key in {k for keys in atd.crosslink_targets(self.d).values() for k in keys}:
+            page = atd.SITE / "ai-tools" / "c" / f"{key}.html"
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text("<html></html>", encoding="utf-8")
+        self.assertTrue(atd.check_crosslinks(self.d))  # nothing written yet: every staged target is reported
         atd.cross_link(self.d)
-        staged = {rel: keys for rel, keys in atd.crosslink_targets(self.d).items()
-                  if (atd.SITE / f"{rel}.html").exists()}  # check() skips pages that are not staged
-        self.assertEqual(len(staged), 4)
-        for rel, keys in staged.items():
-            text = self.read(rel)
-            block = re.search(rf"<p {atd.CROSS}[^>]*>.*?</p>", text, re.S)
-            self.assertIsNotNone(block)
-            up = "../" * rel.count("/")
-            self.assertEqual(re.findall(r'href="([^"]+)"', block.group(0)), [f"{up}ai-tools/c/{k}" for k in keys])
+        self.assertEqual(atd.check_crosslinks(self.d), [])
+        rel = f"bn/p/{self.product}"
+        page = atd.SITE / f"{rel}.html"
+        page.write_text(re.sub(rf"<p {atd.CROSS}[^>]*>.*?</p>", "", self.read(rel), flags=re.S), encoding="utf-8")
+        errors = atd.check_crosslinks(self.d)
+        self.assertEqual(len(errors), 1)
+        self.assertIn(rel, errors[0])
+
+    def test_a_page_without_the_expected_end_is_left_alone_and_reported(self):
+        rel = f"p/{self.product}"
+        (atd.SITE / f"{rel}.html").write_text("<html><body><main><h1>x</h1></main></body></html>", encoding="utf-8")
+        atd.cross_link(self.d)
+        self.assertNotIn(atd.CROSS, self.read(rel))
+        self.assertTrue(any(e.startswith(rel + ":") for e in atd.check_crosslinks(self.d)))
 
 
 if __name__ == "__main__":
