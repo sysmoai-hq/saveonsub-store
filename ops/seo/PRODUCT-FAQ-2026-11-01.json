@@ -271,6 +271,102 @@
     "Android ফোন বা iPhone-এ কি Midjourney ব্যবহার করা যায়?",
     "হ্যাঁ। মোবাইল ব্রাউজারে midjourney.com থেকে, অথবা সক্রিয় সাবস্ক্রিপশনের সঙ্গে যুক্ত Discord অ্যাকাউন্ট দিয়ে Discord মোবাইল অ্যাপে Midjourney ব্যবহার করা যায়। মোবাইল থেকেই Prompt লিখে ছবি তৈরি করা যায়; তবে কিছু এডিটিং টুল কম্পিউটারের চেয়ে আলাদা।"
    ]
+  ],
+  "chatgpt-pro": [
+   [
+    "What are the ChatGPT Pro 100, Pro 200 and Pro 500 tiers?",
+    "They are the three usage tiers OpenAI lists for ChatGPT Pro; a higher tier gives more usage (checked 28 Dec 2026). The plan card on this page names the tier being sold.",
+    "ChatGPT Pro 100, Pro 200 ও Pro 500 কী?",
+    "এগুলো ChatGPT Pro-র তিনটি ব্যবহার-স্তর, OpenAI নিজেই তালিকায় রেখেছে; উঁচু স্তরে ব্যবহার বেশি (২৮ ডিসেম্বর ২০২৬-এ দেখা)। এই পেজের প্ল্যান কার্ডে কোন স্তর বিক্রি হচ্ছে তা লেখা আছে।"
+   ],
+   [
+    "ChatGPT Plus or ChatGPT Pro: which one should I choose?",
+    "Start with Plus for regular writing, study and office work. Pro is for people who keep reaching the Plus limits with long research, coding or file work.",
+    "ChatGPT Plus নাকি ChatGPT Pro, কোনটা নেব?",
+    "নিয়মিত লেখা, পড়াশোনা ও অফিসের কাজে Plus দিয়ে শুরু করুন। লম্বা রিসার্চ, কোডিং বা ফাইলের কাজে যারা বারবার Plus-এর সীমায় আটকে যান, Pro তাদের জন্য।"
+   ]
+  ],
+  "claude-max": [
+   [
+    "Is Claude Max 20x the same as Claude Ultra?",
+    "Yes. Anthropic renamed the Max 20x plan to Ultra on 30 October 2026, and existing Max 20x subscribers were moved to Ultra (checked 28 Dec 2026).",
+    "Claude Max 20x আর Claude Ultra কি একই প্ল্যান?",
+    "হ্যাঁ। Anthropic ৩০ অক্টোবর ২০২৬-এ Max 20x প্ল্যানের নাম বদলে Ultra করেছে, আর পুরোনো Max 20x গ্রাহকরা Ultra-তে চলে গেছেন (২৮ ডিসেম্বর ২০২৬-এ দেখা)।"
+   ],
+   [
+    "What is the difference between Claude Max and Claude Ultra?",
+    "Anthropic lists Max at five times the Pro plan's usage, on both the five-hour and the weekly limit. Ultra is listed at ten times Pro's weekly usage, with no five-hour limit once the account is verified (checked 28 Dec 2026).",
+    "Claude Max আর Claude Ultra-র পার্থক্য কী?",
+    "Anthropic-এর তালিকায় Max-এ Pro-র পাঁচ গুণ ব্যবহার মেলে, পাঁচ ঘণ্টা ও সাপ্তাহিক দুই সীমাতেই। Ultra-তে সাপ্তাহিক ব্যবহার Pro-র দশ গুণ, আর অ্যাকাউন্ট ভেরিফাই করা থাকলে পাঁচ ঘণ্টার সীমা থাকে না (২৮ ডিসেম্বর ২০২৬-এ দেখা)।"
+   ],
+   [
+    "Does Claude Max include Claude Code?",
+    "Yes. Anthropic lists Claude Code in both Max and Ultra (checked 28 Dec 2026).",
+    "Claude Max-এ কি Claude Code আছে?",
+    "হ্যাঁ। Anthropic-এর তালিকায় Max ও Ultra দুটোতেই Claude Code আছে (২৮ ডিসেম্বর ২০২৬-এ দেখা)।"
+   ]
+  ],
+  "elevenlabs": [
+   [
+    "How much audio do the ElevenLabs plans give?",
+    "ElevenLabs lists about 30 minutes of speech a month on Starter (30,000 credits), about 121 minutes on Creator (121,000 credits) and about 600 minutes on Pro (600,000 credits) (checked 28 Dec 2026).",
+    "ElevenLabs-এর কোন প্ল্যানে কত মিনিট অডিও পাওয়া যায়?",
+    "ElevenLabs-এর তালিকায় মাসে Starter-এ প্রায় ৩০ মিনিট (৩০,০০০ ক্রেডিট), Creator-এ প্রায় ১২১ মিনিট (১,২১,০০০ ক্রেডিট) এবং Pro-তে প্রায় ৬০০ মিনিট (৬,০০,০০০ ক্রেডিট) ভয়েস আছে (২৮ ডিসেম্বর ২০২৬-এ দেখা)।"
+   ],
+   [
+    "Which ElevenLabs plan includes voice cloning?",
+    "Instant Voice Cloning starts with Starter. Professional Voice Cloning starts with Creator (checked 28 Dec 2026). Clone only your own voice, or a voice you have written permission to use.",
+    "ElevenLabs-এর কোন প্ল্যানে ভয়েস ক্লোনিং আছে?",
+    "Instant Voice Cloning শুরু হয় Starter থেকে, আর Professional Voice Cloning শুরু হয় Creator থেকে (২৮ ডিসেম্বর ২০২৬-এ দেখা)। শুধু নিজের কণ্ঠ বা লিখিত অনুমতি আছে এমন কণ্ঠ ক্লোন করুন।"
+   ],
+   [
+    "Can I use ElevenLabs audio in YouTube videos or client work?",
+    "ElevenLabs lists a commercial licence from the Starter plan upward; the Free plan does not have one (checked 28 Dec 2026).",
+    "ElevenLabs-এর অডিও কি YouTube ভিডিও বা ক্লায়েন্টের কাজে ব্যবহার করা যায়?",
+    "ElevenLabs-এর তালিকায় Starter থেকে উপরের প্ল্যানে কমার্শিয়াল লাইসেন্স আছে; Free প্ল্যানে নেই (২৮ ডিসেম্বর ২০২৬-এ দেখা)।"
+   ]
+  ],
+  "google-ai-ultra": [
+   [
+    "What is the difference between the two Google AI Ultra plans?",
+    "Google's Bangladesh page lists one Ultra plan with five times the Google AI Pro usage limits and one with twenty times (checked 28 Dec 2026). The labels 5x and 20x on this page refer to the same two plans.",
+    "Google AI Ultra-র দুই প্ল্যানের পার্থক্য কী?",
+    "Google-এর বাংলাদেশ পেজে একটি Ultra প্ল্যানে Google AI Pro-র পাঁচ গুণ আর অন্যটিতে বিশ গুণ ব্যবহার সীমা লেখা আছে (২৮ ডিসেম্বর ২০২৬-এ দেখা)। এই পেজের 5x ও 20x সেই দুই প্ল্যানকেই বোঝায়।"
+   ],
+   [
+    "Google AI Pro or Google AI Ultra: which one should I choose?",
+    "Google AI Pro is enough for most study, writing and everyday Gemini use. Ultra suits people who make AI video in Flow or often reach the Pro limits.",
+    "Google AI Pro নাকি Google AI Ultra, কোনটা নেব?",
+    "পড়াশোনা, লেখালেখি ও প্রতিদিনের Gemini ব্যবহারে বেশিরভাগ মানুষের জন্য Google AI Pro যথেষ্ট। যারা Flow-তে AI ভিডিও বানান বা প্রায়ই Pro-র সীমায় পৌঁছান, Ultra তাদের জন্য।"
+   ]
+  ],
+  "github-copilot": [
+   [
+    "Copilot Pro, Pro+ or Max: which one should I choose?",
+    "All three are for one person. GitHub gives more monthly AI credits as you go up from Pro to Pro+ to Max, and those credits are used by chat and agents (checked 22 Dec 2026). Start with Pro if you mainly want code completion.",
+    "Copilot Pro, Pro+ নাকি Max, কোনটা নেব?",
+    "তিনটিই একজনের জন্য। Pro থেকে Pro+ ও Max-এ গেলে GitHub মাসে বেশি AI ক্রেডিট দেয়, যা চ্যাট ও এজেন্টে খরচ হয় (২২ ডিসেম্বর ২০২৬-এ দেখা)। মূলত কোড কমপ্লিশন চাইলে Pro দিয়ে শুরু করুন।"
+   ],
+   [
+    "Is GitHub Copilot free for students?",
+    "GitHub offers a Copilot Student plan to verified students (checked 22 Dec 2026). If you are a student, apply through GitHub Education before you buy.",
+    "ছাত্রছাত্রীদের জন্য কি GitHub Copilot ফ্রি?",
+    "GitHub ভেরিফাই করা শিক্ষার্থীদের Copilot Student প্ল্যান দেয় (২২ ডিসেম্বর ২০২৬-এ দেখা)। আপনি শিক্ষার্থী হলে কেনার আগে GitHub Education-এ আবেদন করুন।"
+   ]
+  ],
+  "windsurf": [
+   [
+    "Is Windsurf now Devin?",
+    "Windsurf's pricing address now opens Devin's pricing page, and the paid plan there is Devin Pro (checked 28 Dec 2026). That is why the plan on this page is labelled Devin Pro.",
+    "Windsurf কি এখন Devin?",
+    "Windsurf-এর প্রাইসিং ঠিকানায় গেলে এখন Devin-এর প্রাইসিং পেজ খোলে, আর সেখানকার পেইড প্ল্যান হলো Devin Pro (২৮ ডিসেম্বর ২০২৬-এ দেখা)। তাই এই পেজের প্ল্যানের নাম Devin Pro।"
+   ],
+   [
+    "What does Devin Pro include?",
+    "Devin lists full model availability and cloud agents for Pro, with a larger quota than the Free plan (checked 28 Dec 2026). Try the Free plan first; it has a light quota for coding with agents.",
+    "Devin Pro-তে কী থাকে?",
+    "Devin-এর তালিকায় Pro-তে সব মডেল ব্যবহারের সুযোগ ও ক্লাউড এজেন্ট আছে, আর Free প্ল্যানের চেয়ে কোটা বেশি (২৮ ডিসেম্বর ২০২৬-এ দেখা)। আগে Free প্ল্যান চালিয়ে দেখুন; এজেন্ট দিয়ে কোড করার জন্য তাতে অল্প কোটা থাকে।"
+   ]
   ]
  }
 }

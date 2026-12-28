@@ -364,15 +364,21 @@ def product_main(product: dict, bn: bool) -> str:
         caveat = ("<div class=\"notice mt2\" data-canva-team-delivery=\"1\">Team seat: আপনি আপনার নিজের ইমেইলে Canva Team আমন্ত্রণ পান।</div>" if bn else
                   "<div class=\"notice mt2\" data-canva-team-delivery=\"1\">Team seat: you receive a Canva Team invitation to your own email.</div>")
     elif pid == "chatgpt-business":
-        caveat = "<div class=\"notice mt2\">ChatGPT Business is a workspace product and provider minimum-seat/billing rules can apply. Confirm the current seat requirement and workspace role before payment.</div>"
+        caveat = ("<div class=\"notice mt2\">ChatGPT Business একটি ওয়ার্কস্পেস প্ল্যান; ন্যূনতম সিট ও বিলিংয়ের নিয়ম OpenAI ঠিক করে। পেমেন্টের আগে এখনকার সিটের নিয়ম ও ওয়ার্কস্পেসে আপনার ভূমিকা জেনে নিন।</div>" if bn else
+                  "<div class=\"notice mt2\">ChatGPT Business is a workspace product and provider minimum-seat/billing rules can apply. Confirm the current seat requirement and workspace role before payment.</div>")
     elif pid in {"chatgpt-go", "chatgpt-plus", "claude-pro"} and not any(
             (pl.get("type") or pl.get("access_type")) == "shared" for pl in plans):
         # Only true when no shared plan is listed on this page; a page that
         # also lists disclosed shared plans must not claim the opposite.
-        caveat = "<div class=\"notice mt2\">This listing is not a credential-sharing offer. Confirm the exact customer-specific activation method before payment.</div>"
+        caveat = ("<div class=\"notice mt2\">এখানে শেয়ার করা লগইন দেওয়া হয় না। আপনার জন্য ঠিক কীভাবে অ্যাক্টিভেট হবে, পেমেন্টের আগে তা জেনে নিন।</div>" if bn else
+                  "<div class=\"notice mt2\">This listing is not a credential-sharing offer. Confirm the exact customer-specific activation method before payment.</div>")
 
     held = product.get("held_plans") or []
-    if held:
+    if held and plans and not request_price:
+        # The page also sells plans: say so first, so the notice does not read as "sold out".
+        caveat += ('<div class="notice mt2" data-held-plans="1">উপরের প্ল্যানগুলো এখন অর্ডার করা যায়। এই পণ্যের অন্য কিছু প্ল্যান আপাতত বন্ধ আছে।</div>' if bn else
+                   '<div class="notice mt2" data-held-plans="1">The plans listed above can be ordered now. Some other plans for this product are paused.</div>')
+    elif held:
         # No plan label or price here: the notice must not re-advertise what is on hold.
         caveat += ('<div class="notice mt2" data-held-plans="1">এই পণ্যের কিছু প্ল্যান এখন নতুন অর্ডার নিচ্ছে না। এখন কী পাওয়া যায় তা WhatsApp-এ জিজ্ঞেস করুন।</div>' if bn else
                    '<div class="notice mt2" data-held-plans="1">Some plans for this product are not taking new orders right now. Ask on WhatsApp what is available.</div>')
