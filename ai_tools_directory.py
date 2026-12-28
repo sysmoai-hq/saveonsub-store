@@ -20,6 +20,10 @@ Rules kept here:
 - A provider price is shown only for a tool UTSHO marks verified or cross-checked, with its date.
 - A text line that a repository claims guard would reject is dropped, never rewritten.
 - No other business unit's name, link or data. `--check` re-verifies the staged artifact.
+- Store pages link the directory category that covers the same job (late build step
+  `--crosslinks`): each /p/<product> page by the category of the tools its approved price rows
+  name, each /c/<category> page by the categories most of its listed products fall in.
+  A page with no match gets no link.
 """
 from __future__ import annotations
 
@@ -45,6 +49,11 @@ SHELL_FROM = "all.html"
 OTHER_UNITS = re.compile(r"aipremium|ai premium (shop|tools)|softsuper|aiteampremium|ai team premium|sysmoai|\baips\b", re.I)
 PERIOD = {"month": ("/ month", "/ মাস"), "year": ("/ year", "/ বছর"), "one-time": ("one-time", "এককালীন")}
 BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+CROSS = "data-ai-tools-crosslink"
+CROSS_MAX = 3
+# The line goes inside the page container, as the last thing before it closes.
+CROSS_TAIL = re.compile(r"\s*</div></main>")
+PRODUCT_HREF = re.compile(r'href="\.\./p/([a-z0-9-]+)"')
 
 
 def esc(v) -> str:
@@ -545,6 +554,71 @@ def link_in(d: dict) -> None:
         page.write_text(text, encoding="utf-8")
 
 
+def product_categories(d: dict) -> dict[str, list[str]]:
+    """Store product id -> directory categories of the tools its approved price rows name."""
+    order = [c["key"] for c in d["index"]["categories"]]
+    category = {t["slug"]: t["category"] for t in d["index"]["tools"]}
+    found: dict[str, set[str]] = {}
+    for row in d["prices"]["prices"]:
+        keys = {category[s] for s in row.get("tools") or [] if category.get(s) in order}
+        for store in row.get("store") or []:
+            found.setdefault(store["product"], set()).update(keys)
+    return {p: sorted(keys, key=order.index)[:CROSS_MAX] for p, keys in found.items() if keys}
+
+
+def store_category_keys(d: dict, text: str, products: dict[str, list[str]]) -> list[str]:
+    """Directory categories that hold the most products listed on one staged /c page."""
+    order = [c["key"] for c in d["index"]["categories"]]
+    count: dict[str, int] = {}
+    for product in dict.fromkeys(PRODUCT_HREF.findall(text)):
+        for key in products.get(product, []):
+            count[key] = count.get(key, 0) + 1
+    return sorted(count, key=lambda k: (-count[k], order.index(k)))[:CROSS_MAX]
+
+
+def crosslink_targets(d: dict) -> dict[str, list[str]]:
+    """Staged store page (rel path, no .html) -> directory category keys it links, English and Bangla.
+
+    /p pages: from the product's approved price rows. /c pages: from the products the staged
+    English category page lists, so the Bangla page gets the same categories.
+    """
+    products = product_categories(d)
+    pages_ = {f"p/{product}": keys for product, keys in products.items()}
+    for page in sorted((SITE / "c").glob("*.html")):
+        pages_[f"c/{page.stem}"] = store_category_keys(d, page.read_text(encoding="utf-8"), products)
+    return {f"{prefix}{rel}": keys for rel, keys in pages_.items() if keys for prefix in ("", "bn/")}
+
+
+def crosslink_html(d: dict, rel: str, keys: list[str]) -> str:
+    bn = rel.startswith("bn/")
+    up = "../" * rel.count("/")
+    names = {c["key"]: c["bn" if bn else "en"] for c in d["index"]["categories"]}
+    links = " · ".join(f'<a href="{up}{SLUG}/c/{k}">{esc(names[k])}</a>' for k in keys)
+    lead = ("একই কাজের আরও টুল দেখুন AI টুল ডিরেক্টরিতে:" if bn
+            else "See more tools for the same job in the AI Tools Directory:")
+    return f'<p {CROSS} style="margin:18px 0 0;color:var(--muted)">{lead} {links}</p>'
+
+
+def cross_link(d: dict) -> int:
+    """One short line at the end of the page container on matching /c and /p pages (both languages).
+
+    Runs as its own late build step (`--crosslinks`): earlier steps match the end of <main>.
+    """
+    done = 0
+    for rel, keys in crosslink_targets(d).items():
+        page = SITE / f"{rel}.html"
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        tails = list(CROSS_TAIL.finditer(text))
+        if CROSS in text or len(tails) != 1:
+            continue
+        at = tails[0].start()
+        page.write_text(text[:at] + "\n" + crosslink_html(d, rel, keys) + text[at:], encoding="utf-8")
+        done += 1
+    return done
+
+
 def mark_withdrawn(d: dict) -> int:
     """Removed listings keep their URL but say plainly that SaveOnSub no longer sells them."""
     done = 0
@@ -597,7 +671,27 @@ def build() -> int:
 
 # ------------------------------------------------------------------ check
 
-def check() -> list[str]:
+def check_crosslinks(d: dict) -> list[str]:
+    errors = []
+    for rel, keys in crosslink_targets(d).items():
+        page = SITE / f"{rel}.html"
+        if not page.exists():
+            continue
+        text = page.read_text(encoding="utf-8")
+        block = re.search(rf"<p {CROSS}[^>]*>.*?</p>", text, re.S)
+        if not block or text.count(CROSS) != 1:
+            errors.append(f"{rel}: link to its AI Tools Directory category missing")
+            continue
+        up = "../" * rel.count("/")
+        if re.findall(r'href="([^"]+)"', block.group(0)) != [f"{up}{SLUG}/c/{k}" for k in keys]:
+            errors.append(f"{rel}: AI Tools Directory category links do not match the source data")
+        for k in keys:
+            if not (SITE / SLUG / "c" / f"{k}.html").exists():
+                errors.append(f"{rel}: links a directory category page that is not staged: {k}")
+    return errors
+
+
+def check(crosslinks: bool = True) -> list[str]:
     errors = []
     d = load()
     expected = pages(d)
@@ -647,6 +741,8 @@ def check() -> list[str]:
                     errors.append(f"{prefix}p/{item['product']}: removed listing without its notice")
                 if "cartAdd(" in text:
                     errors.append(f"{prefix}p/{item['product']}: removed listing still has a cart action")
+    if crosslinks:
+        errors += check_crosslinks(d)
     for name in ("search.json", "prices.json", "tool.js"):
         if not (SITE / SLUG / "data" / name).exists():
             errors.append(f"data/{name} missing")
@@ -659,10 +755,19 @@ def check() -> list[str]:
 def main(argv: list[str]) -> int:
     if not (SRC / "directory" / "index.json").exists():
         raise SystemExit("[ai-tools] ops/utsho/directory missing: run UTSHO scripts/export_sos_site.py")
+    if "--crosslinks" in argv:
+        d = load()
+        n = cross_link(d)
+        errors = check_crosslinks(d)
+        for e in errors:
+            print("[ai-tools] FAIL " + e)
+        print(f"[ai-tools] linked {n} store page(s) to their directory category")
+        return 1 if errors else 0
     if "--check" not in argv:
         n = build()
         print(f"[ai-tools] staged {n} indexable directory page(s) + 1 noindex tool page")
-    errors = check()
+    # The build step runs before `--crosslinks`, so only `--check` looks for those links.
+    errors = check(crosslinks="--check" in argv)
     for e in errors:
         print("[ai-tools] FAIL " + e)
     if errors:
