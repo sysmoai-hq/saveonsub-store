@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-21",
+  "verified_on": "2026-12-28",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -55,6 +55,14 @@
       "source": "gemini.google/bd/subscriptions ; gemini.google/bd/students ; one.google.com/intl/bn_bd/about ; one.google.com/intl/bn_bd/about/google-ai-plans",
       "findings": "No fact changed. Gemini Bangladesh subscriptions page: Google AI Plus BDT 600/month, 400 GB, 2x the free plan's usage, 200 Flow credits; Google AI Pro BDT 2,500/month, 5 TB, 4x, 1,000 Flow credits; Ultra BDT 8,100 (5x Pro) or BDT 25,000 (20x Pro), from 20 TB. Footnote: the plans are available in more than 150 countries and regions. one.google.com pages show no BDT amounts but confirm the storage, usage multiples and monthly Flow credits (200 Plus, 1,000 Pro); the google-ai-plans FAQ says AI Plus is in 160+ countries and AI Pro in 150+. Students page: 1 year of Google AI Plus free for eligible college students over 18, redeem before 31 December 2026, valid payment method needed, yearly re-verification, then BDT 600/month unless cancelled.",
       "not_reverified": "The 160+ countries wording was seen only in the google-ai-plans FAQ, not on the AI Plus card of the subscriptions page. student_offer.claim_deadline is 2026-12-31, so the student block needs a new read on or after 2027-01-01."
+    },
+    {
+      "date": "2026-12-28",
+      "method": "read-only read of each listed official page in real Google Chrome (Claude in Chrome, Bangladesh network, one new tab, nothing typed, no sign-in step taken), 2026-12-28 about 00:25-00:35 Dhaka (2026-12-27 18:25-18:35 UTC). Pages were served in Bangla.",
+      "source": "gemini.google/bd/subscriptions/?hl=bn ; gemini.google/bd/students/?hl=bn ; one.google.com/intl/bn_bd/about/ ; one.google.com/intl/bn_bd/about/google-ai-plans/ (all loaded)",
+      "findings": "Plans unchanged, in BDT for Bangladesh. Subscriptions page: Google AI Plus 600/month, 400 GB, 2x the free plan's usage, 200 Google Flow credits; Google AI Pro 2,500/month, 5 TB, 4x, 1,000 Google Flow credits; Ultra 8,100/month (5x Pro) or 25,000/month (20x Pro), storage from 20 TB. Footnote: Plus, Pro and Ultra are available in more than 150 countries and regions. Both one.google.com pages show the same prices (600, 2,500, 8,100, 25,000), 400 GB, 5 TB and 20 TB, and '150 countries and regions'.",
+      "changed": "student_offer: the students page no longer shows the offer. Its FAQ 'Is the earlier student offer still running?' answers that the earlier student offer expired on 9 December 2025 (the date as printed on the page) and is no longer available in this region; Gemini can still be tried free. The block is therefore marked available: false, the last recorded terms are kept under last_recorded_offer, and google_ai_cohort.py no longer prints the student notice on the Google AI Plus and Pro pages (EN and BN). The date printed on the page (9 December 2025) does not match the 31 December 2026 redemption date read on this same page up to 2026-12-21; recorded as shown, not explained.",
+      "not_reverified": "The '160+ countries' wording for AI Plus was not seen on any page today (both pages say 150); the availability fields already lead with '150+ countries and regions' and are left as they are; not published. bd_competitor_snapshot is not a provider page and was not checked."
     }
   ],
   "market": "Bangladesh",
@@ -82,19 +90,25 @@
     }
   },
   "student_offer": {
-    "plan": "Google AI Plus",
-    "price_during_offer_bdt": 0,
-    "duration": "1 year",
-    "claim_deadline": "2026-12-31",
-    "regular_auto_renew_bdt_month": 600,
-    "eligibility_summary": "Eligible college students aged 18+; Google terms and annual eligibility verification apply.",
-    "official_source": "https://gemini.google/bd/students/?hl=bn"
+    "available": false,
+    "status_note": "Google's Bangladesh students page (read 2026-12-28) says the earlier student offer has ended and is no longer available in this region. No student offer is published from this file.",
+    "official_source": "https://gemini.google/bd/students/?hl=bn",
+    "last_recorded_offer": {
+      "plan": "Google AI Plus",
+      "price_during_offer_bdt": 0,
+      "duration": "1 year",
+      "claim_deadline": "2026-12-31",
+      "regular_auto_renew_bdt_month": 600,
+      "eligibility_summary": "Eligible college students aged 18+; Google terms and annual eligibility verification apply.",
+      "last_confirmed_on": "2026-12-21"
+    }
   },
   "verification_notes": [
     "Bangladesh subscriptions page showed Google AI Plus at BDT 600/month and Google AI Pro at BDT 2,500/month on 2026-09-09.",
     "Google AI Plus showed 400 GB storage, 2x usage versus free and 200 Flow credits/month.",
     "Google AI Pro showed 5 TB storage, 4x usage versus free and 1,000 Flow credits/month.",
-    "Bangladesh student page showed eligible college students age 18+ can claim one year of Google AI Plus at no charge by 2026-12-31; a valid payment method is required and the plan auto-renews at BDT 600/month unless cancelled earlier."
+    "Bangladesh student page showed eligible college students age 18+ can claim one year of Google AI Plus at no charge by 2026-12-31; a valid payment method is required and the plan auto-renews at BDT 600/month unless cancelled earlier.",
+    "On 2026-12-28 the Bangladesh student page no longer showed the free Google AI Plus offer; its FAQ says the earlier student offer has ended and is not available in this region."
   ],
   "bd_competitor_snapshot": {
     "google-ai-pro": [

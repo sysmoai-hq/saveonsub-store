@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-21",
+  "verified_on": "2026-12-28",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -64,12 +64,20 @@
       "source": "runway.com/pricing ; help.runwayml.com articles 15124877443219 and 18053095835795 (loaded) ; 52068047744019 (failed: client error)",
       "findings": "No fact changed. Pricing page: Free 125 one-time credits; Standard $15/month or $12/month billed annually, 625 credits/month; Pro $35 or $28, 2,250 credits/month; Max $95 or $76, 9,500 credits/month, credits roll over 1 month; Unlimited is not offered as a plan. Credits article: Free 125 one-time credits that do not expire; Standard and Pro monthly credits expire on the billing date; Max may roll over up to one month. Legacy Unlimited FAQ: sharing account credentials violates the Terms of Use and may end the account.",
       "not_reverified": "unlimited.new_sales_ended, unlimited.legacy_transition and unlimited.replacement: the transition article did not load today and no other page states them. unlimited.legacy_monthly_usd: no page read states it. policy.new_individual_plans ('single-user'): not stated in these words. Yearly totals ($144, $336, $912) are not printed; only the per-month annual figures are."
+    },
+    {
+      "date": "2026-12-28",
+      "method": "read-only read of each listed official page in real Google Chrome (Claude in Chrome, Bangladesh network, one new tab, nothing typed, no sign-in step taken), 2026-12-28 about 00:25-00:35 Dhaka (2026-12-27 18:25-18:35 UTC).",
+      "source": "runway.com/pricing ; help.runwayml.com articles 15124877443219 and 18053095835795 (loaded) ; 52068047744019 (Runway now answers 'The page you were looking for doesn't exist')",
+      "findings": "Pricing page: Free $0, 125 one-time credits; Standard $15 monthly or $12/month billed annually, 625 credits; Pro $35 or $28, 2250 credits; Max $95 or $76, 9500 credits, unused credits roll over for 1 month; FAQ: Standard and Pro monthly credits do not roll over, Max rolls over up to one month. Credits article: Free one-time deposit of 125 credits that does not expire; monthly credits 625 / 2250 / 9500; Standard and Pro monthly credits expire on the billing date; Max may roll over up to one month. Legacy Unlimited article (updated 30 November 2026): 'The Unlimited plan was retired and is no longer available for new customers. Existing Unlimited subscribers move to Max in stages starting December 1, 2026'; 'Sharing your account credentials with others violates our Terms of Use and may result in your account being terminated.'",
+      "changed": "official_sources.unlimited_transition: the article 52068047744019 (Unlimited plan is switching to Max) no longer exists, so the link now points to the legacy Unlimited article, which states the same staged move to Max. unlimited.legacy_transition now cites that article. runway_cohort.py no longer prints the June 1, 2026 date (no Runway page read today states it); the Runway pages (EN and BN) now say the Unlimited plan is retired and not available to new customers.",
+      "not_reverified": "unlimited.new_sales_ended (2026-06-01): not stated on any page read today; kept as last confirmed on 2026-12-08, with a note, and no longer published. unlimited.legacy_monthly_usd (95) and policy.new_individual_plans ('single-user'): not stated on the pages read; not published. The monthly-plan and annual-plan transition terms (three free renewals, refund of the unused part) were on the removed article and are not in this file."
     }
   ],
   "official_sources": {
     "pricing": "https://runway.com/pricing",
     "credits": "https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work",
-    "unlimited_transition": "https://help.runwayml.com/hc/en-us/articles/52068047744019-Unlimited-plan-is-switching-to-Max",
+    "unlimited_transition": "https://help.runwayml.com/hc/en-us/articles/18053095835795-Unlimited-plan-details-Legacy",
     "account_sharing": "https://help.runwayml.com/hc/en-us/articles/18053095835795-Unlimited-plan-details-Legacy"
   },
   "plans": {
@@ -99,9 +107,10 @@
   },
   "unlimited": {
     "new_sales_ended": "2026-06-01",
-    "legacy_transition": "Runway moves existing Unlimited subscribers to Max in stages starting 2026-12-01 (help article 52068047744019, read 2026-12-02)",
+    "legacy_transition": "Runway moves existing Unlimited subscribers to Max in stages starting 2026-12-01 (help article 18053095835795 'Unlimited plan details (Legacy)', updated 2026-11-30, read 2026-12-28)",
     "replacement": "Max",
-    "legacy_monthly_usd": 95
+    "legacy_monthly_usd": 95,
+    "new_sales_ended_note": "The 2026-06-01 date was last read on Runway's own page on 2026-12-08. On 2026-12-28 Runway's page says only that the Unlimited plan 'was retired and is no longer available for new customers'; the date is no longer published on SaveOnSub pages."
   },
   "policy": {
     "individual_plan_sharing": "Runway says sharing account credentials violates its Terms of Use and may result in termination.",
