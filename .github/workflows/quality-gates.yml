@@ -154,6 +154,8 @@ jobs:
         run: |
           python hold_content_price_guard.py --check
           python ai_tools_directory.py --check
+          python -m unittest -v tests.test_ai_tools_tool_links > /tmp/ai_tools_links_tests.log 2>&1 || { cat /tmp/ai_tools_links_tests.log; exit 1; }; cat /tmp/ai_tools_links_tests.log  # no pipefail in this step, so no pipe
+          ! grep -q "skipped" /tmp/ai_tools_links_tests.log || exit 1  # bash ignores set -e for '!' commands
           python site_seo_hygiene.py --check
           python link_hygiene.py --check
           python hreflang_integrity.py --check
