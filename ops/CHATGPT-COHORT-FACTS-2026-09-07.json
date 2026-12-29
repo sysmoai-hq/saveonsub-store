@@ -1,5 +1,5 @@
 {
-  "verified_on": "2026-12-21",
+  "verified_on": "2026-12-28",
   "verification_log": [
     {
       "date": "2026-10-23",
@@ -60,6 +60,14 @@
       "source": "help.openai.com 6950777 and 10421635 ; openai.com/index/introducing-chatgpt-go ; openai.com/policies/terms-of-use ; help.openai.com 10471989 (failed: client error) ; chatgpt.com/pricing (copy of 2026-12-15 only)",
       "findings": "Published facts re-confirmed: Plus $20/month, API billed separately (help 6950777); Go $8/month US price, localized in some markets, Plus $20, Pro $200 (Go launch article); BDT listed for Bangladesh, all countries pay by credit and debit card, bKash not listed (multi-currency article); Terms of Use: you may not share account credentials or make the account available to anyone else. Pricing copy of 2026-12-15: Go may include ads; Pro offers 3 usage tiers; Business workspaces support up to 200 seats.",
       "not_reverified": "All dollar amounts on chatgpt.com/pricing (drawn by script; not visible in the copy). Business minimum seats: the 2026-12-15 copy says 'Each Business workspace supports 1–200 seats' while the file says 2; recorded, not applied, until a live read. The copy's Free tagline is 'Intelligence for everyday tasks' and the Plus card no longer names ChatGPT Work; not applied. The account-sharing help article did not load. business.max_seats_effective_date and business.price_change_note are not on any page read."
+    },
+    {
+      "date": "2026-12-28",
+      "method": "read-only read of each listed official page in real Google Chrome (Claude in Chrome, Bangladesh network, one new tab, nothing typed, no sign-in step taken), 2026-12-28 about 00:25-00:35 Dhaka (2026-12-27 18:25-18:35 UTC). On chatgpt.com/pricing only the Individual / Business & Enterprise switch was clicked; OpenAI priced this browser in USD.",
+      "source": "chatgpt.com/pricing/ (both tabs) ; help.openai.com articles 6950777, 10421635, 10471989 ; openai.com/index/introducing-chatgpt-go ; openai.com/policies/terms-of-use (all loaded)",
+      "findings": "Pricing page, USD: Free $0 ('Intelligence for everyday tasks'); Go $8/month, 'This plan may include ads'; Plus $20/month; Pro 'From $100/month', 'Your choice of 3 usage tiers'; Business Standard seat $20/month billed annually or $25/month billed monthly; Premium seat $100/month billed annually or $125/month billed monthly; 'For teams of 1–200 employees'; FAQ: 'Go, Free, and Plus plans are designed to be used by individuals', 'Each Business workspace supports 1–200 seats'. Help 6950777 (updated the same day): Plus $20/month billed monthly, no annual billing, API usage separate and billed independently; it also says sharing a Plus allowance with participating tools 'does not permit sharing your account credentials or reselling access'. Go launch article: Go $8 in the US, localized in some markets; Plus $20; Pro $200. Multi-currency article (updated 6 days before the read): BDT listed for Bangladesh; all countries pay by credit and debit cards; bKash not listed. Account-sharing policy (updated 11 days before the read): the account is for the individual who created it; sharing login credentials is not allowed. Terms of Use (effective 1 January 2026): 'You may not share your account credentials or make your account available to anyone else'.",
+      "changed": "business.min_seats 2 -> 1. OpenAI's own pricing page now says 'For teams of 1–200 employees' and 'Each Business workspace supports 1–200 seats' (first seen in a copy on 2026-12-15, now confirmed by a live read). No page built by chatgpt_cohort.py publishes the seat minimum.",
+      "not_reverified": "Subscription price of Pro 200 and Pro 500: the page shows only 'From $100' for Pro (the '$100 with Pro 100, $200 with Pro 200, or $500 with Pro 500' line on the page is about monthly API credits, not the plan price); $200 for Pro comes from the Go launch article. business.max_seats_effective_date (2026-08-24) and business.price_change_note (2026-04-02 price cut): not on any page read. free.positioning ('trying ChatGPT'): the Free card tagline read today is 'Intelligence for everyday tasks'; left unchanged, not published. plus.feature_note describes the 2026-11-23 read: today's Plus card lists Codex, memory and context, projects and scheduled tasks, but no longer names 'ChatGPT Work' or early access to new features (early access is now on the Pro card); the help page now also lists faster responses and Dots. The note is left as a dated record. saveonsub_offer_snapshot, bd_serp_snapshot and portfolio_intent_ownership are not provider pages and were not checked."
     }
   ],
   "market": "Bangladesh",
@@ -94,7 +102,7 @@
       "standard_seat_usd_month_annual_billing": 20,
       "premium_seat_usd_month_monthly_billing": 125,
       "premium_seat_usd_month_annual_billing": 100,
-      "min_seats": 2,
+      "min_seats": 1,
       "max_seats": 200,
       "max_seats_effective_date": "2026-08-24",
       "price_change_note": "OpenAI cut Standard-seat pricing from $25 annual/$30 monthly to $20 annual/$25 monthly on 2026-04-02."

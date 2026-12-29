@@ -25,6 +25,24 @@ student = facts["student_offer"]
 plans = facts["official_plans"]
 
 
+def student_notice(lang="en"):
+    # Printed only while Google's Bangladesh students page shows a live offer.
+    # ops facts mark student_offer.available false once the page says it has
+    # ended; to print the notice again, set available true and restore plan,
+    # claim_deadline and official_source at the top level of student_offer.
+    if not student.get("available"):
+        return ""
+    if lang == "bn":
+        return f'''
+  <section class="notice green mt2" data-student-offer="{student['claim_deadline']}">
+    🎓 <b>Eligible college student হলে আগে Google-এর free offer check করুন:</b> Google বর্তমানে eligible 18+ college students-এর জন্য {student['plan']} ১ বছর ৳0 অফার দেখাচ্ছে; claim deadline {student['claim_deadline']}. Offer শেষে current regular price অনুযায়ী auto-renew হতে পারে। <a href="{student['official_source']}" target="_blank" rel="noopener nofollow">Eligibility/terms যাচাই ↗</a>
+  </section>'''
+    return f'''
+  <section class="notice green mt2" data-student-offer="{student['claim_deadline']}">
+    🎓 <b>Eligible college student? Check Google’s free offer before buying:</b> Google currently advertises {student['plan']} for 1 year at ৳0 for eligible 18+ college students, with a claim deadline of {student['claim_deadline']}. After the offer, auto-renewal may apply at the then-current regular price. <a href="{student['official_source']}" target="_blank" rel="noopener nofollow">Verify eligibility and terms ↗</a>
+  </section>'''
+
+
 def cohort_panel(lang="en"):
     plus = plans["google-ai-plus"]
     pro = plans["google-ai-pro"]
@@ -37,10 +55,7 @@ def cohort_panel(lang="en"):
       <tr><td>Google AI Pro</td><td>৳{pro['official_bdt_month']:,}/মাস</td><td>{pro['storage']}</td><td>{pro['usage_vs_free']}</td><td>{pro['flow_credits_month']:,}</td></tr>
     </table></div>
     <p style="font-size:13px;color:var(--muted);margin-top:8px">Google Bangladesh subscription page থেকে {verified_on} তারিখে যাচাই করা। Provider feature/limit বদলাতে পারে। <a href="{source}" target="_blank" rel="noopener nofollow">Google-এ বর্তমান তথ্য দেখুন ↗</a></p>
-  </section>
-  <section class="notice green mt2" data-student-offer="{student['claim_deadline']}">
-    🎓 <b>Eligible college student হলে আগে Google-এর free offer check করুন:</b> Google বর্তমানে eligible 18+ college students-এর জন্য {student['plan']} ১ বছর ৳0 অফার দেখাচ্ছে; claim deadline {student['claim_deadline']}. Offer শেষে current regular price অনুযায়ী auto-renew হতে পারে। <a href="{student['official_source']}" target="_blank" rel="noopener nofollow">Eligibility/terms যাচাই ↗</a>
-  </section>'''
+  </section>''' + student_notice("bn")
     return f'''\n  <section class="notice mt2" data-google-ai-facts="{verified_on}">
     <h2 style="font-size:22px;margin:0 0 10px">Google AI Plus vs Pro — Bangladesh</h2>
     <div class="tbl"><table>
@@ -49,10 +64,7 @@ def cohort_panel(lang="en"):
       <tr><td>Google AI Pro</td><td>৳{pro['official_bdt_month']:,}/mo</td><td>{pro['storage']}</td><td>{pro['usage_vs_free']}</td><td>{pro['flow_credits_month']:,}</td></tr>
     </table></div>
     <p style="font-size:13px;color:var(--muted);margin-top:8px">Verified against Google’s Bangladesh subscription page on {verified_on}. Provider features and limits can change. <a href="{source}" target="_blank" rel="noopener nofollow">Check current Google details ↗</a></p>
-  </section>
-  <section class="notice green mt2" data-student-offer="{student['claim_deadline']}">
-    🎓 <b>Eligible college student? Check Google’s free offer before buying:</b> Google currently advertises {student['plan']} for 1 year at ৳0 for eligible 18+ college students, with a claim deadline of {student['claim_deadline']}. After the offer, auto-renewal may apply at the then-current regular price. <a href="{student['official_source']}" target="_blank" rel="noopener nofollow">Verify eligibility and terms ↗</a>
-  </section>'''
+  </section>''' + student_notice("en")
 
 
 def patch_page(path: Path, product_id: str, lang="en"):
@@ -140,4 +152,4 @@ for rel, marker in required.items():
     if f'data-google-ai-facts="{verified_on}"' not in text or marker not in text:
         raise SystemExit(f"ERROR: verified Google AI cohort marker missing in {rel}")
 
-print("Google AI cohort hardening OK — official BD facts, comparison, student path, and proof cleanup applied.")
+print("Google AI cohort hardening OK — official BD facts, comparison, and proof cleanup applied.")
