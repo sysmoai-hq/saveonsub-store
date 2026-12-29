@@ -152,6 +152,7 @@ jobs:
 
       - name: Only CEO-approved prices in staged HTML (EXEC-010 selective unlock)
         run: |
+          set -euo pipefail
           python hold_content_price_guard.py --check
           python ai_tools_directory.py --check
           python -m unittest -v tests.test_ai_tools_tool_links > /tmp/ai_tools_links_tests.log 2>&1 || { cat /tmp/ai_tools_links_tests.log; exit 1; }; cat /tmp/ai_tools_links_tests.log  # no pipefail in this step, so no pipe
