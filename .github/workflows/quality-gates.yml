@@ -152,8 +152,11 @@ jobs:
 
       - name: Only CEO-approved prices in staged HTML (EXEC-010 selective unlock)
         run: |
+          set -euo pipefail
           python hold_content_price_guard.py --check
           python ai_tools_directory.py --check
+          python -m unittest -v tests.test_ai_tools_tool_links > /tmp/ai_tools_links_tests.log 2>&1 || { cat /tmp/ai_tools_links_tests.log; exit 1; }; cat /tmp/ai_tools_links_tests.log  # no pipefail in this step, so no pipe
+          ! grep -q "skipped" /tmp/ai_tools_links_tests.log || exit 1  # bash ignores set -e for '!' commands
           python site_seo_hygiene.py --check
           python link_hygiene.py --check
           python hreflang_integrity.py --check
@@ -167,6 +170,9 @@ jobs:
           python -m unittest -v tests.test_guide_article_dates
           python buyer_intent_polish.py --check
           python cross_unit_quarantine.py --check
+          python breadcrumb_schema_sync.py --check
+          python -m unittest -v tests.test_breadcrumb_schema_sync > /tmp/breadcrumb_sync_tests.log 2>&1 || { cat /tmp/breadcrumb_sync_tests.log; exit 1; }; cat /tmp/breadcrumb_sync_tests.log  # no pipefail in this step, so no pipe
+          ! grep -q "skipped" /tmp/breadcrumb_sync_tests.log || exit 1  # bash ignores set -e for '!' commands
           python brand_takedown.py --check
           python -m unittest -v tests.test_brand_takedown 2>&1 | tee /tmp/brand_takedown_tests.log
           ! grep -q "skipped" /tmp/brand_takedown_tests.log || exit 1  # bash ignores set -e for '!' commands

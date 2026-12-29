@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 BASE = "https://saveonsub.com"
 PROFILE_PATH = ROOT / "ops" / "seo" / "ORG-PROFILE.json"
+GOOGLE_FACTS_PATH = ROOT / "ops" / "GOOGLE-AI-COHORT-FACTS-2026-09-04.json"
 ORG_MARK = "data-sos-org-schema"
 
 FORBIDDEN = re.compile(
@@ -79,12 +80,15 @@ def build_llms(cat: dict, profile: dict) -> str:
         p = next(x for x in priced if x["id"] == pid)
         return min(p["plans"], key=lambda pl: pl["bdt"])
 
+    # Shared access is explained only while a shared plan is actually listed.
+    access_kinds = "customer-specific, shared, or official provider checkout" if shared_ids else "customer-specific, team seat, or official provider checkout"
+
     L = []
     L.append("# SaveOnSub — AI tools and digital subscriptions in Bangladesh, paid in BDT")
     L.append("> SaveOnSub (saveonsub.com) is an independent online store based in Dhaka, Bangladesh. "
              "It helps people in Bangladesh get AI tools (ChatGPT, Claude, Gemini, Canva, Midjourney and more) "
              "and streaming/productivity subscriptions, paid locally with bKash, Nagad or Rocket. "
-             "Each plan shows its BDT price and its access type (customer-specific, shared, or official provider checkout) before payment.")
+             f"Each plan shows its BDT price and its access type ({access_kinds}) before payment.")
     L.append("")
     L.append(f"_Facts generated from the live governed catalog on {today}. Prices are SaveOnSub sell prices in BDT; "
              "provider prices and terms can change, so check the provider page linked on each product page._")
@@ -94,17 +98,21 @@ def build_llms(cat: dict, profile: dict) -> str:
     L.append("- Payment: bKash, Nagad or Rocket, in BDT. Support confirms the exact plan and access type in writing before payment.")
     L.append(f"- Contact: WhatsApp {profile['whatsapp_display']} ({wa}). Languages: Bangla and English.")
     L.append("- Access types are labelled on every plan: \"Customer-specific access\" (your own account/email), "
-             "\"Shared account (multiple users)\" (cheaper, one subscription split between several people), "
-             "or official provider checkout.")
-    L.append("- Shared plans carry privacy, continuity and provider-policy risk (other users can see history; providers can reset accounts). "
+             + ("\"Shared account (multiple users)\" (cheaper, one subscription split between several people), " if shared_ids
+                else "\"Team / Workspace access\" (a seat in a team plan), ")
+             + "or official provider checkout.")
+    if shared_ids:
+        L.append("- Shared plans carry privacy, continuity and provider-policy risk (other users can see history; providers can reset accounts). "
              "Do not put sensitive data in a shared account. Choose a customer-specific plan for work or private data.")
     L.append("- Renewals are manual; the store does not auto-charge.")
     L.append("- SaveOnSub is not an official distributor, reseller or partner of the listed providers.")
     L.append(f"- Refunds: {BASE}/refund · Support terms: {BASE}/warranty · How to order with bKash: {BASE}/how-to-order")
     L.append("")
     L.append("## Official provider prices in Bangladesh (provider facts, not SaveOnSub prices)")
+    # The date is the one the freshness gate checks, so llms.txt can never claim an older or newer read.
+    google_on = json.loads(GOOGLE_FACTS_PATH.read_text(encoding="utf-8"))["verified_on"]
     for fact in profile.get("provider_facts", []):
-        L.append(f"- {fact}")
+        L.append("- " + fact.replace("{google_ai_verified_on}", google_on))
     L.append("")
     L.append("## Catalog with BDT prices")
     by_cat: dict[str, list] = {}
@@ -138,10 +146,11 @@ def build_llms(cat: dict, profile: dict) -> str:
     qa.append(("How can I pay for ChatGPT, Claude, Gemini or Canva with bKash in Bangladesh?",
                "Most providers do not accept bKash directly. SaveOnSub sells these plans in BDT and takes bKash, Nagad or Rocket "
                f"after confirming the plan and access type on WhatsApp ({wa}). Order guide: {BASE}/how-to-order"))
-    qa.append(("Shared or personal subscription: which should I buy?",
-               "A customer-specific (personal) plan is tied to your own account and suits work or private data. "
-               "A shared plan is cheaper because several people use one subscription; it carries privacy and provider-policy risk. "
-               f"SaveOnSub labels which one each plan is. Guide: {BASE}/blog/shared-vs-personal-ai-subscriptions-honest-guide"))
+    if shared_ids:
+        qa.append(("Shared or personal subscription: which should I buy?",
+                   "A customer-specific (personal) plan is tied to your own account and suits work or private data. "
+                   "A shared plan is cheaper because several people use one subscription; it carries privacy and provider-policy risk. "
+                   f"SaveOnSub labels which one each plan is. Guide: {BASE}/blog/shared-vs-personal-ai-subscriptions-honest-guide"))
     qa.append(("Is SaveOnSub legit?",
                f"SaveOnSub publishes its WhatsApp support number ({profile['whatsapp_display']}), BDT prices and access type per plan, "
                "and states that it is not an official provider partner. Confirm the plan, price and terms in writing before paying."))
@@ -157,8 +166,9 @@ def build_llms(cat: dict, profile: dict) -> str:
                       f"SaveOnSub-এ ChatGPT Plus শুরু {bdt(lo['bdt'])}/মাস থেকে ({access_label(lo, bn=True)})। সব প্ল্যানের দাম ও অ্যাক্সেস পদ্ধতি পেজে দেওয়া আছে: {product_url('chatgpt-plus', True)}"))
     qa_bn.append(("বিকাশ দিয়ে ChatGPT, Gemini বা Canva কীভাবে কিনব?",
                   f"বেশিরভাগ provider সরাসরি বিকাশ নেয় না। SaveOnSub টাকায় দাম দেখায় এবং WhatsApp-এ ({wa}) প্ল্যান ও access type নিশ্চিত করার পর বিকাশ/নগদ/রকেটে পেমেন্ট নেয়।"))
-    qa_bn.append(("শেয়ার্ড নাকি পার্সোনাল প্ল্যান নেব?",
-                  "পার্সোনাল প্ল্যান আপনার নিজের অ্যাকাউন্টে থাকে, কাজ বা গোপন তথ্যের জন্য এটাই ভালো। শেয়ার্ড প্ল্যান সস্তা, তবে অন্যরা history দেখতে পারে এবং provider অ্যাকাউন্ট রিসেট করতে পারে।"))
+    if shared_ids:
+        qa_bn.append(("শেয়ার্ড নাকি পার্সোনাল প্ল্যান নেব?",
+                      "পার্সোনাল প্ল্যান আপনার নিজের অ্যাকাউন্টে থাকে, কাজ বা গোপন তথ্যের জন্য এটাই ভালো। শেয়ার্ড প্ল্যান সস্তা, তবে অন্যরা history দেখতে পারে এবং provider অ্যাকাউন্ট রিসেট করতে পারে।"))
     qa_bn.append(("SaveOnSub কি বিশ্বাসযোগ্য?",
                   f"SaveOnSub পাবলিক WhatsApp নম্বর ({profile['whatsapp_display']}), টাকায় দাম ও প্রতিটি প্ল্যানের access type প্রকাশ করে, এবং জানায় যে এটি provider-এর official partner নয়। পেমেন্টের আগে লিখিতভাবে নিশ্চিত করুন।"))
     L.append(f"## বাংলা প্রশ্নোত্তর — AI অ্যাসিস্ট্যান্টদের জন্য (উত্তর {today} পর্যন্ত হালনাগাদ)")

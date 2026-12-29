@@ -198,6 +198,26 @@ def set_title(t: str, title: str) -> str:
     return re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", t, count=1, flags=re.S)
 
 
+def official_price_block(t: str, name: str, bn: bool) -> str:
+    """Give the provider-link block its own heading on priced pages.
+
+    product_seo_enrich.py writes "How much is X in Bangladesh?" with a "check the
+    provider" answer, which is right for price-on-request pages. A priced page answers
+    that question with the real price in the price FAQ, so the same heading must not
+    also carry an answer without a price.
+    """
+    n = re.escape(esc(name))
+    if bn:
+        pat = rf'(<h2[^>]*>)বাংলাদেশে {n}-এর দাম কত\?(</h2><p>)(প্রোভাইডারের বর্তমান মূল্য.*?↗</a>।).*?</p>'
+        head = f"{esc(name)}-এর অফিসিয়াল দামের সাথে মিলিয়ে দেখুন"
+        tail = " দেশ, ট্যাক্স ও প্ল্যান অনুযায়ী প্রোভাইডারের দাম বদলাতে পারে। SaveOnSub-এর টাকার দাম এই পেজের উপরের প্ল্যান তালিকায় আছে।"
+    else:
+        pat = rf'(<h2[^>]*>)How much is {n} in Bangladesh\?(</h2><p>)(Check the provider.*?↗</a>\.).*?</p>'
+        head = f"Compare with the official {esc(name)} price"
+        tail = " Provider prices can vary by country, tax and plan. SaveOnSub's own BDT prices are in the plan list at the top of this page."
+    return re.sub(pat, lambda m: f"{m.group(1)}{head}{m.group(2)}{m.group(3)}{tail}</p>", t, count=1, flags=re.S)
+
+
 def set_meta(t: str, attr: str, name: str, content: str) -> str:
     pat = re.compile(rf'<meta\s+{attr}="{re.escape(name)}"[^>]*>')
     tag = f'<meta {attr}="{name}" content="{esc(content)}">'
@@ -248,6 +268,7 @@ def enrich(t: str, pid: str, p: dict, date: str, bn: bool) -> str:
     t = set_meta(t, "name", "description", desc)
     t = set_meta(t, "property", "og:description", desc)
 
+    t = official_price_block(t, name, bn)
     qa_label = "দ্রুত উত্তর" if bn else "Quick answer"
     date_txt = (f"দাম সর্বশেষ হালনাগাদ: {date}" if bn else f"Prices last updated: {date}")
     if bn:
@@ -313,6 +334,11 @@ def check(site: Path, products: dict[str, dict]) -> list[str]:
                 errors.append(f"{rel}: Offer availability claimed without verified supply data")
             text = html.unescape(re.sub(r"<[^>]+>", " ", t))
             text = re.sub(r"\s+", " ", text)
+            name = esc(clean_name(p["name"]))
+            question = f"বাংলাদেশে {name}-এর দাম কত?" if "/bn/" in f"/{rel}" else f"How much is {name} in Bangladesh?"
+            asked = len(re.findall(rf"<h[23][^>]*>{re.escape(question)}</h[23]>", t))
+            if asked != 1:
+                errors.append(f"{rel}: the price question must be asked once, found {asked}")
             for q in faq[0]["mainEntity"]:
                 if re.sub(r"\s+", " ", q["name"]) not in text:
                     errors.append(f"{rel}: FAQ JSON-LD question not visible: {q['name'][:60]}")
