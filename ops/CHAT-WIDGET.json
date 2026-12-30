@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "api_base": "",
+  "approved_by": "",
+  "approved_on": "",
+  "note": "Website AI chat switch, read by chat_widget.py. Off: nothing about the chat is published. On needs the CEO's approval, the engine's https origin, and the contact and privacy pages corrected first; the build stops otherwise."
+}
