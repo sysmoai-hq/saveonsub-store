@@ -1,0 +1,1 @@
+<div class="empty"><span class="eyebrow">{{t.trust.eyebrow}}</span><b>{{t.trust.title}}</b><p>{{t.trust.text}}</p><p><a class="btn btn--ghost" href="{{wa_hello}}" rel="noopener">{{t.trust.cta}}</a></p></div>

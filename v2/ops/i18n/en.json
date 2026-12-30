@@ -1,0 +1,78 @@
+{
+  "_meta": {"code": "en", "lang": "en", "dir": "ltr", "prefix": "", "name": "English", "status": "needs-owner-review"},
+  "preview": {"flag": "v2 preview build. Not indexed, not the live site."},
+  "nav": {
+    "skip": "Skip to content", "menu": "Menu", "home": "Home", "all": "All plans", "prices": "Prices", "how": "How to order",
+    "guides": "Guides", "faq": "FAQ", "students": "Students", "offers": "Offers", "about": "About", "contact": "Contact",
+    "search": "Search", "categories": "Categories", "main": "Main", "language": "Language"
+  },
+  "cta": {
+    "whatsapp": "Ask on WhatsApp", "order": "Order on WhatsApp", "ask_price": "Ask for the current price", "see_plans": "See the plans",
+    "browse": "Browse all plans", "search": "Search", "all_prices": "All prices in one list", "how": "How ordering works",
+    "opens_whatsapp": "opens WhatsApp"
+  },
+  "wa": {
+    "order": "Hi! I want to order {product} ({plan}, {price})",
+    "ask": "Hi, please confirm the current {product} price, exact tier and access method.",
+    "hello": "Hi!"
+  },
+  "label": {
+    "access": "Access type", "on_request": "Price on request", "on_request_note": "No fixed price is published for this product. Ask, and the current price and access type are confirmed in writing.",
+    "held": "Some plans for this product are not taking new orders right now. Ask on WhatsApp what is available.",
+    "from": "From", "plans": "Plans", "plan_count": "{n} plans", "product_count": "{n} products", "provider_page": "Provider's own pricing page"
+  },
+  "legend": {
+    "eyebrow": "Read the label", "title": "Every plan says how access works",
+    "intro": "The stub on each plan label names the access type. The exact activation method is confirmed in writing before you pay.",
+    "ask_title": "Price on request", "ask_text": "A dashed label means no fixed price is published. Ask first.",
+    "confirm": "Confirmed in writing before payment."
+  },
+  "sheet": {
+    "eyebrow": "How ordering works", "title": "Confirm first. Pay after.", "form": "Order sheet", "sample": "Sample",
+    "s1_t": "Pick a plan", "s1_d": "Each plan label shows its access type.",
+    "s2_t": "Confirm on WhatsApp", "s2_d": "A person confirms the plan, the access method and the total in writing.",
+    "s3_t": "Pay in taka", "s3_d": "bKash, Nagad or Rocket, only after that written confirmation.",
+    "s4_t": "Payment is verified, then access is set up", "s4_d": "You get the next step in the same WhatsApp chat.",
+    "more": "Read the full ordering guide"
+  },
+  "home": {
+    "eyebrow": "Bangladesh subscription store", "lead": "AI tools and subscriptions, paid in taka with bKash, Nagad or Rocket. Each plan is labelled by how access works, and a person on WhatsApp confirms it in writing before you pay.",
+    "search_label": "Find a tool", "search_ph": "ChatGPT, Canva, Netflix",
+    "featured": "Start with a few plan labels", "categories": "Browse by what you need", "guides": "Guides written for Bangladesh",
+    "guides_more": "All guides", "story_eyebrow": "A short story", "story_title": "From scattered to clear"
+  },
+  "story": {
+    "tag": "Illustration", "name": "Tithi",
+    "s1": "Scattered. Too many tabs, too many plans.", "s2": "Unsure. A friend warned her about hidden catches.",
+    "s3": "Clarity. A label says how access works.", "s4": "Ask. A real person confirms it in writing.",
+    "s5": "Pay and receive. A simple local payment, then the next step.", "s6": "Calm. One plan that fits, and time for the work.",
+    "note": "Tithi is a fictional character in an illustration. She is not a customer and this is not a review."
+  },
+  "trust": {
+    "eyebrow": "Customer stories", "title": "Your story could be here",
+    "text": "We only publish stories from real customers who agreed in writing. None are published yet, so this space stays empty.",
+    "cta": "Tell us about your order"
+  },
+  "product": {
+    "plans_title": "Current plans", "ask_title": "Ask for the current price", "related": "More in {category}", "details": "Details"
+  },
+  "category": {"count": "{n} products in this category", "empty": "No products are listed in this category right now."},
+  "all": {"jump": "Jump to a category"},
+  "prices": {"product": "Product", "plan": "Plan", "access": "Access type", "price": "Price", "ask": "Price on request"},
+  "guide": {
+    "eyebrow": "Guide", "by": "Written by", "author_role": "{{OWNER_NAME}}, SaveOnSub, {{CITY}}", "reviewed": "Facts are dated inside the guide. Check the provider's own page before you buy.",
+    "next_title": "Next step", "next_text": "See the plans and their access types, or ask a person before you decide.", "visual_alt": "Illustration for this guide"
+  },
+  "search": {
+    "title": "Search", "label": "Search SaveOnSub", "ph": "Try: chatgpt, canva, netflix price", "none": "Nothing matched. Check the spelling, or ask on WhatsApp.",
+    "count": "{n} results", "nojs": "Search needs JavaScript. You can browse all plans instead.", "product": "Product", "category": "Category", "guide": "Guide", "page": "Page",
+    "hint": "Type a tool name in English or Bangla."
+  },
+  "notfound": {"title": "This page is not here", "text": "The link may be old. Search, or browse all plans.", "doc_title": "Page not found | SaveOnSub"},
+  "footer": {
+    "store": "Store", "help": "Help", "policies": "Policies", "refund": "Refund policy", "warranty": "Support terms", "terms": "Terms", "privacy": "Privacy",
+    "sitemap": "Sitemap", "note": "SaveOnSub is an independent store in Dhaka. It is not a distributor, reseller or partner of the providers listed. Product names identify the products only.",
+    "calm": "One plan that fits. Time for the work."
+  },
+  "styleguide": {"title": "v2 style guide", "doc_title": "Style guide | SaveOnSub v2 preview", "colour": "Colour", "type": "Type", "labels": "Plan labels", "buttons": "Buttons", "sheet": "Order sheet", "empty": "Empty state", "sample_h": "Clear labels. Local payment.", "sample_p": "Body text at the reading size, with a link and enough length to judge line height and measure on a phone."}
+}

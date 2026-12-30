@@ -42,7 +42,8 @@ EXCLUDE_DIRS = {'.git', '.github', '.vercel', '.wrangler', '.astro', '.next', '.
                 '__pycache__', 'node_modules', 'marketing', 'reports', '_site',
                 'ops',  # internal business files (cohort facts, SEO copy); never public
                 'tests',  # repo test harness; served publicly in fca3dd7, never needed live
-                'functions', 'workers', 'staff-ui'}  # Order OS backend + staff console: separate private project only
+                'functions', 'workers', 'staff-ui',  # Order OS backend + staff console: separate private project only
+                'v2'}  # preview build kit (noindex); second lock, its sources already sit under ops/ and _site/
 EXCLUDE_EXT = {'.py', '.md', '.sh', '.pyc', '.log', '.bak', '.orig-backup', '.toml',
                '.ts', '.tsx', '.sql', '.yml', '.yaml', '.jsonc', '.mjs', '.cjs', '.map',
                '.pem', '.key', '.p12', '.sqlite', '.db', '.ipynb'}
