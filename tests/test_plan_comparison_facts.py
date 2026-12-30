@@ -85,10 +85,10 @@ class NetflixCopy(unittest.TestCase):
                 self.assertIn(name, t)
                 self.assertIn(fact["quality"].split()[0], t)
 
-    def test_plan_choice_is_answered_first(self):
+    def test_plan_differences_are_answered_first(self):
         faq = json.loads((ROOT / "ops" / "seo" / "PRODUCT-FAQ-2026-11-01.json").read_text(encoding="utf-8"))
         q, a, bq, ba = faq["products"]["netflix"][0]
-        self.assertEqual(q, "Which Netflix plan should I pick in Bangladesh?")
+        self.assertEqual(q, "What does each Netflix plan give in Bangladesh?")
         for fact in FACTS["plans"].values():
             if fact["quality"] != "480p":
                 self.assertIn(fact["quality"].split()[0], a)
