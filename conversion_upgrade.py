@@ -132,6 +132,52 @@ GOOD_FOR = {
     "bundle": ("Getting several tools in one order", "এক অর্ডারে একাধিক টুল"),
 }
 
+# A personal plan means the buyer's own account. "Private chats and files" fits an AI
+# assistant; on a streaming, VPN or design page it answered a question nobody asked.
+PERSONAL_GOOD_FOR = {
+    "AI Assistants": GOOD_FOR["personal"],
+    "Entertainment": ("Watching on your own account", "নিজের অ্যাকাউন্টে দেখা"),
+    "VPN & Security": ("Your own account and devices", "নিজের অ্যাকাউন্ট ও ডিভাইস"),
+    "Education & Career": ("Your own account and course record", "নিজের অ্যাকাউন্ট ও কোর্সের রেকর্ড"),
+}
+PERSONAL_DEFAULT = ("Your own account, files and projects", "নিজের অ্যাকাউন্ট, ফাইল ও প্রজেক্ট")
+
+ENTERTAINMENT_FACTS = ROOT / "ops" / "ENTERTAINMENT-COHORT-FACTS-2026-09-09.json"
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+BN_MONTHS = ("জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট",
+             "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর")
+
+
+def good_for(plan_type: str, category: str) -> tuple[str, str]:
+    if plan_type == "personal":
+        return PERSONAL_GOOD_FOR.get(category, PERSONAL_DEFAULT)
+    return GOOD_FOR.get(plan_type, ("Confirm on WhatsApp", "WhatsApp-এ জেনে নিন"))
+
+
+def provider_plan_facts(pid: str) -> dict:
+    """What the provider's own Bangladesh page lists for each plan name, from the dated facts file.
+
+    Only Netflix has such a table. Quality and screens decide which plan a buyer needs, and
+    the page used to show neither next to our four prices.
+    """
+    if pid != "netflix":
+        return {}
+    facts = json.loads(ENTERTAINMENT_FACTS.read_text(encoding="utf-8"))["netflix"]
+    y, m, d = (int(x) for x in facts["verified_on"].split("-"))
+    return {"plans": facts["plans"], "url": facts["official_source"],
+            "date": (f"{d} {MONTHS[m - 1]} {y}", f"{d} {BN_MONTHS[m - 1]} {y}".translate(BN_DIGITS))}
+
+
+def provider_plan_text(fact: dict, bn: bool) -> str:
+    """'720p (HD)' + '1 screen, phone/tablet/laptop/TV' -> one readable cell."""
+    screens, _, where = fact["devices"].partition(", ")
+    if not bn:
+        return f'{fact["quality"]}, {screens}: {where.replace("/", ", ")}'
+    n = screens.split()[0].translate(BN_DIGITS)
+    names = {"phone": "ফোন", "tablet": "ট্যাবলেট", "laptop": "ল্যাপটপ", "TV": "টিভি"}
+    return f'{fact["quality"]}, একসঙ্গে {n}টি স্ক্রিন: {", ".join(names[x] for x in where.split("/"))}'
+
 
 def key_facts(p: dict, plans: list[dict], ref: dict, date: str, bn: bool, prefix: str) -> str:
     low = min(plans, key=lambda x: x["bdt"])
@@ -283,20 +329,37 @@ def benefits_box(p: dict, plans: list[dict], bn: bool) -> str:
 
 
 
-def compare_table(plans: list[dict], bn: bool) -> str:
+def compare_table(p: dict, plans: list[dict], bn: bool) -> str:
     if len(plans) < 2:
         return ""
+    lang = 1 if bn else 0
+    name = esc(clean_name(p["name"]))
+    provider = provider_plan_facts(p.get("id", ""))
     head = ("প্ল্যান", "দাম", "অ্যাক্সেস", "কার জন্য") if bn else ("Plan", "Price", "Access", "Good for")
+    if provider:
+        head = (*head[:3], f"{name}-এর তালিকায় যা আছে" if bn else f"What {name} lists")
     body = []
     for pl in sorted(plans, key=lambda x: x["bdt"]):
-        k = pl.get("type") or pl.get("access_type") or ""
-        good = GOOD_FOR.get(k, ("Confirm on WhatsApp", "WhatsApp-এ জেনে নিন"))[1 if bn else 0]
+        last = good_for(pl.get("type") or pl.get("access_type") or "", p.get("category", ""))[lang]
+        if provider:
+            # Plan labels are "<provider plan name> — Personal". An unknown name stops the
+            # build rather than putting one plan's quality beside another plan's price.
+            tier = re.split(r"\s+—\s+", pl.get("label", ""))[0].strip()
+            if tier not in provider["plans"]:
+                raise SystemExit(f"[conversion-upgrade] {p['id']}: no provider facts for plan {tier!r}")
+            last = provider_plan_text(provider["plans"][tier], bn)
         body.append(f'<tr><td data-l="{head[0]}">{esc(pl.get("label", "Plan"))}</td><td data-l="{head[1]}"><b>{price_text(pl, bn)}</b></td>'
-                    f'<td data-l="{head[2]}">{access_text(pl, bn)}</td><td data-l="{head[3]}">{esc(good)}</td></tr>')
+                    f'<td data-l="{head[2]}">{access_text(pl, bn)}</td><td data-l="{head[3]}">{esc(last)}</td></tr>')
     h2 = "প্ল্যান তুলনা" if bn else "Compare plans"
     ths = "".join(f"<th>{h}</th>" for h in head)
+    note = ""
+    if provider:
+        link = f'<a href="{esc(provider["url"])}" target="_blank" rel="noopener nofollow">'
+        words = (f"কোয়ালিটি ও স্ক্রিনের তথ্য {name}-এর বাংলাদেশ পাতা থেকে, {provider['date'][1]}-এ দেখা। {link}এখনকার তালিকা দেখুন ↗</a>" if bn else
+                 f"Quality and screens are from {name}'s own Bangladesh page, read on {provider['date'][0]}. {link}See the current list ↗</a>")
+        note = f'<p style="font-size:13px;color:var(--muted);margin-top:8px">{words}</p>'
     return (f'<section data-sos="{MARK}" class="mt3"><h2 style="font-size:22px">{h2}</h2><div class="tblwrap">'
-            f'<table class="plancmp"><thead><tr>{ths}</tr></thead><tbody>{"".join(body)}</tbody></table></div></section>')
+            f'<table class="plancmp"><thead><tr>{ths}</tr></thead><tbody>{"".join(body)}</tbody></table></div>{note}</section>')
 
 
 def order_steps(bn: bool) -> str:
@@ -375,7 +438,7 @@ def upgrade_product(text: str, p: dict, products: dict, priced_ids: set, ref: di
     insert_at = text.find("</div>", j) + 6 if j > k else i
     if insert_at < i:
         insert_at = i
-    block = key_facts(p, plans, ref, date, bn, prefix) + value_box(p, plans, ref, bn) + benefits_box(p, plans, bn) + compare_table(plans, bn) + order_steps(bn)
+    block = key_facts(p, plans, ref, date, bn, prefix) + value_box(p, plans, ref, bn) + benefits_box(p, plans, bn) + compare_table(p, plans, bn) + order_steps(bn)
     text = text[:insert_at] + block + text[insert_at:]
     # 4. related list -> cards
     rel_h = "সম্পর্কিত টুল" if bn else "Related tools"
