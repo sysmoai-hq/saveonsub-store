@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import bangla_guides as bg  # noqa: E402
 import guide_internal_links as gl  # noqa: E402
 
 
@@ -92,6 +93,37 @@ class GuideLinks(unittest.TestCase):
         first = self.read("p/chatgpt-plus.html")
         gl.run()
         self.assertEqual(self.read("p/chatgpt-plus.html"), first)
+
+    def table_guide(self) -> str:
+        return ('<!DOCTYPE html><html lang="bn"><head></head><body><main><h1>ElevenLabs-এর দাম</h1>'
+                '<div style="overflow-x:auto"><table><tr><td>$6</td></tr></table></div>\n<p>পরের অংশ</p></main></body></html>')
+
+    def test_order_line_follows_the_plan_table(self):
+        f = self.site / "blog/elevenlabs-dam-bangladesh.html"
+        f.write_text(self.table_guide(), encoding="utf-8")
+        for _ in range(2):  # a second run changes nothing
+            self.assertEqual(gl.stage_order_lines({"elevenlabs": "ElevenLabs"}), 1)
+            t = f.read_text(encoding="utf-8")
+            line = gl.ORDER_BLOCK.findall(t)
+            self.assertEqual(len(line), 1)
+            self.assertIn('href="../bn/p/elevenlabs"', line[0])
+            self.assertIsNone(bg.FORBIDDEN.search(line[0]))
+            self.assertLess(t.index("</table>"), t.index(line[0]))
+            self.assertLess(t.index(line[0]), t.index("পরের অংশ"))
+        self.assertEqual(gl.check_order_lines({"elevenlabs": "ElevenLabs"}), 0)
+
+    def test_order_line_goes_when_the_product_is_not_on_sale(self):
+        f = self.site / "blog/elevenlabs-dam-bangladesh.html"
+        f.write_text(self.table_guide(), encoding="utf-8")
+        gl.stage_order_lines({"elevenlabs": "ElevenLabs"})
+        self.assertEqual(gl.check_order_lines({}), 1)
+        gl.stage_order_lines({})
+        self.assertEqual(f.read_text(encoding="utf-8"), self.table_guide())
+        self.assertEqual(gl.check_order_lines({}), 0)
+
+    def test_order_guides_are_real_guides(self):
+        for slug in gl.ORDER_GUIDES:
+            self.assertTrue((ROOT / "ops/seo/guides" / f"{slug}.md").is_file(), slug)
 
 
 if __name__ == "__main__":

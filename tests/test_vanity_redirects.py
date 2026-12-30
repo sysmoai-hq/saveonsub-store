@@ -23,6 +23,12 @@ class VanityRedirects(unittest.TestCase):
         for src in ("/shop", "/products", "/subscriptions.html", "/subscriptions"):
             self.assertEqual(got[src], ["/all", "301"], src)
 
+    def test_addresses_crawlers_ask_for_reach_the_real_page(self):
+        got = first_match(RULES)
+        for src, dst in (("/refund-policy", "/refund"), ("/sitemap_index.xml", "/sitemap.xml"),
+                         ("/sitemaps.xml", "/sitemap.xml"), ("/p/higgsfield-basic", "/p/higgsfield")):
+            self.assertEqual(got[src], [dst, "301"], src)
+
     def test_no_permanent_redirect_targets_a_html_url(self):
         # Cloudflare Pages strips .html with a second redirect, so a .html target is two hops.
         for rule in RULES:

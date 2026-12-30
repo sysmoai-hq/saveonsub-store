@@ -7,6 +7,12 @@
 # The stub is also reachable without .html; Cloudflare Pages applies _redirects before it serves a file.
 /subscriptions /all 301
 
+# Addresses that search and AI crawlers asked for and got a 404 (Cloudflare, 24-30 Dec 2026).
+/refund-policy /refund 301
+/sitemap_index.xml /sitemap.xml 301
+/sitemaps.xml /sitemap.xml 301
+/p/higgsfield-basic /p/higgsfield 301
+
 # SOS-CEO-20261214-TAKEDOWN (CEO 2026-12-14): Grammarly and Canva pages removed after
 # brand-owner complaints. Cloudflare Pages _redirects cannot answer 410, so they 301 to /all.
 /p/grammarly /all 301
