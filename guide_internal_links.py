@@ -7,6 +7,9 @@ any guide. This step adds plain crawlable links, no claims and no prices:
   - "Related guides" (3-4 topic-matched guides) at the end of every guide
   - "Guides" (2-3 topic-matched guides) on every EN /p and BN /bn/p page that
     has no guide link yet
+  - an order line after the first table of each single-product guide. ChatGPT opens
+    /blog/elevenlabs-dam-bangladesh as often as the ChatGPT Pro page (Cloudflare,
+    24-30 Dec 2026), but the only link to the ElevenLabs plans was the last line.
 Anchor text is the guide's own <h1>. Idempotent via data-sos marker.
 `--check` verifies without writing.
 """
@@ -18,11 +21,31 @@ import sys
 import zlib
 from pathlib import Path
 
+import product_rich_results as rr
+
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 MARK = "guide-links-2026-11-17"
 BLOCK = re.compile(rf'<section[^>]*data-sos="{MARK}"[^>]*>.*?</section>\s*', re.S)
 GUIDE_SLUG = re.compile(r'href="(?:https://saveonsub\.com)?(?:(?:\.\./)+|/)blog/([a-z0-9-]+)')
+
+ORDER_MARK = "guide-order-line-2026-12-30"
+ORDER_BLOCK = re.compile(rf'<p[^>]*data-sos="{ORDER_MARK}"[^>]*>.*?</p>\n?', re.S)
+# Bangla guide about one product -> that product. The line is staged only while we sell it.
+ORDER_GUIDES = {
+    "bangladeshe-netflix-plan-kivabe-bechhe-neben": "netflix",
+    "capcut-pro-dam-bangladesh": "capcut-pro",
+    "claude-pro-bangladesh-kivabe-kinben": "claude-pro",
+    "coursera-plus-dam-bangladesh": "coursera-plus",
+    "deepseek-free-naki-api-bangla-guide": "deepseek",
+    "descript-dam-bangladesh": "descript",
+    "elevenlabs-dam-bangladesh": "elevenlabs",
+    "envato-elements-dam-bangladesh": "envato-elements",
+    "google-ai-plans-bangladesh-guide": "google-ai-pro",
+    "grok-supergrok-bangladesh-guide": "supergrok",
+    "perplexity-free-naki-pro-bangla-guide": "perplexity-pro",
+    "quillbot-premium-dam-bangladesh": "quillbot",
+}
 
 # topic -> keywords found in the guide slug
 TOPICS = {
@@ -120,6 +143,47 @@ def insert(t: str, sec: str) -> str:
     return t[:i] + sec + t[i:] if i != -1 else t
 
 
+def order_line(pid: str, name: str) -> str:
+    """No amount and no store name: the guides carry only the provider's facts (bangla_guides.FORBIDDEN)."""
+    n = html.escape(name)
+    return (f'<p class="notice mt2" data-sos="{ORDER_MARK}"><b>{n} নিতে চান?</b> '
+            f'আমাদের প্ল্যান, টাকায় দাম আর বিকাশ, নগদ বা রকেটে অর্ডারের নিয়ম '
+            f'<a href="../bn/p/{pid}">{n}-এর পাতায়</a> আছে।</p>\n')
+
+
+def add_order_line(t: str, pid: str, name: str) -> str:
+    """After the guide's first table, where the reader has just compared the plans."""
+    t = ORDER_BLOCK.sub("", t)
+    end = "</table></div>"
+    i = t.find(end)
+    if i < 0:
+        raise SystemExit(f"[guide-links] no table to place the {pid} order line after")
+    i += len(end)
+    if t[i:i + 1] == "\n":
+        i += 1
+    return t[:i] + order_line(pid, name) + t[i:]
+
+
+def on_sale() -> dict[str, str]:
+    """Product id -> name for products with at least one priced plan that has a Bangla page."""
+    return {pid: rr.clean_name(p["name"]) for pid, p in rr.priced(rr.load_catalog(SITE)).items()
+            if (SITE / "bn" / "p" / f"{pid}.html").exists()}
+
+
+def stage_order_lines(names: dict[str, str]) -> int:
+    n = 0
+    for slug, pid in ORDER_GUIDES.items():
+        f = SITE / "blog" / f"{slug}.html"
+        if not f.exists():
+            continue
+        old = f.read_text(encoding="utf-8")
+        new = add_order_line(old, pid, names[pid]) if pid in names else ORDER_BLOCK.sub("", old)
+        if new != old:
+            f.write_text(new, encoding="utf-8")
+        n += pid in names
+    return n
+
+
 def run() -> int:
     g = guides()
     langs = languages()
@@ -166,6 +230,15 @@ def run() -> int:
     return 0
 
 
+def check_order_lines(names: dict[str, str]) -> int:
+    for slug, pid in ORDER_GUIDES.items():
+        f = SITE / "blog" / f"{slug}.html"
+        if f.exists() and len(ORDER_BLOCK.findall(f.read_text(encoding="utf-8"))) != (pid in names):
+            print(f"[guide-links] FAIL — order line on {slug} does not match whether {pid} is on sale")
+            return 1
+    return 0
+
+
 def check() -> int:
     n = sum(1 for f in (SITE / "blog").glob("*.html") if BLOCK.search(f.read_text(encoding="utf-8")))
     m = sum(1 for d in (SITE / "p", SITE / "bn" / "p") for f in d.glob("*.html") if BLOCK.search(f.read_text(encoding="utf-8")))
@@ -177,4 +250,8 @@ def check() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(check() if "--check" in sys.argv else run())
+    if "--check" in sys.argv:
+        raise SystemExit(check() or check_order_lines(on_sale()))
+    selling = on_sale()
+    print(f"[guide-links] order line on {stage_order_lines(selling)} single-product guides")
+    raise SystemExit(run() or check_order_lines(selling))
