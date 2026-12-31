@@ -35,13 +35,23 @@ WITHDRAWN = [
     ("luma", "lite-personal-1-month", "90.51"),
     ("rytr", "lite-personal-1-month", "11.16"),
     ("clickup", "clickup-unlimited-personal-1-month", "90.17"),
+    # Read again on 2026-12-31. Soundraw showed different prices within one day.
+    ("soundraw", "creator-personal-1-month", "11.2"),
+    ("soundraw", "artist-starter-personal-1-month", "90.85"),
+    ("soundraw", "artist-pro-personal-1-month", "90.86"),
+    ("magnific-ai", "pro-personal-1-month", "90.54"),
 ]
+
+# Listed in the AI tools directory only, never on a product page. The 27-month Surfshark
+# price is an introductory one that moves with each sale.
+WITHDRAWN_DIRECTORY_ROWS = ["6.8", "6.9"]
 
 # UTSHO row: (provider's month-to-month USD list price, SaveOnSub taka price)
 REPRICED = {
-    "2.17": (39, 6190), "4.15": (20, 3440), "8.9": (29.99, 4890), "11.2": (16.99, 2990),
-    "90.4": (54, 8390), "90.55": (18.82, 3240), "90.56": (34.12, 5490),
-    "90.85": (29.99, 4890), "90.86": (35.99, 5740), "90.90": (59, 9090),
+    "2.17": (39, 6190), "2.20": (20, 3440), "4.15": (20, 3440), "8.9": (29.99, 4890),
+    "8.20": (16, 2840), "15.12": (10.99, 1890), "16.11": (20, 3440),
+    "90.36": (16.8, 2990), "90.4": (54, 8390), "90.52": (20, 3440), "90.53": (45, 7090),
+    "90.55": (28, 4590), "90.56": (51, 7940), "90.58": (25, 4140), "90.90": (59, 9090),
 }
 
 
@@ -64,7 +74,9 @@ def directory():
 
 
 def words(text):
-    return re.sub(r"\(.*?\)", "", text).split(",")[0].strip().lower()
+    text = re.sub(r"\(.*?\)", "", text).lower().replace(", full seat", " full seat")
+    text = text.split(",")[0].strip()
+    return re.sub(r" seat$", "", text)
 
 
 def below_directory(rows, tools):
@@ -95,6 +107,11 @@ class MonthlyProviderPrice(unittest.TestCase):
         stale = dict(self.rows["90.4"], officialUsd=45)
         self.assertEqual(below_directory([stale], self.tools), ["90.4"])
 
+    def test_the_comparison_catches_seat_plans(self):
+        for ref, usd in (("2.20", 16), ("90.36", 14)):
+            stale = dict(self.rows[ref], officialUsd=usd)
+            self.assertEqual(below_directory([stale], self.tools), [ref])
+
     def test_withdrawn_plans_are_not_sold(self):
         for product, plan_id, ref in WITHDRAWN:
             with self.subTest(product=product, plan=plan_id):
@@ -102,8 +119,12 @@ class MonthlyProviderPrice(unittest.TestCase):
                 if ref:
                     self.assertNotIn(ref, self.rows)
 
+    def test_withdrawn_directory_rows_are_gone(self):
+        for ref in WITHDRAWN_DIRECTORY_ROWS:
+            self.assertNotIn(ref, self.rows)
+
     def test_products_left_without_a_price_ask_on_whatsapp(self):
-        for product in ("frase", "lindy", "zapier", "argil"):
+        for product in ("frase", "lindy", "zapier", "argil", "soundraw"):
             self.assertEqual(self.book[product]["plans"], [])
             self.assertEqual(self.book[product]["mode"], "inquiry")
 
